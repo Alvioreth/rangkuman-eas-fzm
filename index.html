@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rangkuman EAS Fisika Zat Mampat</title>
-<meta name="claude:search" content="Rangkuman belajar untuk ujian akhir Fisika Zat Mampat: elektron bebas dalam logam, pita energi, semikonduktor, dielektrik, DFT dan dinamika molekuler, serta kuasipartikel. Setiap bab punya animasi interaktif dengan slider, rumus kunci, dan latihan soal dengan pembahasan yang bisa dibuka. Mirip buku catatan interaktif atau modul belajar fisika, dengan watermark nama penyusun di latar halaman.">
+<meta name="claude:search" content="Rangkuman belajar untuk ujian akhir Fisika Zat Mampat: elektron bebas dalam logam, pita energi, semikonduktor, dielektrik, DFT dan dinamika molekuler, serta kuasipartikel. Setiap bab punya animasi interaktif dengan slider, rumus kunci, dan latihan soal dengan pembahasan yang bisa dibuka. Mirip buku catatan interaktif atau modul belajar fisika, dengan nama penyusun tertulis di bagian atas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -86,10 +86,7 @@ th{font-family:Sora;font-size:14px}
 footer{background:var(--cob);color:#dfe5ff;font-size:15px}
 .note{font-size:14px;color:var(--mute)}
 .hero .note{color:#c9d3ff}
-.wm{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));grid-auto-rows:220px;place-items:center;user-select:none}
-.wm span{transform:rotate(-28deg);font-family:Sora,system-ui,sans-serif;font-weight:700;font-size:18px;white-space:nowrap;color:var(--ink);opacity:.06}
-.by{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:8px;background:rgba(255,255,255,.12);font-weight:600;color:#fff}
-@media print{.wm span{opacity:.12}}
+.by{margin:0 0 14px;font-family:Sora,system-ui,sans-serif;font-weight:700;font-size:17px;color:var(--acc)}
 @keyframes osc{0%,100%{transform:translateX(-7px)}50%{transform:translateX(7px)}}
 @keyframes orbit{to{transform:rotate(360deg)}}
 @keyframes glide{from{transform:translateX(-40px)}to{transform:translateX(250px)}}
@@ -106,10 +103,10 @@ footer{background:var(--cob);color:#dfe5ff;font-size:15px}
 </head>
 <body>
 
-<div class="wm" aria-hidden="true"><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span><span>Dibuat oleh Wahyu Satria Nusantara</span></div>
 <header class="band hero">
 <div class="wrap">
 <div>
+<p class="by">Dibuat oleh Wahyu Satria Nusantara</p>
 <h1>Rangkuman EAS Fisika Zat Mampat</h1>
 <p class="lead">Satu benang merah: elektron di dalam kristal. Mulai dari elektron yang dianggap bebas, lalu diberi potensial periodik sehingga muncul pita dan celah. Celah itu yang membedakan logam, semikonduktor, dan isolator. Setelah itu kita lihat respons material terhadap medan listrik, cara menghitung semuanya dengan komputer, dan "partikel semu" yang muncul dari interaksi banyak elektron.</p>
 <ul class="flow">
@@ -120,7 +117,6 @@ footer{background:var(--cob);color:#dfe5ff;font-size:15px}
 <li><a href="#dft">5 · DFT &amp; MD</a></li>
 <li><a href="#kuasi">6 · Kuasipartikel</a></li>
 </ul>
-<p class="by">Dibuat oleh Wahyu Satria Nusantara · NRP 6001251006</p>
 </div>
 <div class="fig">
 <canvas id="drude" height="300" aria-label="Animasi elektron bebas bertumbukan dengan ion dalam logam"></canvas>
