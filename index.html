@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rangkuman EAS Fisika Zat Mampat</title>
+<meta name="claude:search" content="Rangkuman belajar untuk ujian akhir Fisika Zat Mampat: elektron bebas dalam logam, pita energi, semikonduktor, dielektrik, DFT dan dinamika molekuler, serta kuasipartikel. Setiap bab punya animasi interaktif dengan slider, rumus kunci, dan latihan soal dengan pembahasan yang bisa dibuka. Mirip buku catatan interaktif atau modul belajar fisika.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0f1e);--ink:light-dark(#0d1321,#e9edf6);--mute:light-dark(#4a5266,#a7b0c4);
+--cob:light-dark(#1f3fbf,#16297a);--blue:light-dark(#1f3fbf,#7d97ff);--cobi:#ffffff;--cop:light-dark(#d9561c,#ff7a3d);--acc:#ffc61a;
+--line:light-dark(#d7dbe6,#27304a);--card:light-dark(#f4f6fb,#121a30);--ok:light-dark(#0b7a43,#4fd08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;margin-top:1.2em}
+p{margin:.4em 0 .8em;max-width:70ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--cob);color:var(--cobi)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,48px);align-items:center}
+.hero p{color:#dfe5ff}
+.hero .lead{font-size:19px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.flow li a{display:inline-block;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.12);text-decoration:none;font-weight:600}
+.flow li a:hover,.flow li a:focus-visible{background:var(--acc);color:#111}
+.fig{background:var(--card);border-radius:14px;padding:14px;margin:12px 0}
+.hero .fig{background:#0b1a5c}
+canvas,svg{display:block;width:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px;font-size:15px}
+.ctl label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=range]{width:min(240px,60vw);height:44px;accent-color:var(--cop)}
+.hero input[type=range]{accent-color:var(--acc)}
+select,button{font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.read{font-variant-numeric:tabular-nums;font-weight:700}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav.scroll a{flex:none;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+nav.scroll a:hover{background:var(--card)}
+section.band:nth-of-type(even){background:var(--card)}
+section.band:nth-of-type(even) .fig{background:var(--bg)}
+.num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--cob);color:#fff;font-family:Sora;font-weight:700;margin-right:12px;vertical-align:middle}
+.sub{color:var(--mute);font-size:18px;margin-top:-.2em}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.key{border-left:4px solid var(--cop);padding:4px 0 4px 14px;margin:12px 0}
+.key b{color:var(--cop)}
+.eq{overflow-x:auto;padding:6px 0}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:12px 0}
+.mini>div{background:var(--card);border-radius:12px;padding:12px 14px}
+section.band:nth-of-type(even) .mini>div{background:var(--bg)}
+.mini h4{margin:0 0 4px;font-family:Sora;font-size:16px}
+.mini p{margin:0;font-size:15.5px}
+.latsol{margin-top:28px;border-top:2px solid var(--ink);padding-top:14px}
+.latsol h3{margin-top:0}
+details{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--bg)}
+section.band:nth-of-type(odd) details{background:var(--card)}
+summary{cursor:pointer;padding:14px 16px 14px 42px;font-weight:600;list-style:none;min-height:44px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-family:Sora;color:var(--cop);font-size:20px;line-height:1;position:absolute;left:16px;top:16px}
+details[open] summary::before{content:"−"}
+.ans{padding:0 16px 14px 42px}
+.ans p{max-width:none}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:6px;background:var(--acc);color:#111;margin-right:8px;vertical-align:1px}
+.res{background:var(--acc);color:#111;padding:1px 6px;border-radius:4px;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-family:Sora;font-size:14px}
+.scroll{overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.cards>div{background:var(--bg);border-radius:14px;padding:14px}
+.cards svg{height:120px;margin-bottom:8px}
+.cards h4{font-family:Sora;margin:0 0 4px;font-size:17px}
+.cards p{font-size:15.5px;margin:0}
+.steps{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:10px 0}
+.steps li{flex:1 1 150px;padding:12px;border-radius:12px;background:var(--bg);border:2px solid var(--line);font-size:15px;transition:border-color .3s,background .3s}
+.steps li.on{border-color:var(--cop);background:color-mix(in srgb,var(--cop) 14%,var(--bg))}
+.steps b{display:block;font-family:Sora;font-size:14px}
+footer{background:var(--cob);color:#dfe5ff;font-size:15px}
+.note{font-size:14px;color:var(--mute)}
+.hero .note{color:#c9d3ff}
+@keyframes osc{0%,100%{transform:translateX(-7px)}50%{transform:translateX(7px)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes glide{from{transform:translateX(-40px)}to{transform:translateX(250px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.a-osc{animation:osc 1.6s ease-in-out infinite}
+.a-orbit{animation:orbit 3s linear infinite;transform-box:view-box;transform-origin:130px 60px}
+.a-glide{animation:glide 4s linear infinite}
+.a-spin{animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:860px){.hero .wrap,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.ans{padding-left:16px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<div>
+<h1>Rangkuman EAS Fisika Zat Mampat</h1>
+<p class="lead">Satu benang merah: elektron di dalam kristal. Mulai dari elektron yang dianggap bebas, lalu diberi potensial periodik sehingga muncul pita dan celah. Celah itu yang membedakan logam, semikonduktor, dan isolator. Setelah itu kita lihat respons material terhadap medan listrik, cara menghitung semuanya dengan komputer, dan "partikel semu" yang muncul dari interaksi banyak elektron.</p>
+<ul class="flow">
+<li><a href="#logam">1 · Elektron bebas</a></li>
+<li><a href="#pita">2 · Pita energi</a></li>
+<li><a href="#semi">3 · Semikonduktor</a></li>
+<li><a href="#diel">4 · Dielektrik</a></li>
+<li><a href="#dft">5 · DFT &amp; MD</a></li>
+<li><a href="#kuasi">6 · Kuasipartikel</a></li>
+</ul>
+</div>
+<div class="fig">
+<canvas id="drude" height="300" aria-label="Animasi elektron bebas bertumbukan dengan ion dalam logam"></canvas>
+<div class="ctl">
+<label for="eF">Medan listrik \(E\) <input id="eF" type="range" min="0" max="10" value="3"></label>
+<span>Kecepatan drift rata-rata: <span id="vd" class="read">0</span></span>
+</div>
+<p class="note">Model Drude: elektron (oranye) bergerak acak, bertumbukan dengan ion (putih), dan perlahan hanyut melawan arah \(E\). Geser slider untuk melihat drift.</p>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Bab">
+<a href="#logam">Elektron bebas</a><a href="#pita">Pita energi</a><a href="#semi">Semikonduktor</a><a href="#diel">Dielektrik</a><a href="#dft">DFT &amp; MD</a><a href="#kuasi">Kuasipartikel</a><a href="#rumus">Lembar rumus</a>
+</nav>
+
+<main>
+
+<!-- ============ BAB 1 ============ -->
+<section class="band" id="logam"><div class="wrap">
+<h2><span class="num">1</span>Elektron bebas: Drude menebak arus, Sommerfeld membetulkan panasnya</h2>
+<p class="sub">Elektron valensi dianggap gas yang bebas bergerak di dalam logam. Bedanya hanya pada statistik yang dipakai.</p>
+
+<div class="cols">
+<div>
+<h3>Model klasik Drude</h3>
+<p>Elektron diperlakukan seperti gas ideal klasik: tidak saling berinteraksi, dan sesekali bertumbukan acak dengan ion. Waktu rata-rata antartumbukan disebut waktu relaksasi \(\tau\).</p>
+<p>Penurunan konduktivitasnya pendek. Gaya listrik \(F=-eE\), sedangkan tumbukan "mengerem" elektron dengan laju \(-mv/\tau\). Pada keadaan tunak:</p>
+<div class="eq">\[ m\frac{v}{\tau}=eE \;\Rightarrow\; v_d=\frac{e\tau}{m}E,\qquad J=nev_d \;\Rightarrow\; \boxed{\sigma=\frac{ne^2\tau}{m}} \]</div>
+<div class="key"><b>Kelemahan Drude:</b> kapasitas panas elektron diprediksi \(\tfrac32Nk_B\) (terlalu besar, kenyataannya ~1% dari itu), tanda koefisien Hall untuk beberapa logam salah, dan prinsip Pauli diabaikan.</div>
+
+<h3>Model kuantum Sommerfeld</h3>
+<p>Elektron sekarang adalah gas Fermi. Setiap keadaan hanya boleh diisi satu elektron per spin, sehingga pada \(T=0\) elektron mengisi keadaan dari bawah sampai energi Fermi:</p>
+<div class="eq">\[ f(E)=\frac{1}{e^{(E-\mu)/k_BT}+1},\qquad E_F=\frac{\hbar^2}{2m}\left(3\pi^2n\right)^{2/3},\qquad v_F=\sqrt{\frac{2E_F}{m}} \]</div>
+<p>Kuncinya: hanya elektron dalam jendela selebar sekitar \(k_BT\) di sekitar \(E_F\) yang bisa menyerap panas. Elektron jauh di bawah \(E_F\) tidak punya keadaan kosong untuk dituju. Karena itu</p>
+<div class="eq">\[ C_V^{\,el}\approx\frac{\pi^2}{2}Nk_B\frac{T}{T_F}\;\propto\;T \]</div>
+<p>Pada suhu rendah, kapasitas panas total logam berbentuk \(C=\gamma T+AT^3\). Suku linear berasal dari elektron, suku kubik dari kisi.</p>
+</div>
+
+<div>
+<div class="fig">
+<svg id="fd" height="250" aria-label="Grafik distribusi Fermi-Dirac"></svg>
+<div class="ctl">
+<label for="fdT">Suhu \(T\) <input id="fdT" type="range" min="0" max="2000" step="50" value="300"></label>
+<span><span id="fdTv" class="read">300 K</span> · \(k_BT\) = <span id="fdkT" class="read"></span></span>
+</div>
+<p class="note">Tangga \(f(E)\) di \(T=0\) "melunak" selebar beberapa \(k_BT\). Pita kuning adalah elektron yang bisa tereksitasi; daerah ini sangat sempit dibanding \(E_F\approx 7\) eV pada tembaga.</p>
+</div>
+
+<h3>Efek Hall</h3>
+<svg viewBox="0 0 360 170" aria-label="Skema efek Hall" style="max-width:520px">
+<rect x="40" y="40" width="250" height="90" rx="6" fill="var(--card)" stroke="var(--ink)"/>
+<line x1="0" y1="85" x2="36" y2="85" stroke="var(--ink)" stroke-width="2"/><polygon points="36,80 46,85 36,90" fill="var(--ink)"/>
+<text x="4" y="76" font-size="13" fill="var(--ink)">I (x)</text>
+<g fill="var(--cop)"><circle cx="90" cy="50" r="5"/><circle cx="140" cy="50" r="5"/><circle cx="190" cy="50" r="5"/><circle cx="240" cy="50" r="5"/></g>
+<g fill="none" stroke="var(--cop)" stroke-width="1.5" stroke-dasharray="4 3"><path d="M280 100 Q200 100 150 58"/></g>
+<text x="64" y="125" font-size="13" fill="var(--mute)">sisi bawah kekurangan elektron (+)</text>
+<text x="300" y="56" font-size="13" fill="var(--ink)">−</text><text x="300" y="122" font-size="13" fill="var(--ink)">+</text>
+<circle cx="330" cy="88" r="12" fill="none" stroke="var(--ink)"/><circle cx="330" cy="88" r="2.5" fill="var(--ink)"/>
+<text x="318" y="118" font-size="13" fill="var(--ink)">B (z)</text>
+<text x="150" y="160" font-size="13" fill="var(--ink)">gaya Lorentz menumpuk elektron di atas → V</text><text x="327" y="164" font-size="10" fill="var(--ink)">H</text>
+</svg>
+<p>Gaya Lorentz membelokkan pembawa muatan ke satu sisi sampai medan listrik melintang \(E_y\) mengimbanginya:</p>
+<div class="eq">\[ R_H=\frac{E_y}{J_xB}=-\frac{1}{ne},\qquad V_H=\frac{IB}{net} \]</div>
+<p>Tanda \(R_H\) memberi tahu jenis pembawa (negatif = elektron, positif = hole), dan besarnya memberi \(n\). Pada suhu sangat rendah dan medan sangat kuat muncul <b>efek Hall kuantum</b>: \(\sigma_H=\nu\,e^2/h\) dengan \(\nu\) bilangan bulat.</p>
+</div>
+</div>
+
+<div class="latsol">
+<h3>Latihan soal bab 1</h3>
+<details><summary><span class="tag">Hitung</span>Tembaga punya \(n=8{,}47\times10^{28}\ \text{m}^{-3}\). Tentukan \(E_F\), \(v_F\), dan suhu Fermi \(T_F\).</summary><div class="ans">
+<p>Pertama hitung \(k_F=(3\pi^2n)^{1/3}=(2{,}508\times10^{30})^{1/3}=1{,}36\times10^{10}\ \text{m}^{-1}\).</p>
+<p>\(E_F=\dfrac{\hbar^2k_F^2}{2m}=\dfrac{(1{,}055\times10^{-34})^2(1{,}36\times10^{10})^2}{2(9{,}11\times10^{-31})}=1{,}13\times10^{-18}\ \text{J}=\) <span class="res">7,03 eV</span></p>
+<p>\(v_F=\hbar k_F/m=\) <span class="res">\(1{,}57\times10^{6}\) m/s</span> (sekitar 0,5% kecepatan cahaya, meskipun suhunya 0 K).</p>
+<p>\(T_F=E_F/k_B=\) <span class="res">\(8{,}2\times10^{4}\) K</span>. Karena \(T_F\gg300\) K, gas elektron logam pada suhu kamar masih "dingin" secara kuantum.</p>
+</div></details>
+<details><summary><span class="tag">Hitung</span>Konduktivitas tembaga pada 300 K adalah \(5{,}96\times10^{7}\) S/m. Hitung waktu relaksasi \(\tau\) dan jalan bebas rata-rata \(\ell\).</summary><div class="ans">
+<p>Dari \(\sigma=ne^2\tau/m\): \(\tau=\dfrac{m\sigma}{ne^2}=\dfrac{(9{,}11\times10^{-31})(5{,}96\times10^7)}{(8{,}47\times10^{28})(1{,}602\times10^{-19})^2}=\) <span class="res">\(2{,}5\times10^{-14}\) s</span></p>
+<p>Jalan bebas harus memakai kecepatan Fermi, bukan kecepatan termal klasik: \(\ell=v_F\tau=(1{,}57\times10^6)(2{,}5\times10^{-14})\approx\) <span class="res">39 nm</span>, sekitar 150 kali jarak antaratom. Ini menunjukkan elektron tidak menabrak setiap ion. Kisi yang sempurna tidak menghamburkan elektron; hamburan berasal dari getaran termal dan cacat.</p>
+</div></details>
+<details><summary><span class="tag">Hitung</span>Bandingkan kapasitas panas elektron tembaga pada 300 K dengan prediksi klasik \(\tfrac32Nk_B\).</summary><div class="ans">
+<p>\(\dfrac{C^{el}}{\tfrac32Nk_B}=\dfrac{\tfrac{\pi^2}{2}Nk_B\,T/T_F}{\tfrac32Nk_B}=\dfrac{\pi^2}{3}\dfrac{T}{T_F}=3{,}29\times\dfrac{300}{8{,}16\times10^4}\approx\) <span class="res">0,012</span></p>
+<p>Jadi kontribusi elektron hanya sekitar 1% dari tebakan klasik. Inilah yang menjelaskan mengapa logam tetap mengikuti hukum Dulong–Petit \(3Nk_B\) pada suhu kamar: panasnya praktis dibawa kisi.</p>
+</div></details>
+<details><summary><span class="tag">Hitung</span>Pelat tembaga setebal 0,1 mm dialiri arus 1 A dalam medan 1 T. Hitung \(R_H\) dan tegangan Hall.</summary><div class="ans">
+<p>\(R_H=-\dfrac{1}{ne}=-\dfrac{1}{(8{,}47\times10^{28})(1{,}602\times10^{-19})}=\) <span class="res">\(-7{,}4\times10^{-11}\ \text{m}^3/\text{C}\)</span></p>
+<p>\(V_H=\dfrac{IB}{net}=\dfrac{(1)(1)}{(8{,}47\times10^{28})(1{,}602\times10^{-19})(10^{-4})}=\) <span class="res">0,74 µV</span>. Nilainya kecil karena \(n\) logam sangat besar. Itulah sebabnya sensor Hall dibuat dari semikonduktor.</p>
+</div></details>
+<details><summary><span class="tag">Konsep</span>Mengapa hanya elektron di sekitar \(E_F\) yang berkontribusi pada kapasitas panas dan konduksi?</summary><div class="ans">
+<p>Agar bisa menyerap energi \(\sim k_BT\) atau dipercepat medan, elektron harus pindah ke keadaan yang masih kosong. Elektron yang jauh di bawah \(E_F\) dikelilingi keadaan yang sudah terisi, sehingga larangan Pauli menahannya. Hanya fraksi \(\sim T/T_F\) elektron di tepi permukaan Fermi yang punya keadaan kosong di dekatnya. Itulah asal faktor \(T/T_F\) pada \(C_V\).</p>
+</div></details>
+</div>
+</div></section>
+
+<!-- ============ BAB 2 ============ -->
+<section class="band" id="pita"><div class="wrap">
+<h2><span class="num">2</span>Pita energi: potensial periodik membuka celah di batas zona Brillouin</h2>
+<p class="sub">Elektron bebas tidak bisa menjelaskan mengapa ada konduktor, isolator, dan semikonduktor. Jawabannya ada pada potensial kisi.</p>
+
+<div class="cols">
+<div>
+<h3>Model elektron hampir bebas</h3>
+<p>Ion dianggap diam dan membentuk potensial periodik \(V(x+a)=V(x)\). Pada elektron bebas (\(V=0\)), \(E=\hbar^2k^2/2m\) kontinu untuk semua \(k\). Jika \(V\neq0\), energinya putus di nilai \(k\) tertentu.</p>
+<p><b>Penyebabnya adalah difraksi Bragg.</b> Syarat Bragg \((\mathbf k+\mathbf G)^2=k^2\) dalam 1D memberi \(k=\pm\tfrac12G=\pm n\pi/a\). Di \(k=\pm\pi/a\) (batas zona Brillouin pertama), gelombang yang ke kanan dipantulkan menjadi gelombang ke kiri, sehingga terbentuk dua gelombang berdiri:</p>
+<div class="eq">\[ \psi(+)\propto\cos\frac{\pi x}{a},\qquad \psi(-)\propto\sin\frac{\pi x}{a} \]</div>
+<p>\(|\psi(+)|^2\) menumpuk elektron <b>tepat di atas ion</b>, sehingga energi potensialnya lebih rendah. \(|\psi(-)|^2\) menumpuk elektron <b>di antara ion</b>, sehingga energinya lebih tinggi. Selisih keduanya adalah celah:</p>
+<div class="eq">\[ E_g=\int_0^1 U(x)\left[|\psi(+)|^2-|\psi(-)|^2\right]dx=2|U_G| \]</div>
+<div class="key"><b>Ingat:</b> lebar celah sama dengan dua kali komponen Fourier potensial kristal, \(U_G\), pada vektor kisi resiprok \(G=2\pi/a\).</div>
+</div>
+<div>
+<div class="fig">
+<svg id="nfe" height="270" aria-label="Kurva E terhadap k model elektron hampir bebas"></svg>
+<div class="ctl"><label for="ug">Kuat potensial \(U_G\) <input id="ug" type="range" min="0" max="1.5" step="0.05" value="0.5"></label>
+<span>\(E_g\) = <span id="egv" class="read"></span></span></div>
+<p class="note">Garis putus-putus: elektron bebas. Garis tebal: elektron hampir bebas. Celah (kuning) muncul di \(k=\pm\pi/a\). Satuan energi: \(\hbar^2\pi^2/2ma^2\).</p>
+</div>
+<div class="fig">
+<svg id="psi" height="150" aria-label="Rapat probabilitas dua gelombang berdiri relatif terhadap ion"></svg>
+<p class="note">Biru: \(|\psi(+)|^2\), puncaknya di ion (titik hitam), sehingga energinya lebih rendah. Oranye: \(|\psi(-)|^2\), puncaknya di antara ion.</p>
+</div>
+</div>
+</div>
+
+<div class="cols">
+<div>
+<h3>Aproksimasi ikatan ketat (tight binding)</h3>
+<p>Pendekatan ini datang dari arah sebaliknya: mulai dari orbital atom terisolasi \(\phi\), lalu atom-atom didekatkan. Fungsi gelombang kristal dibangun sebagai kombinasi linear orbital atom (LCAO) yang memenuhi teorema Bloch:</p>
+<div class="eq">\[ \psi_k(\mathbf r)=\frac{1}{\sqrt N}\sum_n e^{i\mathbf k\cdot\mathbf R_n}\,\phi(\mathbf r-\mathbf R_n) \]</div>
+<p>Tumpang tindih orbital tetangga, yang diukur dengan integral \(J\), membuat elektron bisa "melompat" (tunneling/hopping) antaratom. Satu tingkat atom melebar menjadi satu pita:</p>
+<div class="eq">\[ \text{1D: } E_k=E_0-J_0-2J\cos ka \] \[ \text{SC: } E_k=E_0-J_0-2J(\cos k_xa+\cos k_ya+\cos k_za) \]</div>
+<p>Lebar pita adalah \(4J\) pada 1D dan \(12J\) pada kubus sederhana. Rumus untuk BCC memakai \(-8J\cos\frac{k_xa}{2}\cos\frac{k_ya}{2}\cos\frac{k_za}{2}\), sedangkan FCC memakai \(-4J\) dikali jumlah tiga pasang perkalian kosinus. Di dasar pita, \(E\approx\text{konst}+Ja^2k^2\), sehingga massa efektifnya \(m^*=\hbar^2/2Ja^2\). Makin besar tumpang tindih, makin lebar pita dan makin ringan elektronnya.</p>
+</div>
+<div>
+<div class="fig">
+<svg id="tb" height="230" aria-label="Pita tight binding 1D"></svg>
+<div class="ctl"><label for="jj">Integral tumpang tindih \(J\) <input id="jj" type="range" min="0.1" max="2" step="0.1" value="1"></label>
+<span>Lebar pita \(4J\) = <span id="bw" class="read"></span></span></div>
+</div>
+<h3>Pseudopotensial dan APW</h3>
+<div class="mini">
+<div><h4>Pseudopotensial</h4><p>Di dekat inti, fungsi gelombang valensi berosilasi tajam sehingga butuh sangat banyak gelombang bidang, padahal bagian ini hampir tidak ikut dalam ikatan. Potensial inti yang kuat diganti potensial "semu" yang halus. Di luar radius potong, hasilnya identik dengan perhitungan semua-elektron (all electron), dan elektron inti dibekukan.</p></div>
+<div><h4>APW (Slater, 1937)</h4><p>Ruang dibagi menjadi bola muffin-tin di sekitar inti dan daerah interstisi. Di interstisi dipakai gelombang bidang \(e^{i\mathbf k\cdot\mathbf r}\); di dalam bola dipakai solusi radial seperti atom. Keduanya disambung pada permukaan bola melalui ekspansi harmonik bola, dengan nilai fungsi yang kontinu.</p></div>
+</div>
+</div>
+</div>
+
+<div class="latsol">
+<h3>Latihan soal bab 2</h3>
+<details><summary><span class="tag">Hitung</span>Kisi 1D dengan \(a=0{,}3\) nm punya komponen Fourier potensial \(U_G=0{,}5\) eV. Di mana celah pertama muncul, berapa lebarnya, dan di energi berapa kedua tepi pitanya?</summary><div class="ans">
+<p>Celah pertama ada di batas zona: \(k=\pi/a=\pi/(0{,}3\times10^{-9})=\) <span class="res">\(1{,}05\times10^{10}\ \text{m}^{-1}\)</span>.</p>
+<p>Energi elektron bebas di titik itu: \(E_0=\dfrac{\hbar^2(\pi/a)^2}{2m}=4{,}18\) eV.</p>
+<p>Lebar celah \(E_g=2|U_G|=\) <span class="res">1,0 eV</span>, sehingga tepi pita bawah ada di \(E_0-|U_G|=3{,}68\) eV dan tepi pita atas di \(E_0+|U_G|=4{,}68\) eV.</p>
+</div></details>
+<details><summary><span class="tag">Konsep</span>Dari dua gelombang berdiri \(\psi(+)\) dan \(\psi(-)\) di \(k=\pi/a\), mana yang energinya lebih rendah? Jelaskan dengan rapat muatan.</summary><div class="ans">
+<p>\(|\psi(+)|^2\propto\cos^2(\pi x/a)\) maksimum di posisi ion \(x=0,a,2a,\dots\). Elektron yang menumpuk dekat ion positif merasakan energi potensial yang lebih negatif daripada gelombang berjalan, yang rapat muatannya seragam. Karena itu \(\psi(+)\) adalah tepi atas pita bawah. \(|\psi(-)|^2\propto\sin^2(\pi x/a)\) maksimum di tengah antarion, sehingga energinya lebih tinggi; ini tepi bawah pita atas. Selisihnya adalah \(E_g\).</p>
+</div></details>
+<details><summary><span class="tag">Hitung</span>Pada model tight binding 1D dengan \(J=1\) eV dan \(a=0{,}3\) nm, tentukan lebar pita dan massa efektif elektron di dasar pita.</summary><div class="ans">
+<p>Lebar pita \(=E(\pi/a)-E(0)=4J=\) <span class="res">4 eV</span>.</p>
+<p>Ekspansi di sekitar \(k=0\): \(-2J\cos ka\approx-2J+Ja^2k^2\). Disamakan dengan \(\hbar^2k^2/2m^*\), diperoleh \(m^*=\dfrac{\hbar^2}{2Ja^2}=\dfrac{(1{,}055\times10^{-34})^2}{2(1{,}602\times10^{-19})(0{,}3\times10^{-9})^2}=3{,}86\times10^{-31}\) kg \(=\) <span class="res">\(0{,}42\,m_e\)</span>.</p>
+</div></details>
+<details><summary><span class="tag">Konsep</span>Bagaimana teori pita menjelaskan perbedaan logam, semikonduktor, dan isolator?</summary><div class="ans">
+<p>Pita yang terisi penuh tidak menghantarkan arus, karena untuk setiap elektron dengan \(+k\) ada pasangannya dengan \(-k\). <b>Logam</b> punya pita yang terisi sebagian, atau dua pita yang tumpang tindih, sehingga ada keadaan kosong tepat di atas \(E_F\). <b>Isolator</b> punya pita valensi penuh dan celah besar (beberapa eV), sehingga eksitasi termal hampir nol. <b>Semikonduktor</b> sama dengan isolator pada 0 K, tetapi celahnya kecil (~0,5–3,5 eV), sehingga pada suhu kamar sebagian elektron sudah tereksitasi ke pita konduksi.</p>
+</div></details>
+<details><summary><span class="tag">Konsep</span>Mengapa pseudopotensial membuat perhitungan struktur pita jauh lebih murah?</summary><div class="ans">
+<p>Fungsi gelombang valensi asli punya simpul-simpul tajam di dekat inti karena harus ortogonal terhadap orbital inti. Untuk menggambarkan osilasi setajam itu dengan gelombang bidang diperlukan vektor \(G\) yang sangat besar, artinya energi cut-off tinggi dan basis yang sangat banyak. Pseudopotensial menghaluskan bagian dalam ini dan membekukan elektron inti, sedangkan sifat di luar radius potong tidak berubah. Hasilnya, jumlah gelombang bidang dan jumlah elektron yang dihitung turun drastis.</p>
+</div></details>
+</div>
+</div></section>
+
+<!-- ============ BAB 3 ============ -->
+<section class="band" id="semi"><div class="wrap">
+<h2><span class="num">3</span>Semikonduktor: celah kecil, dan doping menggeser tingkat Fermi</h2>
+<p class="sub">Konduktivitasnya bisa diatur lewat suhu, cahaya, medan, dan terutama doping. Sedikit sekali atom dopan bisa mengubah \(n\) jutaan kali.</p>
+
+<div class="cols">
+<div>
+<div class="fig">
+<svg id="band" height="300" aria-label="Diagram pita semikonduktor dengan tingkat Fermi"></svg>
+<div class="ctl">
+<label for="dt">Jenis <select id="dt"><option value="i">Intrinsik</option><option value="n" selected>Tipe-n (donor)</option><option value="p">Tipe-p (akseptor)</option></select></label>
+<label for="dn">Konsentrasi dopan \(10^x\) cm⁻³ <input id="dn" type="range" min="12" max="18" step="0.5" value="16"></label>
+</div>
+<p class="note">Si pada 300 K, \(n_i=10^{10}\ \text{cm}^{-3}\), \(E_g=1{,}12\) eV, donor/akseptor dianggap terionisasi penuh. Titik oranye: elektron di pita konduksi; lingkaran: hole di pita valensi (jumlahnya diskalakan secara logaritmik).</p>
+<table><tbody><tr><td>Elektron \(n\)</td><td id="sn" class="read"></td></tr><tr><td>Hole \(p\)</td><td id="sp" class="read"></td></tr><tr><td>\(E_F-E_i\)</td><td id="sf" class="read"></td></tr></tbody></table>
+</div>
+</div>
+<div>
+<h3>Konsentrasi pembawa</h3>
+<p>Dengan pendekatan non-degenerate (\(E_F\) masih beberapa \(k_BT\) dari tepi pita):</p>
+<div class="eq">\[ n=N_C\,e^{-(E_C-E_F)/k_BT},\qquad p=N_V\,e^{-(E_F-E_V)/k_BT} \]</div>
+<p>Kalikan keduanya dan \(E_F\) hilang. Hasilnya adalah <b>hukum aksi massa</b>, yang berlaku untuk intrinsik maupun ekstrinsik:</p>
+<div class="eq">\[ np=n_i^2=N_CN_V\,e^{-E_g/k_BT},\qquad \sigma=q(n\mu_n+p\mu_p) \]</div>
+<div class="mini">
+<div><h4>Tipe-n</h4><p>Dopan pentavalen (P, As, Sb). Elektron kelima longgar dan menjadi elektron konduksi. \(n\approx N_D\), \(p=n_i^2/N_D\). \(E_F\) mendekati pita konduksi.</p></div>
+<div><h4>Tipe-p</h4><p>Dopan trivalen (B, Al, Ga, In). Kekurangan satu ikatan menjadi hole. \(p\approx N_A\), \(n=n_i^2/N_A\). \(E_F\) mendekati pita valensi.</p></div>
+</div>
+<p>Kristal tipe-n tetap netral, begitu pula tipe-p. Yang berubah hanya jenis pembawa mayoritasnya. Pada semikonduktor intrinsik, kenaikan suhu menambah pasangan elektron-hole secara eksponensial, sehingga konduktivitasnya naik. Ini kebalikan dari logam, yang konduktivitasnya turun saat dipanaskan.</p>
+<table class="stack"><thead><tr><th>Material</th><th>\(E_g\) (300 K)</th><th>Pemakaian</th></tr></thead><tbody>
+<tr><td>Ge</td><td>0,66 eV</td><td>Detektor</td></tr><tr><td>Si</td><td>1,12 eV</td><td>IC, transistor, sel surya</td></tr><tr><td>InP</td><td>1,34 eV</td><td>Komunikasi optik</td></tr><tr><td>GaAs</td><td>1,42 eV</td><td>LED, laser</td></tr><tr><td>SiC</td><td>3,26 eV</td><td>Elektronika daya</td></tr><tr><td>GaN</td><td>3,4 eV</td><td>LED biru, daya</td></tr></tbody></table>
+</div>
+</div>
+
+<div class="cols">
+<div>
+<h3>Sambungan p–n</h3>
+<p>Saat tipe-p dan tipe-n disatukan, elektron berdifusi ke sisi-p dan hole ke sisi-n, lalu berekombinasi. Yang tertinggal adalah ion dopan yang tidak bisa bergerak: daerah deplesi dengan medan listrik internal dan potensial penghalang</p>
+<div class="eq">\[ V_{bi}=\frac{k_BT}{q}\ln\frac{N_AN_D}{n_i^2},\qquad I=I_s\left[e^{qV/\eta k_BT}-1\right] \]</div>
+<p>Bias maju menurunkan penghalang dan menyempitkan deplesi, sehingga arus naik eksponensial. Bias mundur menaikkan penghalang dan melebarkan deplesi, sehingga yang tersisa hanya arus saturasi kecil sampai terjadi breakdown.</p>
+<div class="mini">
+<div><h4>LED</h4><p>Rekombinasi elektron-hole melepas foton \(E=h\nu\approx E_g\), jadi warnanya ditentukan celah. Si bercelah tak langsung sehingga rekombinasinya lebih banyak menjadi panas.</p></div>
+<div><h4>Sel surya</h4><p>Kebalikan LED: foton membangkitkan pasangan elektron-hole, lalu medan di sambungan memisahkannya menjadi arus.</p></div>
+<div><h4>BJT dan MOSFET</h4><p>BJT (NPN/PNP) memakai arus basis kecil untuk mengendalikan arus kolektor. MOSFET memakai medan dari gate untuk membuka kanal source–drain.</p></div>
+</div>
+</div>
+<div>
+<div class="fig">
+<svg id="pn" height="230" aria-label="Animasi sambungan p-n dan daerah deplesi"></svg>
+<div class="ctl"><label for="vb">Tegangan bias \(V\) <input id="vb" type="range" min="-3" max="0.7" step="0.05" value="0"></label>
+<span><span id="vbt" class="read"></span></span></div>
+<p class="note">Kotak bertanda − dan + adalah ion akseptor dan donor di daerah deplesi. Lebar deplesi \(W\propto\sqrt{V_{bi}-V}\), dengan \(V_{bi}=0{,}77\) V untuk \(N_A=10^{17}\), \(N_D=10^{16}\ \text{cm}^{-3}\).</p>
+</div>
+<h3>Fabrikasi singkat</h3>
+<ol class="steps" aria-label="Urutan fabrikasi">
+<li><b>Kristal</b>Pertumbuhan Si kristal tunggal</li><li><b>Wafer</b>Potong dan poles</li><li><b>Oksidasi</b>Lapisan SiO₂</li><li><b>Litografi</b>Pola dengan photoresist</li><li><b>Etsa dan doping</b>Daerah p dan n</li><li><b>Deposisi dan metalisasi</b>Lapisan tipis, kontak</li><li><b>Kemas dan uji</b></li>
+</ol>
+<p class="note">Nama node "3 nm" atau "2 nm" adalah nama generasi teknologi, bukan ukuran fisik transistor.</p>
+</div>
+</div>
+
+<div class="latsol">
+<h3>Latihan soal bab 3</h3>
+<p class="note">Soal 1–5 diambil dari bagian Latihan pada materi Semikonduktor (Darminto); soal 6–8 adalah tambahan.</p>
+<details><summary><span class="tag">1</span>Mengapa silikon disebut semikonduktor, bukan konduktor atau isolator?</summary><div class="ans">
+<p>Pada 0 K pita valensi Si terisi penuh dan pita konduksinya kosong, jadi Si bersifat seperti isolator. Namun celahnya hanya 1,12 eV, cukup kecil sehingga pada suhu kamar sebagian elektron tereksitasi termal dan meninggalkan hole (\(n_i\sim10^{10}\ \text{cm}^{-3}\)). Konduktivitasnya berada di antara logam dan isolator, dan yang terpenting bisa dikendalikan oleh suhu, cahaya, medan, dan doping. Pada logam, pita terisi sebagian sehingga banyak keadaan kosong tepat di atas \(E_F\); pada isolator, celahnya beberapa eV.</p>
+</div></details>
+<details><summary><span class="tag">2</span>Batas bawah pita konduksi berada 1,12 eV di atas batas atas pita valensi. Berapa bandgap-nya?</summary><div class="ans">
+<p>\(E_g=E_C-E_V=\) <span class="res">1,12 eV</span>. Nilai ini adalah celah silikon pada 300 K. Foton dengan \(\lambda\lesssim hc/E_g=1107\) nm bisa membangkitkan pasangan elektron-hole.</p>
+</div></details>
+<details><summary><span class="tag">3</span>Silikon didoping fosfor. Tentukan tipe, pembawa mayoritas, dan pembawa minoritasnya.</summary><div class="ans">
+<p>Fosfor (golongan V) punya 5 elektron valensi: 4 membentuk ikatan kovalen dengan Si, dan yang kelima terikat lemah (energi ionisasi sekitar 45 meV), sehingga mudah lepas ke pita konduksi. Hasilnya <span class="res">tipe-n</span>. Pembawa mayoritasnya <span class="res">elektron</span>, pembawa minoritasnya <span class="res">hole</span>.</p>
+</div></details>
+<details><summary><span class="tag">4</span>\(n_i=10^{10}\ \text{cm}^{-3}\), \(N_D=10^{16}\ \text{cm}^{-3}\), donor terionisasi penuh. Perkirakan \(n\) dan \(p\).</summary><div class="ans">
+<p>Karena \(N_D\gg n_i\): \(n\approx N_D=\) <span class="res">\(10^{16}\ \text{cm}^{-3}\)</span>.</p>
+<p>Dari hukum aksi massa: \(p=n_i^2/n=10^{20}/10^{16}=\) <span class="res">\(10^{4}\ \text{cm}^{-3}\)</span>. Doping 1 atom P per sekitar 5 juta atom Si sudah menaikkan \(n\) sejuta kali dan menekan \(p\) sejuta kali.</p>
+</div></details>
+<details><summary><span class="tag">5</span>Mengapa LED bisa menghasilkan cahaya tampak, sedangkan dioda silikon biasa tidak dirancang sebagai sumber cahaya?</summary><div class="ans">
+<p>Warna cahaya ditentukan \(E_g\): \(\lambda\approx1240/E_g\) nm. Celah Si (1,12 eV) memberi sekitar 1107 nm (inframerah). Selain itu Si bercelah <b>tak langsung</b>: dasar pita konduksi dan puncak pita valensi berada di \(k\) berbeda, sehingga rekombinasi memerlukan fonon dan kebanyakan energinya menjadi panas. LED memakai semikonduktor bercelah <b>langsung</b> dengan celah yang sesuai, misalnya GaN (3,4 eV, sekitar 365 nm, dasar LED biru/putih) atau paduan GaAsP/InGaN untuk merah sampai hijau. GaAs (1,42 eV) memberi sekitar 873 nm, yaitu inframerah, sehingga dipakai untuk remote dan laser.</p>
+</div></details>
+<details><summary><span class="tag">6</span>Hitung resistivitas Si dengan \(N_D=10^{16}\ \text{cm}^{-3}\) dan \(\mu_n=1350\ \text{cm}^2/\text{V·s}\), serta posisi \(E_F\) terhadap \(E_i\).</summary><div class="ans">
+<p>Suku hole diabaikan karena \(p\) sangat kecil: \(\sigma\approx qn\mu_n=(1{,}602\times10^{-19})(10^{16})(1350)=2{,}16\ (\Omega\,\text{cm})^{-1}\), sehingga \(\rho=\) <span class="res">0,46 Ω·cm</span>.</p>
+<p>\(E_F-E_i=k_BT\ln(n/n_i)=0{,}02585\ln(10^6)=\) <span class="res">0,36 eV</span> di atas tingkat intrinsik, artinya mendekati pita konduksi.</p>
+</div></details>
+<details><summary><span class="tag">7</span>Sambungan p–n Si dengan \(N_A=10^{17}\) dan \(N_D=10^{16}\ \text{cm}^{-3}\) pada 300 K. Hitung \(V_{bi}\).</summary><div class="ans">
+<p>\(V_{bi}=\dfrac{k_BT}{q}\ln\dfrac{N_AN_D}{n_i^2}=0{,}02585\,\ln\dfrac{10^{33}}{10^{20}}=0{,}02585\times29{,}93=\) <span class="res">0,77 V</span>.</p>
+</div></details>
+<details><summary><span class="tag">8</span>Dioda ideal (\(\eta=1\)) pada 300 K. Berapa kali arusnya naik bila tegangan maju dinaikkan dari 0,5 V ke 0,6 V?</summary><div class="ans">
+<p>Untuk \(qV\gg k_BT\), suku \(-1\) bisa diabaikan: \(\dfrac{I_2}{I_1}=e^{\Delta V/V_T}=e^{0{,}1/0{,}02585}\approx\) <span class="res">48 kali</span>. Kenaikan 60 mV saja sudah menaikkan arus 10 kali. Itulah sebabnya kurva I–V dioda tampak "tiba-tiba menyala" di sekitar 0,6–0,7 V.</p>
+</div></details>
+</div>
+</div></section>
+
+<!-- ============ BAB 4 ============ -->
+<section class="band" id="diel"><div class="wrap">
+<h2><span class="num">4</span>Dielektrik: medan listrik tidak mengalirkan muatan, tetapi menggesernya</h2>
+<p class="sub">Isolator yang ditaruh dalam medan membentuk dipol-dipol kecil. Rapat dipol inilah yang disebut polarisasi \(\mathbf P\).</p>
+
+<div class="cols">
+<div>
+<h3>Dipol dan polarisasi</h3>
+<p>Momen dipol sistem muatan adalah \(\mathbf m=\sum_ie_i\mathbf r_i\). Jika muatan totalnya nol, nilai ini tidak bergantung pada titik asal dan bisa ditulis \(\mathbf m=Q\mathbf a\), dengan \(\mathbf a\) vektor dari pusat muatan negatif ke pusat muatan positif. Satuannya debye: \(1\ \text{D}=3{,}33\times10^{-30}\) C·m. Molekul tak simetris biasanya bernilai 0,5–5 D (air 1,85 D).</p>
+<p>Di dalam materi didefinisikan dua medan: \(\mathbf E\) (dengan \(\nabla\times\mathbf E=0\)) dan pergeseran \(\mathbf D\) (dengan \(\nabla\cdot\mathbf D\) hanya bersumber dari muatan bebas). Materi slide memakai satuan Gauss; versi SI-nya di kanan:</p>
+<div class="eq">\[ \underbrace{\mathbf D=\mathbf E+4\pi\mathbf P,\ \ \varepsilon=1+4\pi\chi}_{\text{Gauss}}\qquad \underbrace{\mathbf D=\varepsilon_0\mathbf E+\mathbf P,\ \ \mathbf P=\varepsilon_0\chi\mathbf E,\ \ \varepsilon_r=1+\chi}_{\text{SI}} \]</div>
+<p>Konstanta dielektrik bergantung pada frekuensi, suhu, kerapatan, dan komposisi. Pada medan sangat kuat hubungan \(P\)–\(E\) tidak lagi linear (saturasi dielektrik). Pada kristal anisotropik, \(\varepsilon\) menjadi tensor \(\varepsilon_{ij}\).</p>
+<div class="key"><b>Jembatan mikro–makro (Clausius–Mossotti):</b> \(\dfrac{\varepsilon_r-1}{\varepsilon_r+2}=\dfrac{N\alpha}{3\varepsilon_0}\), menghubungkan polarisabilitas satu molekul \(\alpha\) dengan \(\varepsilon_r\) bahan.</div>
+</div>
+<div>
+<div class="fig">
+<svg id="pol" height="300" aria-label="Animasi empat jenis polarisasi"></svg>
+<div class="ctl"><label for="ef">Medan \(E\) → <input id="ef" type="range" min="0" max="1" step="0.05" value="0.5"></label></div>
+<p class="note">Geser medan untuk melihat respons tiap mekanisme. Polarisasi orientasi tetap "bergoyang" karena gerak termal melawan penyearahan.</p>
+</div>
+</div>
+</div>
+
+<div class="cols">
+<div>
+<h3>Empat jenis polarisasi</h3>
+<div class="mini">
+<div><h4>Elektronik</h4><p>Awan elektron bergeser terhadap inti. Paling cepat, mampu mengikuti medan hingga frekuensi optik (\(\varepsilon=n^2\)). Ada pada semua materi.</p></div>
+<div><h4>Atomik</h4><p>Atom atau gugus atom dalam molekul bergeser relatif satu sama lain. Bersama elektronik disebut polarisasi deformasi.</p></div>
+<div><h4>Ionik</h4><p>Pada kisi ionik, ion positif bergeser searah medan dan ion negatif berlawanan arah. Respons sampai frekuensi inframerah.</p></div>
+<div><h4>Orientasi</h4><p>Dipol permanen (molekul polar) diarahkan medan, sementara gerak termal mengacaknya. Paling lambat, dan bergantung suhu: \(\alpha_{or}=p^2/3k_BT\) (Debye).</p></div>
+</div>
+<p><b>Dielektrik non-polar</b> tidak punya dipol permanen, jadi hanya polarisasi induksi \(P_\alpha\). <b>Dielektrik polar</b> punya dipol permanen, sehingga \(\dfrac{\varepsilon-1}{4\pi}E=P_\alpha+P_\mu\).</p>
+</div>
+<div>
+<div class="fig">
+<svg id="disp" height="230" aria-label="Spektrum dielektrik terhadap frekuensi"></svg>
+<p class="note">Skema \(\varepsilon'\) terhadap frekuensi. Setiap mekanisme "berhenti" di atas frekuensi karakteristiknya, sehingga \(\varepsilon'\) turun bertingkat. Spektroskopi dielektrik memanfaatkan rentang \(10^{-6}\)–\(10^{12}\) Hz ini.</p>
+</div>
+</div>
+</div>
+
+<div class="latsol">
+<h3>Latihan soal bab 4</h3>
+<details><summary><span class="tag">Hitung</span>Muatan \(+e\) dan \(-e\) terpisah 0,1 nm. Hitung momen dipolnya dalam C·m dan debye, lalu bandingkan dengan air (1,85 D).</summary><div class="ans">
+<p>\(p=ea=(1{,}602\times10^{-19})(10^{-10})=\) <span class="res">\(1{,}60\times10^{-29}\) C·m \(=4{,}8\) D</span>.</p>
+<p>Dipol air lebih kecil (1,85 D) karena muatan pada O dan H hanya parsial, bukan satu muatan elementer penuh.</p>
+</div></details>
+<details><summary><span class="tag">Hitung</span>Dielektrik dengan \(\varepsilon_r=4\) ditempatkan pada medan \(10^5\) V/m. Hitung \(\chi\), \(P\), dan \(D\).</summary><div class="ans">
+<p>\(\chi=\varepsilon_r-1=3\). \(P=\varepsilon_0\chi E=(8{,}85\times10^{-12})(3)(10^5)=\) <span class="res">\(2{,}66\times10^{-6}\ \text{C/m}^2\)</span>.</p>
+<p>\(D=\varepsilon_0\varepsilon_rE=\) <span class="res">\(3{,}54\times10^{-6}\ \text{C/m}^2\)</span>, atau sama dengan \(\varepsilon_0E+P\).</p>
+</div></details>
+<details><summary><span class="tag">Hitung</span>Perkirakan polarisabilitas orientasi molekul air pada 300 K dengan rumus Debye.</summary><div class="ans">
+<p>\(p=1{,}85\ \text{D}=6{,}17\times10^{-30}\) C·m. \(\alpha_{or}=\dfrac{p^2}{3k_BT}=\dfrac{(6{,}17\times10^{-30})^2}{3(1{,}381\times10^{-23})(300)}=\) <span class="res">\(3{,}1\times10^{-39}\ \text{F·m}^2\)</span>.</p>
+<p>Nilai ini kira-kira 2000 kali polarisabilitas elektronik atom kecil (\(\sim10^{-40}\)–\(10^{-41}\)). Itulah sebabnya \(\varepsilon_r\) air statis (~80) jauh lebih besar dari \(n^2\) optiknya (~1,8).</p>
+</div></details>
+<details><summary><span class="tag">Konsep</span>Mengapa \(\varepsilon_r\) air sekitar 80 pada frekuensi rendah, tetapi hanya sekitar 1,8 (\(=n^2\)) pada frekuensi cahaya tampak?</summary><div class="ans">
+<p>Pada frekuensi rendah, keempat mekanisme sempat mengikuti medan, termasuk orientasi dipol permanen air yang sangat besar kontribusinya. Molekul butuh waktu (sekitar \(10^{-11}\) s) untuk berputar, jadi di atas sekitar 10–100 GHz orientasi tidak lagi bisa mengikuti. Pada frekuensi optik (\(\sim10^{15}\) Hz) hanya awan elektron yang cukup ringan untuk merespons, sehingga yang tersisa \(\varepsilon_r=n^2\approx1{,}33^2\). Ini contoh relasi Maxwell \(\varepsilon=n^2\) yang hanya berlaku untuk bagian elektronik.</p>
+</div></details>
+<details><summary><span class="tag">Konsep</span>Jelaskan perbedaan dielektrik polar dan non-polar, beri contoh masing-masing.</summary><div class="ans">
+<p>Non-polar: pusat muatan positif dan negatif molekul berimpit tanpa medan, misalnya N₂, CO₂, CH₄, atau benzena. Polarisasinya hanya hasil induksi (elektronik dan atomik), sehingga hampir tidak bergantung suhu. Polar: molekul sudah punya dipol permanen, misalnya H₂O, NH₃, atau HCl. Selain induksi, ada polarisasi orientasi yang mengecil saat suhu naik (\(\propto1/T\)). Pengukuran \(\varepsilon\) terhadap suhu bisa membedakan keduanya dan memberi nilai \(p\).</p>
+</div></details>
+</div>
+</div></section>
+
+<!-- ============ BAB 5 ============ -->
+<section class="band" id="dft"><div class="wrap">
+<h2><span class="num">5</span>DFT dan MD: struktur menentukan interaksi, interaksi menentukan sifat</h2>
+<p class="sub">Dua metode komputasi yang saling melengkapi. MD menggerakkan atom secara klasik, DFT menghitung elektron secara kuantum.</p>
+
+<div class="cols">
+<div>
+<h3>Simulasi dinamika molekuler (MD)</h3>
+<p>Atom diperlakukan sebagai partikel klasik. Gaya diambil dari gradien energi potensial, lalu persamaan Newton diintegrasikan langkah demi langkah (biasanya ~1 fs per langkah, dengan algoritma Verlet):</p>
+<div class="eq">\[ m_i\frac{d^2\mathbf r_i}{dt^2}=\mathbf F_i=-\nabla_iU,\qquad U=\sum_{i\lt j}u_2(r_{ij})+\sum u_3+\dots \]</div>
+<p>Contoh potensial pasangan yang paling sering dipakai adalah Lennard-Jones, \(u(r)=4\varepsilon[(\sigma/r)^{12}-(\sigma/r)^{6}]\): tolak-menolak kuat pada jarak dekat, tarik-menarik lemah pada jarak jauh, dengan minimum di \(r=2^{1/6}\sigma\). Keluaran MD berupa lintasan atom, yang dipakai untuk menghitung struktur stabil, suhu, difusi, dan sifat termal. Struktur hasil MD lalu menjadi masukan DFT.</p>
+</div>
+<div class="fig">
+<canvas id="md" height="300" aria-label="Simulasi dinamika molekuler Lennard-Jones"></canvas>
+<div class="ctl"><label for="mdT">Suhu target <input id="mdT" type="range" min="0.05" max="2" step="0.05" value="0.4"></label><button id="mdR" type="button">Acak ulang</button><span>\(T^*\) = <span id="mdTv" class="read"></span></span></div>
+<p class="note">MD sungguhan dengan potensial Lennard-Jones dan integrator velocity-Verlet (satuan tereduksi). Pada suhu rendah atom mengkristal membentuk kisi heksagonal; pada suhu tinggi struktur itu meleleh.</p>
+</div>
+</div>
+
+<div class="cols">
+<div>
+<h3>Teori fungsional kerapatan (DFT)</h3>
+<p>Hamiltonian lengkap \(H=T_e+T_n+V_{ee}+V_{nn}+V_{en}\) tidak mungkin diselesaikan untuk banyak elektron. Langkah penyederhanaannya:</p>
+<div class="mini">
+<div><h4>Born–Oppenheimer</h4><p>Inti jauh lebih berat dan lambat, sehingga dianggap diam. Yang tersisa hanya masalah elektron dalam potensial inti tetap.</p></div>
+<div><h4>Hohenberg–Kohn</h4><p>Energi keadaan dasar adalah fungsional unik dari kerapatan elektron \(n(\mathbf r)\). Variabelnya turun dari \(3N\) koordinat menjadi 3 koordinat.</p></div>
+<div><h4>Kohn–Sham</h4><p>Sistem berinteraksi diganti elektron-elektron tak berinteraksi dalam potensial efektif yang menghasilkan \(n(\mathbf r)\) yang sama.</p></div>
+</div>
+<div class="eq">\[ \left[-\frac{\hbar^2}{2m}\nabla^2+V_{ext}+V_H[n]+V_{xc}[n]\right]\psi_i=\varepsilon_i\psi_i,\qquad n(\mathbf r)=\sum_i|\psi_i(\mathbf r)|^2 \]</div>
+<p>Semua ketidaktahuan kita dikumpulkan dalam potensial pertukaran–korelasi \(V_{xc}\) (LDA, GGA-PBE, hibrida HSE). Karena \(V_H\) dan \(V_{xc}\) bergantung pada \(n\), sedangkan \(n\) bergantung pada \(\psi\), persamaan ini diselesaikan secara swakonsisten (SCF).</p>
+<div class="key"><b>Catatan ujian:</b> GGA-PBE cenderung meremehkan celah pita semikonduktor. Hibrida seperti HSE06 lebih dekat ke eksperimen tetapi jauh lebih mahal.</div>
+</div>
+<div>
+<h3>Siklus swakonsisten (SCF)</h3>
+<ol class="steps" id="scf" aria-label="Siklus SCF">
+<li><b>1. Tebak \(n(\mathbf r)\)</b>Dari superposisi atom</li>
+<li><b>2. Bangun \(V_{eff}\)</b>\(V_{ext}+V_H+V_{xc}\)</li>
+<li><b>3. Selesaikan KS</b>Dapat \(\psi_i,\varepsilon_i\)</li>
+<li><b>4. \(n\) baru</b>\(\sum|\psi_i|^2\)</li>
+<li><b>5. Konvergen?</b>Jika belum, campur dan ulang ke 2</li>
+</ol>
+<p>Setelah konvergen, keluarannya meliputi energi total, gaya, kerapatan muatan, kerapatan spin, rapat keadaan (DOS), dan struktur pita.</p>
+<h3>Contoh hasil dari materi: grafena dan h-BN</h3>
+<div class="mini">
+<div><h4>Grafena murni</h4><p>Celah pita nol, semimetal, non-magnetik.</p></div>
+<div><h4>Grafena dengan 1 kekosongan</h4><p>Muncul keadaan cacat di sekitar \(E_F\) akibat ikatan σ dan π yang terputus. Sifatnya menjadi mirip logam, dan muncul momen magnet kecil (~0,04 \(\mu_B\)/sel).</p></div>
+</div>
+</div>
+</div>
+
+<div class="latsol">
+<h3>Latihan soal bab 5</h3>
+<details><summary><span class="tag">Konsep</span>Jelaskan peran pendekatan Born–Oppenheimer, teorema Hohenberg–Kohn, dan persamaan Kohn–Sham dalam DFT.</summary><div class="ans">
+<p><b>Born–Oppenheimer:</b> karena \(m_{inti}\gg m_e\), inti dianggap diam sehingga suku \(T_n\) hilang dan \(V_{nn}\) menjadi konstanta. Masalahnya tinggal elektron dalam potensial luar \(V_{ext}\) dari inti.</p>
+<p><b>Hohenberg–Kohn:</b> (1) \(V_{ext}\) ditentukan secara unik oleh \(n(\mathbf r)\) keadaan dasar, sehingga semua sifat adalah fungsional dari \(n\). (2) Fungsional energi \(E[n]\) minimum tepat pada \(n\) yang benar (prinsip variasi).</p>
+<p><b>Kohn–Sham:</b> menyediakan cara praktis. Sistem fiktif elektron tak berinteraksi yang kerapatannya sama dengan sistem nyata, sehingga energi kinetik bisa dihitung tepat dan sisa efek banyak-benda masuk ke \(E_{xc}[n]\).</p>
+</div></details>
+<details><summary><span class="tag">Konsep</span>Mengapa persamaan Kohn–Sham harus diselesaikan secara iteratif?</summary><div class="ans">
+<p>Potensial efektif \(V_{eff}=V_{ext}+V_H[n]+V_{xc}[n]\) bergantung pada kerapatan \(n\), sementara \(n=\sum|\psi_i|^2\) baru diketahui setelah persamaannya diselesaikan. Persoalannya melingkar, jadi dimulai dari tebakan \(n\), lalu dihitung \(V_{eff}\), diselesaikan \(\psi\), dan dihitung \(n\) baru. Siklus diulang sampai \(n\) masuk dan \(n\) keluar sama dalam toleransi tertentu (misalnya perubahan energi \(\lt 10^{-6}\) Ry).</p>
+</div></details>
+<details><summary><span class="tag">Hitung</span>Argon dimodelkan dengan Lennard-Jones, \(\sigma=0{,}34\) nm. Di jarak berapa gaya antaratomnya nol? Berapa langkah MD diperlukan untuk mensimulasikan 1 ns dengan langkah waktu 1 fs?</summary><div class="ans">
+<p>\(F=-du/dr=0\) memberi \(r_{min}=2^{1/6}\sigma=1{,}122\times0{,}34=\) <span class="res">0,382 nm</span>. Di situ energinya \(u=-\varepsilon\).</p>
+<p>Jumlah langkah \(=10^{-9}/10^{-15}=\) <span class="res">\(10^{6}\) langkah</span>. Langkah waktu harus jauh lebih kecil dari periode vibrasi tercepat (~10–100 fs), sehingga MD sulit menjangkau proses yang lebih lama dari mikrodetik.</p>
+</div></details>
+<details><summary><span class="tag">Konsep</span>Apa beda MD klasik dan DFT dari sisi apa yang dihitung, biaya, dan keluarannya? Mengapa keduanya sering digabung?</summary><div class="ans">
+<p>MD klasik menghitung gerak atom dengan gaya dari potensial empirik. Biayanya murah, sehingga bisa jutaan atom dan nanodetik, tetapi tidak ada elektron di dalamnya: tidak ada pita, DOS, atau spin. DFT menghitung struktur elektronik dari prinsip pertama. Hasilnya akurat untuk energi, pita, DOS, dan muatan, tetapi mahal (skala ~\(N^3\)) dan terbatas pada ratusan atom. Dalam alur kerja materi, MD dipakai untuk mencari struktur yang stabil secara termal, lalu struktur itu dijadikan masukan DFT untuk menghitung kerapatan muatan, spin, DOS, dan pita energi.</p>
+</div></details>
+</div>
+</div></section>
+
+<!-- ============ BAB 6 ============ -->
+<section class="band" id="kuasi"><div class="wrap">
+<h2><span class="num">6</span>Kuasipartikel: eksitasi kolektif yang berperilaku seperti partikel</h2>
+<p class="sub">Dalam sistem berkorelasi kuat, partikel-partikel saling memengaruhi begitu erat sehingga yang bergerak bukan lagi elektron tunggal, melainkan "paket" eksitasi kolektif. Paket ini punya energi, momentum, dan massa efektif, tetapi bukan partikel fundamental.</p>
+
+<div class="cards">
+<div><svg viewBox="0 0 260 120" aria-label="Plasmon"><g fill="var(--ink)" opacity=".7"><circle cx="40" cy="60" r="7"/><circle cx="90" cy="60" r="7"/><circle cx="140" cy="60" r="7"/><circle cx="190" cy="60" r="7"/><circle cx="240" cy="60" r="7"/></g><g class="a-osc"><ellipse cx="140" cy="60" rx="118" ry="30" fill="var(--cop)" opacity=".35"/></g><text x="8" y="112" font-size="13" fill="var(--mute)">awan elektron berosilasi terhadap ion</text></svg>
+<h4>Plasmon</h4><p>Kuanta osilasi kolektif gas elektron bebas terhadap latar ion positif, dengan \(\omega_p=\sqrt{ne^2/\varepsilon_0m}\). Cahaya di bawah \(\omega_p\) dipantulkan, itulah sebabnya logam mengilap.</p></div>
+<div><svg viewBox="0 0 260 120" aria-label="Eksiton"><circle cx="130" cy="60" r="34" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/><circle cx="130" cy="60" r="9" fill="none" stroke="var(--blue)" stroke-width="3"/><text x="125" y="65" font-size="13" fill="var(--blue)">h</text><g class="a-orbit"><circle cx="164" cy="60" r="7" fill="var(--cop)"/></g><text x="8" y="112" font-size="13" fill="var(--mute)">elektron mengorbit hole</text></svg>
+<h4>Eksiton (Frenkel, 1931)</h4><p>Pasangan elektron–hole yang terikat Coulomb, mirip atom hidrogen. Jenis Wannier–Mott berjari-jari besar (semikonduktor), jenis Frenkel kecil dan terlokalisasi (kristal molekul).</p></div>
+<div><svg viewBox="0 0 260 120" aria-label="Polaron"><g class="a-glide"><g fill="var(--ink)" opacity=".55"><circle cx="20" cy="38" r="6"/><circle cx="60" cy="38" r="6"/><circle cx="20" cy="82" r="6"/><circle cx="60" cy="82" r="6"/></g><circle cx="40" cy="60" r="20" fill="var(--cop)" opacity=".18"/><circle cx="40" cy="60" r="8" fill="var(--cop)"/></g><g fill="var(--ink)" opacity=".3"><circle cx="100" cy="30" r="6"/><circle cx="150" cy="30" r="6"/><circle cx="200" cy="30" r="6"/><circle cx="100" cy="90" r="6"/><circle cx="150" cy="90" r="6"/><circle cx="200" cy="90" r="6"/></g><text x="8" y="114" font-size="13" fill="var(--mute)">elektron membawa distorsi kisi</text></svg>
+<h4>Polaron (Landau, 1933)</h4><p>Elektron yang "berbaju" distorsi kisi: elektron ditambah awan fonon yang ikut bersamanya. Massanya lebih berat dari elektron biasa. Ada polaron kecil (terlokalisasi) dan besar.</p></div>
+<div><svg viewBox="0 0 260 120" aria-label="Soliton"><line x1="0" y1="90" x2="260" y2="90" stroke="var(--line)"/><g class="a-glide"><path d="M-30 90 C 0 90, 10 30, 30 30 C 50 30, 60 90, 90 90" fill="var(--blue)" opacity=".75"/></g><text x="8" y="112" font-size="13" fill="var(--mute)">pulsa tetap bentuk saat merambat</text></svg>
+<h4>Soliton</h4><p>Gelombang soliter yang mempertahankan bentuk dan kecepatannya tanpa menyebar, karena efek nonlinear tepat mengimbangi dispersi (Zabusky &amp; Kruskal, 1965).</p></div>
+<div><svg viewBox="0 0 260 120" aria-label="Flukson"><rect x="10" y="10" width="240" height="90" rx="10" fill="var(--card)"/><g fill="none" stroke="var(--blue)" stroke-width="2"><circle cx="50" cy="35" r="10"/><circle cx="110" cy="35" r="10"/><circle cx="170" cy="35" r="10"/><circle cx="230" cy="35" r="10"/><circle cx="80" cy="75" r="10"/><circle cx="140" cy="75" r="10"/><circle cx="200" cy="75" r="10"/></g><g fill="var(--blue)"><circle cx="50" cy="35" r="2.5"/><circle cx="110" cy="35" r="2.5"/><circle cx="170" cy="35" r="2.5"/><circle cx="230" cy="35" r="2.5"/><circle cx="80" cy="75" r="2.5"/><circle cx="140" cy="75" r="2.5"/><circle cx="200" cy="75" r="2.5"/></g><text x="8" y="114" font-size="13" fill="var(--mute)">kisi vorteks fluks dalam superkonduktor tipe II</text></svg>
+<h4>Flukson</h4><p>Kuantum fluks magnet yang menembus superkonduktor tipe II tanpa merusak keadaan superkonduktornya. Setiap vorteks membawa \(\Phi_0=h/2e=2{,}07\times10^{-15}\) Wb.</p></div>
+<div><svg id="sky" viewBox="0 0 260 120" aria-label="Skyrmion magnetik"></svg>
+<h4>Skyrmion</h4><p>Tekstur spin berbentuk pusaran yang stabil secara topologis. Spin di pusat menghadap ke bawah, di tepi ke atas, dan berputar di antaranya. Ukurannya nanometer dan bisa digerakkan, sehingga dilirik untuk memori spintronik.</p></div>
+</div>
+
+<div class="cols" style="margin-top:20px">
+<div>
+<h3>Partikel atau kuasipartikel?</h3>
+<p>Elektron dan foton adalah partikel fundamental. Kuasipartikel muncul dari interaksi kolektif dan hanya ada di dalam materi. Contoh yang paling akrab adalah fonon, kuanta getaran kisi (konsep Tamm 1930, nama dari Frenkel 1935). Perbandingannya: panjang gelombang foton tampak \(\sim10^{-6}\) m, sedangkan fonon paling pendek \(\sim a\approx10^{-10}\) m.</p>
+<h3>Model spin kisi untuk skyrmion</h3>
+<div class="eq">\[ \mathcal H=-J\sum\mathbf m_i\cdot\mathbf m_{i+\hat x}-D\sum\left(\mathbf m_i\times\mathbf m_{i+\hat x}\cdot\hat x\right)-B\sum m_i^z+\dots \]</div>
+<p>Suku \(J\) (pertukaran) ingin semua spin sejajar. Suku \(D\) (Dzyaloshinskii–Moriya, muncul bila simetri inversi patah) ingin spin terpilin. Suku \(B\) (Zeeman) ingin spin searah medan. Persaingan ketiganya menghasilkan fase heliks, kristal skyrmion, lalu feromagnet saat \(B\) dinaikkan.</p>
+</div>
+<div>
+<h3>Material topologi</h3>
+<div class="mini">
+<div><h4>Isolator topologi</h4><p>Bagian dalamnya isolator, tetapi permukaannya menghantar melalui keadaan permukaan yang dilindungi topologi.</p></div>
+<div><h4>Semimetal Weyl</h4><p>Pita bersentuhan di titik-titik Weyl. Eksitasinya berperilaku seperti fermion Weyl tak bermassa.</p></div>
+<div><h4>Superkonduktor</h4><p>Pasangan Cooper mengalir tanpa hambatan. Medan magnet menembus sebagai flukson pada tipe II.</p></div>
+</div>
+<p class="note">Bagian ini menyusun ulang isi slide "Sistem Berkorelasi Kuat dan Kuasipartikel" (Darminto). Soal hitungan di bawah menambahkan rumus standar yang tidak tercantum di slide.</p>
+</div>
+</div>
+
+<div class="latsol">
+<h3>Latihan soal bab 6</h3>
+<details><summary><span class="tag">Hitung</span>Hitung frekuensi plasma dan energi plasmon tembaga (\(n=8{,}47\times10^{28}\ \text{m}^{-3}\)). Mengapa logam memantulkan cahaya tampak?</summary><div class="ans">
+<p>\(\omega_p=\sqrt{\dfrac{ne^2}{\varepsilon_0m}}=\sqrt{\dfrac{(8{,}47\times10^{28})(1{,}602\times10^{-19})^2}{(8{,}85\times10^{-12})(9{,}11\times10^{-31})}}=\) <span class="res">\(1{,}64\times10^{16}\) rad/s</span>, sehingga \(\hbar\omega_p\approx\) <span class="res">10,8 eV</span>.</p>
+<p>Cahaya tampak (1,6–3,3 eV) berada jauh di bawah \(\hbar\omega_p\). Di bawah frekuensi plasma, \(\varepsilon(\omega)=1-\omega_p^2/\omega^2\lt 0\), sehingga gelombang tidak bisa merambat masuk dan dipantulkan. Warna kemerahan tembaga berasal dari transisi pita d, bukan dari plasmon bebas.</p>
+</div></details>
+<details><summary><span class="tag">Hitung</span>Eksiton Wannier di GaAs: \(\mu=0{,}058\,m_e\), \(\varepsilon_r=12{,}9\). Hitung energi ikat dan jari-jari Bohr eksiton.</summary><div class="ans">
+<p>Pakai model hidrogen dengan massa tereduksi dan layar dielektrik: \(E_b=13{,}6\ \text{eV}\cdot\dfrac{\mu/m_e}{\varepsilon_r^2}=13{,}6\times\dfrac{0{,}058}{166{,}4}=\) <span class="res">4,7 meV</span>.</p>
+<p>\(a_X=a_0\dfrac{\varepsilon_r}{\mu/m_e}=0{,}0529\times\dfrac{12{,}9}{0{,}058}=\) <span class="res">11,8 nm</span>, puluhan kali konstanta kisi. Ini sebabnya disebut eksiton "besar" (Wannier). Karena \(E_b\lt k_BT\) (25 meV), eksiton GaAs mudah terdisosiasi pada suhu kamar.</p>
+</div></details>
+<details><summary><span class="tag">Hitung</span>Tunjukkan bahwa kuantum fluks \(\Phi_0=h/2e\) sesuai dengan nilai di slide, \(2\times10^{-7}\) G·cm².</summary><div class="ans">
+<p>\(\Phi_0=\dfrac{6{,}626\times10^{-34}}{2(1{,}602\times10^{-19})}=\) <span class="res">\(2{,}07\times10^{-15}\) Wb</span>. Karena \(1\ \text{Wb}=10^8\ \text{G·cm}^2\), maka \(\Phi_0=2{,}07\times10^{-7}\ \text{G·cm}^2\). Cocok. Faktor 2 di penyebut menunjukkan pembawa muatannya adalah pasangan Cooper (\(2e\)).</p>
+</div></details>
+<details><summary><span class="tag">Konsep</span>Apa perbedaan partikel dan kuasipartikel? Beri tiga contoh kuasipartikel beserta "bahan penyusunnya".</summary><div class="ans">
+<p>Partikel fundamental (elektron, foton) ada di ruang hampa dan tidak tersusun dari apa pun. Kuasipartikel adalah eksitasi kolektif banyak partikel di dalam materi yang secara efektif berperilaku seperti partikel: punya energi, momentum kristal, massa efektif, dan statistik. Kuasipartikel hilang jika materinya tidak ada. Contoh: <b>fonon</b> (getaran kolektif atom), <b>plasmon</b> (osilasi kolektif gas elektron), <b>polaron</b> (elektron ditambah distorsi kisi), <b>eksiton</b> (elektron ditambah hole), dan <b>magnon/skyrmion</b> (konfigurasi kolektif spin).</p>
+</div></details>
+<details><summary><span class="tag">Konsep</span>Dalam Hamiltonian spin skyrmion, suku mana yang menstabilkan skyrmion dan mengapa diperlukan material tanpa simetri inversi?</summary><div class="ans">
+<p>Suku pertukaran \(J\) saja hanya menghasilkan feromagnet atau antiferomagnet kolinear. Skyrmion butuh suku Dzyaloshinskii–Moriya \(D(\mathbf m_i\times\mathbf m_j)\), yang lebih menyukai spin tetangga saling terpilin dengan kiralitas tertentu. Suku DMI hanya tidak nol jika simetri inversi patah: pada kristal non-sentrosimetrik seperti MnSi (B20) atau Cu₂OSeO₃, atau pada antarmuka lapisan tipis. Medan Zeeman \(B\) lalu memilih fase kristal skyrmion di antara fase heliks dan feromagnet.</p>
+</div></details>
+</div>
+</div></section>
+
+<!-- ============ RUMUS ============ -->
+<section class="band" id="rumus"><div class="wrap">
+<h2>Lembar rumus sebelum masuk ruang ujian</h2>
+<div class="scroll">
+<table class="stack"><thead><tr><th>Topik</th><th>Rumus</th><th>Arti kunci</th></tr></thead><tbody>
+<tr><td>Drude</td><td>\(\sigma=ne^2\tau/m\)</td><td>Konduktivitas dari waktu relaksasi</td></tr>
+<tr><td>Energi Fermi</td><td>\(E_F=\frac{\hbar^2}{2m}(3\pi^2n)^{2/3}\)</td><td>Hanya bergantung pada kerapatan elektron</td></tr>
+<tr><td>Kapasitas panas elektron</td><td>\(C_V\approx\frac{\pi^2}{2}Nk_B\,T/T_F\)</td><td>Linear terhadap \(T\), kecil</td></tr>
+<tr><td>Hall</td><td>\(R_H=-1/ne,\ V_H=IB/net\)</td><td>Tanda memberi jenis pembawa</td></tr>
+<tr><td>Celah NFE</td><td>\(E_g=2|U_G|\) di \(k=\pm n\pi/a\)</td><td>Difraksi Bragg, gelombang berdiri</td></tr>
+<tr><td>Tight binding 1D</td><td>\(E=E_0-J_0-2J\cos ka\)</td><td>Lebar \(4J\), \(m^*=\hbar^2/2Ja^2\)</td></tr>
+<tr><td>Pembawa</td><td>\(n=N_Ce^{-(E_C-E_F)/k_BT}\)</td><td>Non-degenerate</td></tr>
+<tr><td>Aksi massa</td><td>\(np=n_i^2\)</td><td>Berlaku juga untuk ekstrinsik</td></tr>
+<tr><td>Konduktivitas semikonduktor</td><td>\(\sigma=q(n\mu_n+p\mu_p)\)</td><td>Dua jenis pembawa</td></tr>
+<tr><td>Potensial built-in</td><td>\(V_{bi}=\frac{k_BT}{q}\ln\frac{N_AN_D}{n_i^2}\)</td><td>Penghalang sambungan p–n</td></tr>
+<tr><td>Shockley</td><td>\(I=I_s(e^{qV/\eta k_BT}-1)\)</td><td>Arus dioda</td></tr>
+<tr><td>Dielektrik (SI)</td><td>\(D=\varepsilon_0E+P,\ \varepsilon_r=1+\chi\)</td><td>Gauss: \(D=E+4\pi P\)</td></tr>
+<tr><td>Clausius–Mossotti</td><td>\(\frac{\varepsilon_r-1}{\varepsilon_r+2}=\frac{N\alpha}{3\varepsilon_0}\)</td><td>Mikro ke makro</td></tr>
+<tr><td>Kohn–Sham</td><td>\([-\frac{\hbar^2}{2m}\nabla^2+V_{eff}[n]]\psi_i=\varepsilon_i\psi_i\)</td><td>Diselesaikan secara SCF</td></tr>
+<tr><td>Plasmon</td><td>\(\omega_p=\sqrt{ne^2/\varepsilon_0m}\)</td><td>Batas pantulan logam</td></tr>
+<tr><td>Kuantum fluks</td><td>\(\Phi_0=h/2e\)</td><td>Pasangan Cooper</td></tr>
+</tbody></table>
+</div>
+<p class="note">Konstanta: \(\hbar=1{,}055\times10^{-34}\) J·s, \(m_e=9{,}11\times10^{-31}\) kg, \(e=1{,}602\times10^{-19}\) C, \(k_B=1{,}381\times10^{-23}\) J/K \(=8{,}62\times10^{-5}\) eV/K, \(k_BT(300\ \text{K})=25{,}9\) meV, \(\varepsilon_0=8{,}85\times10^{-12}\) F/m, \(hc=1240\) eV·nm.</p>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+<p>Disusun dari materi kuliah Fisika Zat Mampat: Elektron Bebas dalam Logam, Dinamika Elektron (NFE, tight binding, pseudopotensial, APW), Semikonduktor, Dielektrik, DFT &amp; MD, serta Sistem Berkorelasi Kuat dan Kuasipartikel. Semua angka latihan dihitung ulang dari konstanta di lembar rumus.</p>
+</div></footer>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+const sup=x=>{const s='⁰¹²³⁴⁵⁶⁷⁸⁹';return String(x).replace('-','⁻').replace(/\d/g,d=>s[d])};
+const sci=v=>{if(v===0)return'0';let e=Math.floor(Math.log10(v)+1e-9);let m=v/10**e;if(m>=9.995){m/=10;e++}return (m.toFixed(2).replace('.',','))+' × 10'+sup(e)};
+const pathOf=(pts)=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+const text=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||13}" fill="${o.f||'var(--ink)'}" text-anchor="${o.a||'start'}">${t}</text>`;
+const resolve=el=>{const d=document.createElement('span');d.style.color=el;document.body.appendChild(d);const c=getComputedStyle(d).color;d.remove();return c};
+
+/* math */
+const math=()=>{try{renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}};
+window.addEventListener('load',()=>{if(window.renderMathInElement)math();else setTimeout(math,800)});
+
+/* ---------- Drude hero ---------- */
+try{
+const cv=$('drude'),cx=cv.getContext('2d');let W=0,H=0,ions=[],els=[];
+const setup=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=300;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);ions=[];const g=48;for(let x=g/2;x<W;x+=g)for(let y=g/2;y<H;y+=g)ions.push([x,y]);if(!els.length)for(let i=0;i<60;i++){const a=Math.random()*6.28;els.push({x:Math.random()*W,y:Math.random()*H,vx:Math.cos(a)*2,vy:Math.sin(a)*2,t:[]})}};
+const roD=new ResizeObserver(setup);roD.observe(cv);
+let drift=0,avg=0;
+const step=()=>{const E=+$('eF').value;cx.clearRect(0,0,W,H);
+cx.fillStyle='rgba(255,255,255,.85)';for(const [x,y] of ions){cx.beginPath();cx.arc(x,y,6,0,6.283);cx.fill()}
+// field arrow
+cx.strokeStyle='#ffc61a';cx.fillStyle='#ffc61a';cx.lineWidth=2;if(E>0){cx.beginPath();cx.moveTo(14,H-14);cx.lineTo(14+E*12,H-14);cx.stroke();cx.beginPath();cx.moveTo(18+E*12,H-14);cx.lineTo(10+E*12,H-19);cx.lineTo(10+E*12,H-9);cx.fill();cx.font='13px sans-serif';cx.fillText('E',20+E*12,H-10)}
+let sum=0;
+for(const e of els){e.vx-=E*0.012;e.x+=e.vx;e.y+=e.vy;sum+=e.vx;
+if(Math.random()<0.02){const a=Math.random()*6.28;e.vx=Math.cos(a)*2;e.vy=Math.sin(a)*2;e.hit=8}
+if(e.x<0)e.x+=W;if(e.x>W)e.x-=W;if(e.y<0)e.y+=H;if(e.y>H)e.y-=H;
+e.t.push([e.x,e.y]);if(e.t.length>10)e.t.shift();
+cx.strokeStyle='rgba(255,122,61,.35)';cx.lineWidth=1.5;cx.beginPath();e.t.forEach((p,i)=>{if(i&&Math.abs(p[0]-e.t[i-1][0])<20&&Math.abs(p[1]-e.t[i-1][1])<20)cx.lineTo(p[0],p[1]);else cx.moveTo(p[0],p[1])});cx.stroke();
+cx.fillStyle=e.hit>0?'#ffc61a':'#ff7a3d';cx.beginPath();cx.arc(e.x,e.y,e.hit>0?5:3.5,0,6.283);cx.fill();if(e.hit>0)e.hit--}
+avg=avg*0.97+(sum/els.length)*0.03;$('vd').textContent=(E===0?'≈ 0':(-avg).toFixed(2)+' px/frame, ke kiri');
+if(!reduce)requestAnimationFrame(step)};
+setup();step();$('eF').addEventListener('input',()=>{if(reduce)step()});
+}catch(e){}
+
+/* ---------- Fermi-Dirac ---------- */
+try{
+const sv=$('fd');
+const draw=()=>{const W=sv.clientWidth||500,H=250,T=+$('fdT').value,kT=8.617e-5*T;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const L=40,R=W-14,Tp=16,B=H-34,X=e=>L+(e+0.5)/1*(R-L),Y=f=>B-f*(B-Tp);
+const pts=[];for(let i=0;i<=300;i++){const e=-0.5+i/300;const f=kT===0?(e<0?1:e===0?0.5:0):1/(Math.exp(e/kT)+1);pts.push([X(e),Y(f)])}
+let s=`<rect x="${X(-2*kT)}" y="${Tp}" width="${Math.max(0,X(2*kT)-X(-2*kT))}" height="${B-Tp}" fill="#ffc61a" opacity=".35"/>`;
+s+=`<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="var(--ink)"/><line x1="${L}" y1="${Tp}" x2="${L}" y2="${B}" stroke="var(--ink)"/>`;
+s+=`<line x1="${X(0)}" y1="${Tp}" x2="${X(0)}" y2="${B}" stroke="var(--mute)" stroke-dasharray="4 4"/>`;
+s+=`<path d="${pathOf(pts)}" fill="none" stroke="var(--cop)" stroke-width="3"/>`;
+s+=text(L-6,Y(1)+4,'1',{a:'end'})+text(L-6,Y(.5)+4,'½',{a:'end'})+text(L-6,B+4,'0',{a:'end'});
+s+=text(X(0),B+18,'E = E<tspan dy="4" font-size="10">F</tspan>',{a:'middle'})+text(X(-0.4),B+18,'−0,4 eV',{a:'middle',f:'var(--mute)'})+text(X(0.4),B+18,'+0,4 eV',{a:'middle',f:'var(--mute)'});
+s+=text(L+6,Tp+14,'f(E)')+text(R,B-8,'E − E<tspan dy="4" font-size="10">F</tspan>',{a:'end',f:'var(--mute)'});
+sv.innerHTML=s;$('fdTv').textContent=T+' K';$('fdkT').textContent=(kT*1000).toFixed(1).replace('.',',')+' meV'};
+const roF=new ResizeObserver(draw);roF.observe(sv);$('fdT').addEventListener('input',draw);draw();
+}catch(e){}
+
+/* ---------- NFE bands ---------- */
+try{
+const sv=$('nfe');
+const draw=()=>{const W=sv.clientWidth||500,H=270,U=+$('ug').value;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const L=44,R=W-14,Tp=12,B=H-32,kmax=1.6,Emax=3.2,X=k=>L+(k+kmax)/(2*kmax)*(R-L),Y=E=>B-E/Emax*(B-Tp);
+const e0=k=>k*k; // units hbar^2 (pi/a)^2/2m, k in units pi/a
+const lo=[],hi=[],fr=[];
+for(let i=0;i<=400;i++){const k=-kmax+2*kmax*i/400;fr.push([X(k),Y(e0(k))]);
+const g=k>=0?2:-2;const a=e0(k),b=e0(k-g);const m=(a+b)/2,d=Math.sqrt(((a-b)/2)**2+U*U);
+// lower band follows parabola for |k|<1, upper for |k|>1
+let El,Eu; if(Math.abs(k)<=1){El=m-d;Eu=null}else{Eu=m+d;El=null}
+if(El!==null)lo.push([X(k),Y(El)]);else hi.push([X(k),Y(Eu)])}
+const hiL=hi.filter(p=>p[0]<X(0)),hiR=hi.filter(p=>p[0]>X(0));
+let s=`<rect x="${L}" y="${Y(1+U)}" width="${R-L}" height="${Math.max(0,Y(1-U)-Y(1+U))}" fill="#ffc61a" opacity=".3"/>`;
+s+=`<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="var(--ink)"/><line x1="${X(0)}" y1="${Tp}" x2="${X(0)}" y2="${B}" stroke="var(--line)"/>`;
+for(const k of[-1,1])s+=`<line x1="${X(k)}" y1="${Tp}" x2="${X(k)}" y2="${B}" stroke="var(--mute)" stroke-dasharray="3 4"/>`;
+s+=`<path d="${pathOf(fr)}" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+for(const p of[lo,hiL,hiR])if(p.length)s+=`<path d="${pathOf(p)}" fill="none" stroke="var(--blue)" stroke-width="3.2"/>`;
+s+=text(X(-1),B+18,'−π/a',{a:'middle'})+text(X(1),B+18,'π/a',{a:'middle'})+text(X(0),B+18,'0',{a:'middle'})+text(R,B-6,'k',{a:'end'})+text(L+4,Tp+12,'E');
+if(U>0)s+=text(R-4,(Y(1+U)+Y(1-U))/2+4,'celah',{a:'end',f:'var(--ink)'});
+sv.innerHTML=s;$('egv').textContent=(2*U).toFixed(1).replace('.',',')+' (satuan)'};
+const roN=new ResizeObserver(draw);roN.observe(sv);$('ug').addEventListener('input',draw);draw();
+}catch(e){}
+
+/* ---------- standing waves ---------- */
+try{
+const sv=$('psi');let ph=0;
+const draw=()=>{const W=sv.clientWidth||500,H=150;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const L=10,R=W-10,B=H-24,A=B-14,n=4,X=x=>L+x/n*(R-L);const c=[],s2=[];
+for(let i=0;i<=300;i++){const x=i/300*n;c.push([X(x),B-A*Math.cos(Math.PI*x)**2]);s2.push([X(x),B-A*Math.sin(Math.PI*x)**2])}
+let s=`<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="var(--line)"/>`;
+s+=`<path d="${pathOf(c)}L${R} ${B}L${L} ${B}Z" fill="var(--blue)" opacity=".22"/><path d="${pathOf(c)}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>`;
+s+=`<path d="${pathOf(s2)}" fill="none" stroke="var(--cop)" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+for(let i=0;i<=n;i++)s+=`<circle cx="${X(i)}" cy="${B}" r="7" fill="var(--ink)"/>`;
+s+=text(X(0.5),H-6,'a',{a:'middle',f:'var(--mute)'});
+sv.innerHTML=s};
+const roP=new ResizeObserver(draw);roP.observe(sv);draw();
+}catch(e){}
+
+/* ---------- tight binding ---------- */
+try{
+const sv=$('tb');
+const draw=()=>{const W=sv.clientWidth||500,H=230,J=+$('jj').value;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const L=44,R=W-14,Tp=12,B=H-30,X=k=>L+(k+1)/2*(R-L),Y=E=>(Tp+B)/2-E/4.4*(B-Tp)/2*2;
+const pts=[];for(let i=0;i<=200;i++){const k=-1+2*i/200;pts.push([X(k),Y(-2*J*Math.cos(Math.PI*k))])}
+let s=`<rect x="${L}" y="${Y(2*J)}" width="${R-L}" height="${Y(-2*J)-Y(2*J)}" fill="var(--cop)" opacity=".12"/>`;
+s+=`<line x1="${L}" y1="${Y(0)}" x2="${R}" y2="${Y(0)}" stroke="var(--line)" stroke-dasharray="4 4"/>`;
+s+=`<path d="${pathOf(pts)}" fill="none" stroke="var(--cop)" stroke-width="3"/>`;
+s+=`<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="var(--ink)"/>`;
+s+=text(X(-1),B+18,'−π/a',{a:'middle'})+text(X(0),B+18,'0',{a:'middle'})+text(X(1),B+18,'π/a',{a:'middle'});
+s+=text(L-6,Y(0)+4,'E₀−J₀',{a:'end',s:12})+text(R-4,Y(2*J)-6,'lebar 4J',{a:'end',f:'var(--mute)'});
+sv.innerHTML=s;$('bw').textContent=(4*J).toFixed(1).replace('.',',')+' eV'};
+const roT=new ResizeObserver(draw);roT.observe(sv);$('jj').addEventListener('input',draw);draw();
+}catch(e){}
+
+/* ---------- semiconductor band diagram ---------- */
+try{
+const sv=$('band');const ni=1e10,VT=0.02585,Eg=1.12;let dots=[],t=0;
+const calc=()=>{const ty=$('dt').value,N=10**+$('dn').value;let n=ni,p=ni;
+if(ty==='n'){n=N/2+Math.sqrt(N*N/4+ni*ni);p=ni*ni/n}else if(ty==='p'){p=N/2+Math.sqrt(N*N/4+ni*ni);n=ni*ni/p}
+return{ty,N,n,p,ef:VT*Math.log(n/ni)}};
+const draw=()=>{const W=sv.clientWidth||500,H=300,c=calc();sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const L=70,R=W-16,Y=E=>150-E/0.75*120; // E relative to Ei (midgap)
+const yc=Y(Eg/2),yv=Y(-Eg/2);
+let s=`<rect x="${L}" y="8" width="${R-L}" height="${yc-8}" fill="var(--blue)" opacity=".18"/><rect x="${L}" y="${yv}" width="${R-L}" height="${H-8-yv}" fill="var(--blue)" opacity=".4"/>`;
+s+=`<line x1="${L}" y1="${yc}" x2="${R}" y2="${yc}" stroke="var(--blue)" stroke-width="3"/><line x1="${L}" y1="${yv}" x2="${R}" y2="${yv}" stroke="var(--blue)" stroke-width="3"/>`;
+s+=text(L-8,yc+4,'E<tspan dy="4" font-size="10">C</tspan>',{a:'end'})+text(L-8,yv+4,'E<tspan dy="4" font-size="10">V</tspan>',{a:'end'})+text(L-8,Y(0)+4,'E<tspan dy="4" font-size="10">i</tspan>',{a:'end',f:'var(--mute)'});
+s+=`<line x1="${L}" y1="${Y(0)}" x2="${R}" y2="${Y(0)}" stroke="var(--mute)" stroke-dasharray="3 5"/>`;
+if(c.ty==='n')s+=`<line x1="${L+10}" y1="${Y(Eg/2-0.045)}" x2="${R-10}" y2="${Y(Eg/2-0.045)}" stroke="var(--ok)" stroke-width="2" stroke-dasharray="2 6"/>`+text(R-10,Y(Eg/2-0.045)+16,'tingkat donor E<tspan dy="4" font-size="10">D</tspan>',{a:'end',s:12,f:'var(--ok)'});
+if(c.ty==='p')s+=`<line x1="${L+10}" y1="${Y(-Eg/2+0.045)}" x2="${R-10}" y2="${Y(-Eg/2+0.045)}" stroke="var(--ok)" stroke-width="2" stroke-dasharray="2 6"/>`+text(R-10,Y(-Eg/2+0.045)-8,'tingkat akseptor E<tspan dy="4" font-size="10">A</tspan>',{a:'end',s:12,f:'var(--ok)'});
+s+=`<line x1="${L}" y1="${Y(c.ef)}" x2="${R}" y2="${Y(c.ef)}" stroke="var(--cop)" stroke-width="3"/>`+text(L-8,Y(c.ef)+4,'E<tspan dy="4" font-size="10">F</tspan>',{a:'end',f:'var(--cop)'});
+s+=text(L+8,22,'pita konduksi',{f:'var(--ink)'})+text(L+8,H-14,'pita valensi',{f:'var(--ink)'});
+// dots
+const ne=Math.round(Math.max(1,Math.log10(c.n)-2)*2.2),nh=Math.round(Math.max(1,Math.log10(c.p)-2)*2.2);
+const rnd=(i,k)=>((Math.sin(i*12.9898+k*78.233)*43758.5453)%1+1)%1;
+let g='';for(let i=0;i<ne;i++){const x=L+20+rnd(i,1)*(R-L-40),y=yc-12-rnd(i,2)*(yc-40)+Math.sin(t/20+i)*3;g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="var(--cop)"/>`}
+for(let i=0;i<nh;i++){const x=L+20+rnd(i,3)*(R-L-40),y=yv+14+rnd(i,4)*(H-40-yv)+Math.sin(t/20+i)*3;g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>`}
+sv.innerHTML=s+g;
+$('sn').textContent=sci(c.n)+' cm⁻³';$('sp').textContent=sci(c.p)+' cm⁻³';$('sf').textContent=(c.ef>=0?'+':'')+c.ef.toFixed(3).replace('.',',')+' eV';
+$('dn').disabled=c.ty==='i'};
+const roB=new ResizeObserver(draw);roB.observe(sv);for(const id of['dt','dn'])$(id).addEventListener('input',draw);draw();
+if(!reduce)setInterval(()=>{t++;draw()},90);
+}catch(e){}
+
+/* ---------- p-n junction ---------- */
+try{
+const sv=$('pn');const Vbi=0.774,VT=0.02585;let t=0;
+const draw=()=>{const W=sv.clientWidth||500,H=230,V=+$('vb').value;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const L=12,R=W-12,mid=(L+R)/2,w=Math.sqrt(Math.max(0.02,Vbi-V)/Vbi)*(R-L)*0.16;
+const wp=w*0.09/1.09*1.0,wn=w; // NA=10x ND -> depletion mostly in n side
+const top=30,bot=150;
+let s=`<rect x="${L}" y="${top}" width="${mid-L}" height="${bot-top}" fill="var(--blue)" opacity=".18"/><rect x="${mid}" y="${top}" width="${R-mid}" height="${bot-top}" fill="var(--cop)" opacity=".16"/>`;
+s+=`<rect x="${mid-wp-4}" y="${top}" width="${wp+wn+4}" height="${bot-top}" fill="var(--bg)" stroke="var(--ink)" stroke-dasharray="4 3"/>`;
+for(let y=top+18;y<bot;y+=30){for(let x=mid+10;x<mid+wn-4;x+=22)s+=text(x,y+5,'⊕',{s:15,f:'var(--cop)'});s+=text(mid-wp-1,y+5,'⊖',{s:15,f:'var(--blue)'})}
+const rnd=(i,k)=>((Math.sin(i*12.9898+k*78.233)*43758.5453)%1+1)%1;
+const flow=V>0?Math.exp((V-0.5)/0.06):0;
+for(let i=0;i<14;i++){const x=L+8+((rnd(i,1)*(mid-wp-L-16))+(V>0?t*1.5*Math.min(4,flow+0.1):0))%(mid-wp-L-16);s+=`<circle cx="${x.toFixed(1)}" cy="${(top+10+rnd(i,2)*(bot-top-20)).toFixed(1)}" r="4" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.6"/>`}
+for(let i=0;i<14;i++){const span=R-(mid+wn)-16;const x=R-8-((rnd(i,3)*span)+(V>0?t*1.5*Math.min(4,flow+0.1):0))%span;s+=`<circle cx="${x.toFixed(1)}" cy="${(top+10+rnd(i,4)*(bot-top-20)).toFixed(1)}" r="4" fill="var(--cop)"/>`}
+s+=text(L+6,top-10,'tipe-p (hole)',{f:'var(--ink)'})+text(R-6,top-10,'tipe-n (elektron)',{a:'end'});
+s+=text(mid,bot+20,'daerah deplesi W',{a:'middle',f:'var(--mute)'});
+const I=1e-12*(Math.exp(V/VT)-1);
+s+=text(mid,H-12,V>=0?(V>0.45?'bias maju: penghalang turun, arus besar':'bias maju kecil'):'bias mundur: deplesi melebar, arus ≈ −Iₛ',{a:'middle'});
+sv.innerHTML=s;$('vbt').textContent=(V>=0?'+':'')+V.toFixed(2).replace('.',',')+' V · I ≈ '+(I>=0?sci(I):'−'+sci(-I))+' A (Iₛ = 10⁻¹² A)'};
+const roPN=new ResizeObserver(draw);roPN.observe(sv);$('vb').addEventListener('input',draw);draw();
+if(!reduce)setInterval(()=>{t++;draw()},80);
+}catch(e){}
+
+/* ---------- polarization ---------- */
+try{
+const sv=$('pol');let t=0;
+const angs=Array.from({length:12},()=>Math.random()*6.28);
+const draw=()=>{const W=sv.clientWidth||500,H=300,E=+$('ef').value;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const cw=W/2,ch=H/2;let s='';
+const lab=(x,y,t)=>text(x,y,t,{s:14,f:'var(--ink)'});
+// electronic
+let cx0=cw/2,cy0=ch/2+8;s+=lab(10,20,'Elektronik')+`<ellipse cx="${cx0+E*14}" cy="${cy0}" rx="${30+E*6}" ry="30" fill="var(--cop)" opacity=".35"/><circle cx="${cx0}" cy="${cy0}" r="6" fill="var(--ink)"/>`;
+// atomic
+let ax=cw+cw/2,ay=ch/2+8;s+=lab(cw+10,20,'Atomik')+`<line x1="${ax-30-E*6}" y1="${ay}" x2="${ax+30+E*6}" y2="${ay}" stroke="var(--mute)" stroke-width="3"/><circle cx="${ax-30-E*6}" cy="${ay}" r="13" fill="var(--blue)"/><circle cx="${ax+30+E*6}" cy="${ay}" r="9" fill="var(--cop)"/>`+text(ax-30-E*6,ay+5,'δ−',{a:'middle',s:11,f:'#fff'})+text(ax+30+E*6,ay+4,'δ+',{a:'middle',s:10,f:'#fff'});
+// ionic
+s+=lab(10,ch+20,'Ionik');for(let i=0;i<4;i++)for(let j=0;j<3;j++){const pos=(i+j)%2===0;const x=24+i*(cw-40)/3+(pos?E*8:-E*8),y=ch+46+j*34;s+=`<circle cx="${x}" cy="${y}" r="10" fill="${pos?'var(--cop)':'var(--blue)'}"/>`+text(x,y+4,pos?'+':'−',{a:'middle',s:13,f:'#fff'})}
+// orientation
+s+=lab(cw+10,ch+20,'Orientasi');angs.forEach((a0,k)=>{const i=k%4,j=Math.floor(k/4);const x=cw+30+i*(cw-50)/3,y=ch+48+j*34;
+const jit=Math.sin(t/7+k*1.7)*(1.4*(1-E)+0.25);const a=a0*(1-E)+jit;const dx=Math.cos(a)*12,dy=Math.sin(a)*12;
+s+=`<line x1="${x-dx}" y1="${y-dy}" x2="${x+dx}" y2="${y+dy}" stroke="var(--ink)" stroke-width="2"/><circle cx="${x+dx}" cy="${y+dy}" r="4.5" fill="var(--cop)"/><circle cx="${x-dx}" cy="${y-dy}" r="4.5" fill="var(--blue)"/>`});
+s+=`<line x1="${cw}" y1="6" x2="${cw}" y2="${H-6}" stroke="var(--line)"/><line x1="6" y1="${ch}" x2="${W-6}" y2="${ch}" stroke="var(--line)"/>`;
+sv.innerHTML=s};
+const roPo=new ResizeObserver(draw);roPo.observe(sv);$('ef').addEventListener('input',draw);draw();
+if(!reduce)setInterval(()=>{t++;draw()},60);
+}catch(e){}
+
+/* ---------- dielectric dispersion ---------- */
+try{
+const sv=$('disp');
+const draw=()=>{const W=sv.clientWidth||500,H=230;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const L=40,R=W-12,Tp=14,B=H-42,X=lg=>L+(lg-0)/(17-0)*(R-L),Y=e=>B-e/5*(B-Tp);
+const lev=[[0,4.6],[10,4.6],[11.5,2.6],[13,2.6],[14,1.8],[15.2,1.8],[16,1],[17,1]];
+const pts=[];for(let i=0;i<=340;i++){const lg=i/20;let e=1;const st=[[10.8,2.0],[13.5,0.8],[15.6,0.8]];for(const[c,d]of st)e+=d/(1+Math.exp((lg-c)*4));pts.push([X(lg),Y(e)])}
+let s=`<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="var(--ink)"/><line x1="${L}" y1="${Tp}" x2="${L}" y2="${B}" stroke="var(--ink)"/>`;
+s+=`<path d="${pathOf(pts)}" fill="none" stroke="var(--cop)" stroke-width="3"/>`;
+const lab=[[5,4.8,'orientasi + ionik + elektronik'],[12.3,3.05,'ionik + elektronik'],[14.6,2.15,'elektronik'],];
+for(const[x,y,t]of lab)s+=text(X(x),Y(y),t,{a:'middle',s:12});
+for(const[lg,t]of[[0,'1'],[6,'10⁶'],[10,'10¹⁰'],[13,'10¹³'],[15,'10¹⁵']])s+=text(X(lg),B+16,t,{a:'middle',s:12,f:'var(--mute)'});
+s+=text(X(10.8),B+32,'gelombang mikro',{a:'middle',s:12})+text(X(13.5),B+32,'IR',{a:'middle',s:12})+text(X(15.6),B+32,'UV',{a:'middle',s:12});
+s+=text(L+4,Tp+10,"ε′",{s:14})+text(R,B-6,'f (Hz)',{a:'end',s:12,f:'var(--mute)'});
+sv.innerHTML=s};
+const roDi=new ResizeObserver(draw);roDi.observe(sv);draw();
+}catch(e){}
+
+/* ---------- MD Lennard-Jones ---------- */
+try{
+const cv=$('md'),cx=cv.getContext('2d');let W=0,H=300;const N=56,Lb=11.5;let P=[];
+const init=()=>{P=[];let k=0;const nx=8;for(let i=0;i<7&&k<N;i++)for(let j=0;j<nx&&k<N;j++,k++){P.push({x:0.9+j*1.35+(i%2)*0.6+Math.random()*0.2,y:0.9+i*1.5+Math.random()*0.2,vx:(Math.random()-.5),vy:(Math.random()-.5),ax:0,ay:0})}};
+const forces=()=>{for(const p of P){p.ax=0;p.ay=0}let pe=0;
+for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=P[i],b=P[j];let dx=a.x-b.x,dy=a.y-b.y;dx-=Lb*Math.round(dx/Lb);dy-=Lb*Math.round(dy/Lb);const r2=dx*dx+dy*dy;if(r2>6.25)continue;const ir2=1/Math.max(r2,0.64),ir6=ir2**3;const f=24*ir2*ir6*(2*ir6-1);a.ax+=f*dx;a.ay+=f*dy;b.ax-=f*dx;b.ay-=f*dy}};
+const setup=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+const roM=new ResizeObserver(setup);roM.observe(cv);setup();init();forces();
+let col='#d9561c',ink='#0d1321';const recol=()=>{col=resolve('var(--cop)');ink=resolve('var(--ink)')};recol();
+const dt=0.004;
+const tick=()=>{for(let s=0;s<6;s++){for(const p of P){p.vx+=0.5*dt*p.ax;p.vy+=0.5*dt*p.ay;p.x+=dt*p.vx;p.y+=dt*p.vy;p.x=(p.x%Lb+Lb)%Lb;p.y=(p.y%Lb+Lb)%Lb}forces();for(const p of P){p.vx+=0.5*dt*p.ax;p.vy+=0.5*dt*p.ay}}
+let ke=0;for(const p of P)ke+=0.5*(p.vx*p.vx+p.vy*p.vy);const T=ke/N;const Tt=+$('mdT').value;const lam=Math.sqrt(1+0.05*(Tt/Math.max(T,1e-6)-1));for(const p of P){p.vx*=lam;p.vy*=lam}
+$('mdTv').textContent=T.toFixed(2).replace('.',',');
+const sc=Math.min(W,H)/Lb,ox=(W-Lb*sc)/2;cx.clearRect(0,0,W,H);cx.strokeStyle=ink;cx.globalAlpha=.25;cx.strokeRect(ox,0,Lb*sc,Lb*sc);cx.globalAlpha=1;
+for(const p of P){const sp=Math.min(1,Math.hypot(p.vx,p.vy)/3);cx.fillStyle=col;cx.globalAlpha=0.55+0.45*sp;cx.beginPath();cx.arc(ox+p.x*sc,p.y*sc,sc*0.4,0,6.283);cx.fill()}cx.globalAlpha=1;
+if(!reduce)requestAnimationFrame(tick)};
+$('mdR').addEventListener('click',()=>{init();forces();if(reduce)tick()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',recol);new MutationObserver(recol).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+tick();
+}catch(e){}
+
+/* ---------- SCF cycle ---------- */
+try{const li=[...$('scf').children];let k=0;const go=()=>{li.forEach((l,i)=>l.classList.toggle('on',i===k));k=(k+1)%li.length};go();if(!reduce)setInterval(go,1400)}catch(e){}
+
+/* ---------- skyrmion ---------- */
+try{const sv=$('sky');let s='';const cx0=130,cy0=58,R0=50;
+for(let x=10;x<=250;x+=16)for(let y=6;y<=110;y+=16){const dx=x-cx0,dy=y-cy0,r=Math.hypot(dx,dy);const th=Math.PI*Math.max(0,1-r/R0);const ph=Math.atan2(dy,dx)+Math.PI/2;const mz=Math.cos(th),mr=Math.sin(th);const len=6*mr+1.5;const ux=Math.cos(ph)*len,uy=Math.sin(ph)*len;
+const c=mz>0?'var(--blue)':'var(--cop)';s+=`<line x1="${(x-ux).toFixed(1)}" y1="${(y-uy).toFixed(1)}" x2="${(x+ux).toFixed(1)}" y2="${(y+uy).toFixed(1)}" stroke="${c}" stroke-width="2"/><circle cx="${(x+ux).toFixed(1)}" cy="${(y+uy).toFixed(1)}" r="${(1.6+1.2*(1-Math.abs(mz))).toFixed(1)}" fill="${c}"/>`}
+sv.innerHTML=`<g class="a-spin">${s}</g>`}catch(e){}
+}
+</script>
+</body>
+</html>
