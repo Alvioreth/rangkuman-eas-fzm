@@ -113,6 +113,18 @@ footer{background:var(--cob);color:#dfe5ff;font-size:15px}
 .music.on .bars i:nth-child(2){animation-delay:.2s}.music.on .bars i:nth-child(3){animation-delay:.4s}
 @keyframes eq{0%,100%{height:4px}50%{height:14px}}
 @media(max-width:600px){.music input[type=range]{display:none}.music .mt{max-width:120px}}
+.music .mlist{position:absolute;right:0;bottom:calc(100% + 10px);width:min(340px,calc(100vw - 32px));max-height:min(60vh,440px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:8px}
+.music .mlist[hidden]{display:none}
+.music .mh{margin:4px 8px 6px;font-family:Sora,system-ui,sans-serif;font-weight:700;font-size:15px}
+.music .mi{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:transparent;color:var(--ink);border-radius:10px;padding:8px 10px;font-size:14.5px;font-weight:400;min-height:48px}
+.music .mi:hover{background:var(--card)}
+.music .mi span{display:flex;flex-direction:column;line-height:1.25}
+.music .mi small{color:var(--mute);font-size:12.5px}
+.music .mi em{font-style:normal;color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}
+.music .mi.cur{background:color-mix(in srgb,var(--acc) 30%,var(--bg))}
+.music .mi.cur b::before{content:"♪ "}
+.music .mcred{margin:6px 8px 4px;font-size:11.5px;color:var(--mute)}
+.music.min #mPick{display:inline-flex}
 footer.band{padding-bottom:96px}
 .music .lbl{display:none;font-size:14px;font-weight:700}.music.min .lbl{display:inline}
 </style>
@@ -756,7 +768,7 @@ footer.band{padding-bottom:96px}
 
 <footer class="band"><div class="wrap">
 <p><b>Dibuat oleh Wahyu Satria Nusantara</b> (NRP 6001251006), S-2 Fisika ITS.</p>
-<p>Disusun dari materi kuliah Fisika Zat Mampat: Elektron Bebas dalam Logam, Dinamika Elektron (NFE, tight binding, pseudopotensial, APW), Semikonduktor, Dielektrik, DFT &amp; MD, serta Sistem Berkorelasi Kuat dan Kuasipartikel. Semua angka latihan dihitung ulang dari konstanta di lembar rumus. Musik latar: rekaman piano sonata Mozart (K. 545 dan K. 333) berstatus domain publik dari <a href="https://musopen.org">Musopen</a> melalui <a href="https://commons.wikimedia.org">Wikimedia Commons</a>.</p>
+<p>Disusun dari materi kuliah Fisika Zat Mampat: Elektron Bebas dalam Logam, Dinamika Elektron (NFE, tight binding, pseudopotensial, APW), Semikonduktor, Dielektrik, DFT &amp; MD, serta Sistem Berkorelasi Kuat dan Kuasipartikel. Semua angka latihan dihitung ulang dari konstanta di lembar rumus. Musik latar via <a href="https://commons.wikimedia.org">Wikimedia Commons</a>: sonata Mozart K. 545 dan K. 333 serta Gymnopédie No. 1 Satie (Robin Alciatore) dari <a href="https://musopen.org">Musopen</a>, domain publik; Clair de lune Debussy oleh Laurens Goedhart, domain publik; Canon in D Pachelbel, transkripsi piano oleh Lee Galloway, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
 </div></footer>
 
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -1067,8 +1079,10 @@ new ResizeObserver(draw).observe(sv);sl.addEventListener('input',draw);draw();
 </script>
 
 <div class="music min" id="music" role="region" aria-label="Pemutar musik fokus">
-<button type="button" id="mPlay" aria-label="Putar musik piano Mozart" title="Musik fokus: piano Mozart"><span id="mIcon">▶</span><span class="lbl">Musik fokus</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
-<div class="mt"><b id="mTitle">Mozart · K. 545</b><small>Piano Mozart · domain publik (Musopen)</small></div>
+<div class="mlist" id="mList" hidden><p class="mh">Pilih musik piano</p><div id="mItems"></div><p class="mcred">Rekaman domain publik (Musopen, Laurens Goedhart) dan Canon oleh Lee Galloway (CC BY-SA 3.0), via Wikimedia Commons.</p></div>
+<button type="button" id="mPlay" aria-label="Putar musik piano" title="Musik fokus"><span id="mIcon">▶</span><span class="lbl">Musik fokus</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<div class="mt"><b id="mTitle">Pachelbel · Canon in D</b><small id="mSub">piano</small></div>
+<button type="button" class="ghost" id="mPick" aria-label="Pilih lagu" aria-expanded="false" aria-controls="mList" title="Pilih lagu">☰</button>
 <button type="button" class="ghost" id="mNext" aria-label="Lagu berikutnya" title="Lagu berikutnya">⏭</button>
 <input type="range" id="mVol" min="0" max="1" step="0.05" value="0.5" aria-label="Volume musik">
 <button type="button" class="ghost" id="mMin" aria-label="Kecilkan pemutar" title="Kecilkan/tampilkan">⌄</button>
@@ -1078,23 +1092,35 @@ new ResizeObserver(draw).observe(sv);sl.addEventListener('input',draw);draw();
 {
 const B='https://upload.wikimedia.org/wikipedia/commons/transcoded/';
 const L=[
-['Sonata K. 545 · I. Allegro','3/38/Wolfgang_Amadeus_Mozart_-_sonata_no._16_in_c_major%2C_k.545_%27sonata_facile%27_-_i._allegro.ogg/Wolfgang_Amadeus_Mozart_-_sonata_no._16_in_c_major%2C_k.545_%27sonata_facile%27_-_i._allegro.ogg.mp3'],
-['Sonata K. 333 · II. Andante cantabile','7/78/Wolfgang_Amadeus_Mozart_-_sonata_no._13_in_b_flat_major%2C_k.333_-_ii._andante_cantabile.ogg/Wolfgang_Amadeus_Mozart_-_sonata_no._13_in_b_flat_major%2C_k.333_-_ii._andante_cantabile.ogg.mp3'],
-['Sonata K. 333 · I. Allegro','d/d1/Wolfgang_Amadeus_Mozart_-_sonata_no._13_in_b_flat_major%2C_k.333_-_i._allegro.ogg/Wolfgang_Amadeus_Mozart_-_sonata_no._13_in_b_flat_major%2C_k.333_-_i._allegro.ogg.mp3'],
-['Sonata K. 333 · III. Allegretto grazioso','1/14/Wolfgang_Amadeus_Mozart_-_sonata_no._13_in_b_flat_major%2C_k.333_-_iii._allegretto_grazioso.ogg/Wolfgang_Amadeus_Mozart_-_sonata_no._13_in_b_flat_major%2C_k.333_-_iii._allegretto_grazioso.ogg.mp3']];
-const $=id=>document.getElementById(id),box=$('music'),a=$('mAudio'),ic=$('mIcon'),pl=$('mPlay');
+['Canon in D','Pachelbel · piano oleh Lee Galloway','2:51','6/62/Pachelbel%27s_Canon.ogg/Pachelbel%27s_Canon.ogg.mp3'],
+['Sonata K. 545 · I. Allegro','Mozart · Musopen','2:14','3/38/Wolfgang_Amadeus_Mozart_-_sonata_no._16_in_c_major%2C_k.545_%27sonata_facile%27_-_i._allegro.ogg/Wolfgang_Amadeus_Mozart_-_sonata_no._16_in_c_major%2C_k.545_%27sonata_facile%27_-_i._allegro.ogg.mp3'],
+['Sonata K. 333 · II. Andante cantabile','Mozart · Musopen','6:16','7/78/Wolfgang_Amadeus_Mozart_-_sonata_no._13_in_b_flat_major%2C_k.333_-_ii._andante_cantabile.ogg/Wolfgang_Amadeus_Mozart_-_sonata_no._13_in_b_flat_major%2C_k.333_-_ii._andante_cantabile.ogg.mp3'],
+['Sonata K. 333 · I. Allegro','Mozart · Musopen','5:33','d/d1/Wolfgang_Amadeus_Mozart_-_sonata_no._13_in_b_flat_major%2C_k.333_-_i._allegro.ogg/Wolfgang_Amadeus_Mozart_-_sonata_no._13_in_b_flat_major%2C_k.333_-_i._allegro.ogg.mp3'],
+['Sonata K. 333 · III. Allegretto grazioso','Mozart · Musopen','6:38','1/14/Wolfgang_Amadeus_Mozart_-_sonata_no._13_in_b_flat_major%2C_k.333_-_iii._allegretto_grazioso.ogg/Wolfgang_Amadeus_Mozart_-_sonata_no._13_in_b_flat_major%2C_k.333_-_iii._allegretto_grazioso.ogg.mp3'],
+['Clair de lune','Debussy · Laurens Goedhart','5:04','b/be/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg.mp3'],
+['Gymnopédie No. 1','Satie · Robin Alciatore (Musopen)','3:04','9/90/Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg/Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg.mp3']];
+const $=id=>document.getElementById(id),box=$('music'),a=$('mAudio'),ic=$('mIcon'),pl=$('mPlay'),list=$('mList'),pick=$('mPick');
 let i=0,loaded=false;
-try{const v=localStorage.getItem('fzmVol');if(v!==null)$('mVol').value=v}catch(e){}
+try{const v=localStorage.getItem('fzmVol');if(v!==null)$('mVol').value=v;const t=+localStorage.getItem('fzmTrack');if(t>=0&&t<L.length)i=t}catch(e){}
 a.volume=+$('mVol').value;
-const load=()=>{a.src=B+L[i][1];$('mTitle').textContent=L[i][0];loaded=true};
-const ui=()=>{const on=!a.paused;box.classList.toggle('on',on);ic.textContent=on?'❚❚':'▶';pl.setAttribute('aria-label',on?'Jeda musik':'Putar musik piano Mozart')};
+$('mItems').innerHTML=L.map((t,k)=>`<button type="button" class="mi" data-k="${k}"><span><b>${t[0]}</b><small>${t[1]}</small></span><em>${t[2]}</em></button>`).join('');
+const mark=()=>{document.querySelectorAll('#mItems .mi').forEach(b=>{const on=+b.dataset.k===i;b.classList.toggle('cur',on);b.setAttribute('aria-current',on?'true':'false')});$('mTitle').textContent=L[i][0];$('mSub').textContent=L[i][1]};
+const load=()=>{a.src=B+L[i][3];loaded=true;mark();try{localStorage.setItem('fzmTrack',i)}catch(e){}};
+const go=k=>{i=(k+L.length)%L.length;load();a.play().catch(()=>{})};
+const ui=()=>{const on=!a.paused;box.classList.toggle('on',on);ic.textContent=on?'❚❚':'▶';pl.setAttribute('aria-label',on?'Jeda musik':'Putar musik piano')};
+const openList=o=>{list.hidden=!o;pick.setAttribute('aria-expanded',o)};
 pl.addEventListener('click',()=>{if(!loaded)load();if(a.paused){a.play().catch(()=>{});box.classList.remove('min')}else a.pause()});
-$('mNext').addEventListener('click',()=>{const was=!a.paused||!loaded;i=(i+1)%L.length;load();if(was)a.play().catch(()=>{})});
-a.addEventListener('ended',()=>{i=(i+1)%L.length;load();a.play().catch(()=>{})});
+$('mNext').addEventListener('click',()=>go(i+1));
+pick.addEventListener('click',()=>openList(list.hidden));
+$('mItems').addEventListener('click',e=>{const b=e.target.closest('.mi');if(!b)return;box.classList.remove('min');go(+b.dataset.k);openList(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){openList(false);pick.focus()}});
+document.addEventListener('click',e=>{if(!list.hidden&&!box.contains(e.target))openList(false)});
+a.addEventListener('ended',()=>go(i+1));
 a.addEventListener('play',ui);a.addEventListener('pause',ui);
-a.addEventListener('error',()=>{$('mTitle').textContent='Gagal memuat, coba lagi'});
+a.addEventListener('error',()=>{if(loaded)$('mSub').textContent='gagal memuat, coba lagi'});
 $('mVol').addEventListener('input',e=>{a.volume=+e.target.value;try{localStorage.setItem('fzmVol',e.target.value)}catch(err){}});
-$('mMin').addEventListener('click',()=>box.classList.toggle('min'));
+$('mMin').addEventListener('click',()=>{box.classList.toggle('min');openList(false)});
+mark();
 }
 </script>
 </body>
