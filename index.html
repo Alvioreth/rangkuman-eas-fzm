@@ -98,6 +98,23 @@ footer{background:var(--cob);color:#dfe5ff;font-size:15px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 @media(max-width:860px){.hero .wrap,.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.ans{padding-left:16px}}
+
+.music{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 6px;border-radius:99px;background:var(--cob);color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.28);font-size:14px;max-width:calc(100vw - 32px)}
+.music button{min-height:44px;min-width:44px;border-radius:99px;border:0;background:var(--acc);color:#111;font-size:18px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.music button.ghost{background:rgba(255,255,255,.14);color:#fff;font-size:16px;min-width:40px;padding:0 10px}
+.music .mt{display:flex;flex-direction:column;line-height:1.2;max-width:210px}
+.music .mt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music .mt small{color:#c9d3ff;font-size:11.5px}
+.music input[type=range]{width:80px;height:44px;accent-color:var(--acc)}
+.music.min .mt,.music.min .ghost,.music.min input{display:none}
+.music .bars{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
+.music .bars i{width:3px;background:#111;border-radius:2px;height:4px}
+.music.on .bars i{animation:eq .9s ease-in-out infinite}
+.music.on .bars i:nth-child(2){animation-delay:.2s}.music.on .bars i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+@media(max-width:600px){.music input[type=range]{display:none}.music .mt{max-width:120px}}
+footer.band{padding-bottom:96px}
+.music .lbl{display:none;font-size:14px;font-weight:700}.music.min .lbl{display:inline}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -739,7 +756,7 @@ footer{background:var(--cob);color:#dfe5ff;font-size:15px}
 
 <footer class="band"><div class="wrap">
 <p><b>Dibuat oleh Wahyu Satria Nusantara</b> (NRP 6001251006), S-2 Fisika ITS.</p>
-<p>Disusun dari materi kuliah Fisika Zat Mampat: Elektron Bebas dalam Logam, Dinamika Elektron (NFE, tight binding, pseudopotensial, APW), Semikonduktor, Dielektrik, DFT &amp; MD, serta Sistem Berkorelasi Kuat dan Kuasipartikel. Semua angka latihan dihitung ulang dari konstanta di lembar rumus.</p>
+<p>Disusun dari materi kuliah Fisika Zat Mampat: Elektron Bebas dalam Logam, Dinamika Elektron (NFE, tight binding, pseudopotensial, APW), Semikonduktor, Dielektrik, DFT &amp; MD, serta Sistem Berkorelasi Kuat dan Kuasipartikel. Semua angka latihan dihitung ulang dari konstanta di lembar rumus. Musik latar: rekaman piano sonata Mozart (K. 545 dan K. 333) berstatus domain publik dari <a href="https://musopen.org">Musopen</a> melalui <a href="https://commons.wikimedia.org">Wikimedia Commons</a>.</p>
 </div></footer>
 
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -1046,6 +1063,38 @@ const draw=()=>{const Wd=sv.clientWidth||500,H=230,rc=+sl.value;sv.setAttribute(
  out.textContent=`r_c = ${fmt(rc)} Å · nol di q₀ = ${fmt(q0)} Å⁻¹ · |U₁₁₁| ≈ ${fmt(e1)} eV · |U₂₀₀| ≈ ${fmt(e2)} eV`};
 new ResizeObserver(draw).observe(sv);sl.addEventListener('input',draw);draw();
 }catch(err){}
+}
+</script>
+
+<div class="music min" id="music" role="region" aria-label="Pemutar musik fokus">
+<button type="button" id="mPlay" aria-label="Putar musik piano Mozart" title="Musik fokus: piano Mozart"><span id="mIcon">▶</span><span class="lbl">Musik fokus</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<div class="mt"><b id="mTitle">Mozart · K. 545</b><small>Piano Mozart · domain publik (Musopen)</small></div>
+<button type="button" class="ghost" id="mNext" aria-label="Lagu berikutnya" title="Lagu berikutnya">⏭</button>
+<input type="range" id="mVol" min="0" max="1" step="0.05" value="0.5" aria-label="Volume musik">
+<button type="button" class="ghost" id="mMin" aria-label="Kecilkan pemutar" title="Kecilkan/tampilkan">⌄</button>
+<audio id="mAudio" preload="none"></audio>
+</div>
+<script>
+{
+const B='https://upload.wikimedia.org/wikipedia/commons/transcoded/';
+const L=[
+['Sonata K. 545 · I. Allegro','3/38/Wolfgang_Amadeus_Mozart_-_sonata_no._16_in_c_major%2C_k.545_%27sonata_facile%27_-_i._allegro.ogg/Wolfgang_Amadeus_Mozart_-_sonata_no._16_in_c_major%2C_k.545_%27sonata_facile%27_-_i._allegro.ogg.mp3'],
+['Sonata K. 333 · II. Andante cantabile','7/78/Wolfgang_Amadeus_Mozart_-_sonata_no._13_in_b_flat_major%2C_k.333_-_ii._andante_cantabile.ogg/Wolfgang_Amadeus_Mozart_-_sonata_no._13_in_b_flat_major%2C_k.333_-_ii._andante_cantabile.ogg.mp3'],
+['Sonata K. 333 · I. Allegro','d/d1/Wolfgang_Amadeus_Mozart_-_sonata_no._13_in_b_flat_major%2C_k.333_-_i._allegro.ogg/Wolfgang_Amadeus_Mozart_-_sonata_no._13_in_b_flat_major%2C_k.333_-_i._allegro.ogg.mp3'],
+['Sonata K. 333 · III. Allegretto grazioso','1/14/Wolfgang_Amadeus_Mozart_-_sonata_no._13_in_b_flat_major%2C_k.333_-_iii._allegretto_grazioso.ogg/Wolfgang_Amadeus_Mozart_-_sonata_no._13_in_b_flat_major%2C_k.333_-_iii._allegretto_grazioso.ogg.mp3']];
+const $=id=>document.getElementById(id),box=$('music'),a=$('mAudio'),ic=$('mIcon'),pl=$('mPlay');
+let i=0,loaded=false;
+try{const v=localStorage.getItem('fzmVol');if(v!==null)$('mVol').value=v}catch(e){}
+a.volume=+$('mVol').value;
+const load=()=>{a.src=B+L[i][1];$('mTitle').textContent=L[i][0];loaded=true};
+const ui=()=>{const on=!a.paused;box.classList.toggle('on',on);ic.textContent=on?'❚❚':'▶';pl.setAttribute('aria-label',on?'Jeda musik':'Putar musik piano Mozart')};
+pl.addEventListener('click',()=>{if(!loaded)load();if(a.paused){a.play().catch(()=>{});box.classList.remove('min')}else a.pause()});
+$('mNext').addEventListener('click',()=>{const was=!a.paused||!loaded;i=(i+1)%L.length;load();if(was)a.play().catch(()=>{})});
+a.addEventListener('ended',()=>{i=(i+1)%L.length;load();a.play().catch(()=>{})});
+a.addEventListener('play',ui);a.addEventListener('pause',ui);
+a.addEventListener('error',()=>{$('mTitle').textContent='Gagal memuat, coba lagi'});
+$('mVol').addEventListener('input',e=>{a.volume=+e.target.value;try{localStorage.setItem('fzmVol',e.target.value)}catch(err){}});
+$('mMin').addEventListener('click',()=>box.classList.toggle('min'));
 }
 </script>
 </body>
