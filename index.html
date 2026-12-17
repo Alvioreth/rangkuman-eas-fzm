@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rangkuman EAS Fisika Zat Mampat</title>
-<meta name="claude:search" content="Rangkuman belajar untuk ujian akhir Fisika Zat Mampat: elektron bebas dalam logam, pita energi, semikonduktor, dielektrik, DFT dan dinamika molekuler, serta kuasipartikel. Setiap bab punya animasi interaktif dengan slider, rumus kunci, dan latihan soal dengan pembahasan yang bisa dibuka. Mirip buku catatan interaktif atau modul belajar fisika, dengan nama penyusun tertulis di bagian atas.">
+<meta name="claude:search" content="Rangkuman belajar untuk ujian akhir Fisika Zat Mampat: elektron bebas dalam logam, pita energi, semikonduktor, dielektrik, DFT dan dinamika molekuler, kemagnetan, superkonduktor, serta kuasipartikel. Setiap bab punya animasi interaktif dengan slider, rumus kunci, dan latihan soal dengan pembahasan yang bisa dibuka. Mirip buku catatan interaktif atau modul belajar fisika, dengan nama penyusun tertulis di bagian atas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -95,6 +95,10 @@ footer{background:var(--cob);color:#dfe5ff;font-size:15px}
 .a-orbit{animation:orbit 3s linear infinite;transform-box:view-box;transform-origin:130px 60px}
 .a-glide{animation:glide 4s linear infinite}
 .a-spin{animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:center}
+.lkh{margin-top:26px}
+.flow{stroke-dasharray:8 6;animation:flow 1s linear infinite}
+.vtx{stroke-dasharray:5 4;animation:flow .8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-14}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 @media(max-width:860px){.hero .wrap,.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.ans{padding-left:16px}}
@@ -151,7 +155,9 @@ footer.band{padding-bottom:96px}
 <li><a href="#semi">3 · Semikonduktor</a></li>
 <li><a href="#diel">4 · Dielektrik</a></li>
 <li><a href="#dft">5 · DFT &amp; MD</a></li>
-<li><a href="#kuasi">6 · Kuasipartikel</a></li>
+<li><a href="#mag">6 · Kemagnetan</a></li>
+<li><a href="#sk">7 · Superkonduktor</a></li>
+<li><a href="#kuasi">8 · Kuasipartikel</a></li>
 </ul>
 </div>
 <div class="fig">
@@ -166,7 +172,7 @@ footer.band{padding-bottom:96px}
 </header>
 
 <nav class="scroll" aria-label="Bab">
-<a href="#logam">Elektron bebas</a><a href="#pita">Pita energi</a><a href="#semi">Semikonduktor</a><a href="#diel">Dielektrik</a><a href="#dft">DFT &amp; MD</a><a href="#kuasi">Kuasipartikel</a><a href="#rumus">Lembar rumus</a>
+<a href="#logam">Elektron bebas</a><a href="#pita">Pita energi</a><a href="#semi">Semikonduktor</a><a href="#diel">Dielektrik</a><a href="#dft">DFT &amp; MD</a><a href="#mag">Kemagnetan</a><a href="#sk">Superkonduktor</a><a href="#kuasi">Kuasipartikel</a><a href="#rumus">Lembar rumus</a>
 </nav>
 
 <main>
@@ -243,6 +249,58 @@ footer.band{padding-bottom:96px}
 </div></details>
 <details><summary><span class="tag">Konsep</span>Mengapa hanya elektron di sekitar \(E_F\) yang berkontribusi pada kapasitas panas dan konduksi?</summary><div class="ans">
 <p>Agar bisa menyerap energi \(\sim k_BT\) atau dipercepat medan, elektron harus pindah ke keadaan yang masih kosong. Elektron yang jauh di bawah \(E_F\) dikelilingi keadaan yang sudah terisi, sehingga larangan Pauli menahannya. Hanya fraksi \(\sim T/T_F\) elektron di tepi permukaan Fermi yang punya keadaan kosong di dekatnya. Itulah asal faktor \(T/T_F\) pada \(C_V\).</p>
+</div></details>
+<h3 class="lkh">Soal Lembar Kerja I dan II (Tugas 4 di myITS)</h3>
+<p class="note">Soal di bawah ini disalin sesuai lembar kerja dari dosen di myITS Classroom, lalu diberi pembahasan.</p>
+<details><summary><span class="tag">LK I · 1</span>Apa asumsi dasar dari model Drude tentang elektron dalam logam?</summary><div class="ans">
+<p>(1) Elektron valensi lepas dari atomnya dan membentuk gas elektron bebas, sedangkan ion dianggap diam sebagai latar positif. (2) <b>Pendekatan elektron bebas dan independen</b>: di antara tumbukan, elektron tidak berinteraksi dengan elektron lain maupun ion, sehingga bergerak lurus atau hanya mengikuti medan luar. (3) Tumbukan bersifat sesaat dan mengubah kecepatan secara acak. Peluang tumbukan per satuan waktu adalah \(1/\tau\), dengan \(\tau\) waktu relaksasi. (4) Setelah tumbukan, elektron mencapai kesetimbangan termal dengan lingkungannya, dan kecepatannya mengikuti <b>distribusi Maxwell–Boltzmann</b> (statistik klasik).</p>
+</div></details>
+<details><summary><span class="tag">LK I · 2</span>Mengapa model Drude gagal menjelaskan kapasitas panas logam pada suhu rendah?</summary><div class="ans">
+<p>Dengan statistik klasik, setiap elektron bebas menyumbang \(\tfrac32k_B\), sehingga \(C_{el}=\tfrac32Nk_B\), tidak bergantung suhu, dan seharusnya sebanding dengan sumbangan kisi. Eksperimen menunjukkan sumbangan elektron hanya sekitar 1% dari nilai itu pada suhu kamar, dan pada suhu rendah \(C_{el}\propto T\). Kesalahannya ada pada asumsi Maxwell–Boltzmann. Elektron adalah fermion yang memenuhi prinsip Pauli, sehingga hanya elektron dalam pita selebar \(\sim k_BT\) di sekitar \(E_F\) yang bisa menyerap energi termal. Akibatnya \(C_{el}\approx\frac{\pi^2}{2}Nk_B\frac{T}{T_F}\), dan karena \(T_F\sim10^4\)–\(10^5\) K, nilainya sangat kecil.</p>
+</div></details>
+<details><summary><span class="tag">LK I · 3</span>Apa perbedaan utama antara distribusi Maxwell–Boltzmann dan Fermi–Dirac?</summary><div class="ans">
+<div class="eq">\[ f_{MB}(E)=e^{-(E-\mu)/k_BT},\qquad f_{FD}(E)=\frac{1}{e^{(E-\mu)/k_BT}+1} \]</div>
+<p>Maxwell–Boltzmann berlaku untuk partikel klasik yang dapat dibedakan dan tidak dibatasi jumlahnya per keadaan. Pada \(T\to0\) semua partikel berkumpul di energi terendah, dan energi rata-ratanya \(\tfrac32k_BT\). Fermi–Dirac berlaku untuk fermion identik yang memenuhi prinsip larangan Pauli, sehingga \(0\le f\le1\). Pada \(T=0\), \(f\) berbentuk tangga: semua keadaan di bawah \(E_F\) terisi dan di atasnya kosong. Elektron tetap bergerak cepat (\(v_F\sim10^6\) m/s) meskipun pada 0 K. Kedua distribusi hanya sama bila \(E-\mu\gg k_BT\) (gas encer atau suhu tinggi), bukan untuk elektron di logam.</p>
+</div></details>
+<details><summary><span class="tag">LK I · 4</span>Jelaskan bagaimana hukum Ohm dapat diturunkan dari model Drude.</summary><div class="ans">
+<p>Persamaan gerak elektron dengan gaya hambat dari tumbukan:</p>
+<div class="eq">\[ m\frac{d\mathbf v}{dt}=-e\mathbf E-\frac{m\mathbf v}{\tau} \]</div>
+<p>Dalam keadaan tunak (\(d\mathbf v/dt=0\)), kecepatan hanyut menjadi \(\mathbf v_d=-e\tau\mathbf E/m\). Rapat arusnya:</p>
+<div class="eq">\[ \mathbf J=-ne\mathbf v_d=\frac{ne^2\tau}{m}\mathbf E=\sigma\mathbf E \]</div>
+<p>Ini adalah hukum Ohm dalam bentuk mikroskopik, dengan \(\sigma=ne^2\tau/m\). Untuk kawat dengan panjang \(L\) dan luas \(A\): \(V=EL\) dan \(I=JA\), sehingga \(V=IR\) dengan \(R=L/(\sigma A)\).</p>
+</div></details>
+<details><summary><span class="tag">LK I · Hitung 1</span>Sebuah logam memiliki konsentrasi elektron bebas sebesar \(8{,}5\times10^{28}\) elektron/m³ dan waktu relaksasi rata-rata \(\tau=2{,}5\times10^{-14}\) s. Hitunglah konduktivitas listrik logam tersebut (\(e=1{,}6\times10^{-19}\) C, \(m=9{,}11\times10^{-31}\) kg).</summary><div class="ans">
+<div class="eq">\[ \sigma=\frac{ne^2\tau}{m}=\frac{(8{,}5\times10^{28})(1{,}6\times10^{-19})^2(2{,}5\times10^{-14})}{9{,}11\times10^{-31}}=\frac{5{,}44\times10^{-23}}{9{,}11\times10^{-31}} \]</div>
+<p>\(\sigma\approx\) <span class="res">\(5{,}97\times10^{7}\) S/m</span>, atau resistivitas \(\rho=1/\sigma\approx1{,}67\times10^{-8}\ \Omega\)·m. Nilai ini sangat dekat dengan tembaga pada suhu kamar.</p>
+</div></details>
+<details><summary><span class="tag">LK I · Hitung 2</span>Hitunglah rasio konduktivitas termal terhadap konduktivitas listrik \(L\) dan bandingkan dengan nilai konstanta Lorenz teoritis.</summary><div class="ans">
+<p>Hukum Wiedemann–Franz menyatakan bahwa \(\kappa/\sigma\) sebanding dengan \(T\), dan konstanta Lorenz didefinisikan sebagai \(L=\kappa/(\sigma T)\).</p>
+<p><b>Model Drude (klasik)</b>, dengan \(\kappa=\tfrac13c_v\langle v^2\rangle\tau\), \(c_v=\tfrac32nk_B\), dan \(\tfrac12m\langle v^2\rangle=\tfrac32k_BT\):</p>
+<div class="eq">\[ L_{\text{klasik}}=\frac32\Big(\frac{k_B}{e}\Big)^2=1{,}5\times(8{,}62\times10^{-5})^2=1{,}11\times10^{-8}\ \text{W}\,\Omega\,\text{K}^{-2} \]</div>
+<p><b>Model Sommerfeld (kuantum)</b>, dengan \(c_v=\frac{\pi^2}{2}nk_B\frac{T}{T_F}\) dan \(v=v_F\):</p>
+<div class="eq">\[ L_{\text{teori}}=\frac{\pi^2}{3}\Big(\frac{k_B}{e}\Big)^2=\boxed{2{,}44\times10^{-8}\ \text{W}\,\Omega\,\text{K}^{-2}} \]</div>
+<p>Hasil eksperimen untuk logam pada suhu kamar adalah \(L\approx2{,}2\)–\(2{,}5\times10^{-8}\) W Ω K⁻² (Cu sekitar \(2{,}23\times10^{-8}\)). Jadi nilai teori kuantum <span class="res">cocok dengan eksperimen</span>, sedangkan model klasik yang dihitung dengan benar hanya memberi sekitar setengahnya. Dulu Drude mendapat angka yang "kebetulan" dekat karena dua kesalahan saling meniadakan: \(c_v\) klasiknya sekitar 100 kali terlalu besar, sedangkan \(\langle v^2\rangle\) klasiknya sekitar 100 kali terlalu kecil.</p>
+</div></details>
+<details><summary><span class="tag">LK II · 1</span>Apa perbedaan utama antara model Drude dan model Sommerfeld dalam menjelaskan perilaku elektron dalam logam?</summary><div class="ans">
+<p>Keduanya sama-sama memakai gas elektron bebas dan waktu relaksasi \(\tau\). Bedanya ada pada statistik. Drude memakai Maxwell–Boltzmann (klasik), sedangkan Sommerfeld memakai Fermi–Dirac dan prinsip Pauli, dengan keadaan elektron berupa gelombang datar \(e^{i\mathbf k\cdot\mathbf r}\) yang terkuantisasi di dalam kotak. Akibatnya, menurut Sommerfeld hanya elektron di sekitar permukaan Fermi yang aktif, kecepatan khasnya \(v_F\) (bukan kecepatan termal), kapasitas panas elektron \(C\propto T\) dan kecil, serta konstanta Lorenz menjadi tepat. Rumus \(\sigma=ne^2\tau/m\) tetap sama, tetapi jalan bebas rata-ratanya menjadi \(\ell=v_F\tau\) (puluhan nm), jauh lebih panjang dari jarak antaratom.</p>
+</div></details>
+<details><summary><span class="tag">LK II · 2</span>Jelaskan konsep gas Fermi dan bagaimana hal ini mempengaruhi distribusi energi elektron dalam logam.</summary><div class="ans">
+<p>Gas Fermi adalah kumpulan fermion tak berinteraksi yang mengisi keadaan kuantum dari energi terendah ke atas, maksimal dua elektron (spin ↑ dan ↓) per keadaan \(\mathbf k\). Di ruang-\(k\), keadaan terisi membentuk bola Fermi berjari-jari \(k_F=(3\pi^2n)^{1/3}\). Akibatnya, pada \(T=0\) elektron sudah memiliki energi hingga \(E_F\) (beberapa eV). Rapat keadaannya \(g(E)\propto\sqrt E\), dan distribusinya hanya "melunak" selebar \(\sim k_BT\) di sekitar \(E_F\) saat suhu naik. Sebagian besar elektron yang berada jauh di bawah \(E_F\) "terkunci" dan tidak ikut dalam proses termal maupun konduksi.</p>
+</div></details>
+<details><summary><span class="tag">LK II · 3</span>Apa itu energi Fermi dan bagaimana peranannya dalam model kuantum elektron bebas?</summary><div class="ans">
+<p>Energi Fermi \(E_F=\frac{\hbar^2}{2m}(3\pi^2n)^{2/3}\) adalah energi keadaan terisi tertinggi pada \(T=0\), yang hanya ditentukan oleh rapat elektron \(n\). Perannya: (i) menjadi skala energi yang membandingkan efek termal (\(k_BT\ll E_F\), sehingga gas elektron "terdegenerasi"); (ii) menentukan \(v_F\), \(T_F=E_F/k_B\), dan jalan bebas \(\ell=v_F\tau\); (iii) hanya elektron di sekitar \(E_F\) yang menentukan kapasitas panas, konduktivitas, dan paramagnetisme Pauli; (iv) dalam teori pita, posisi \(E_F\) terhadap pita menentukan apakah bahan itu logam, semikonduktor, atau isolator.</p>
+</div></details>
+<details><summary><span class="tag">LK II · 4</span>Mengapa kapasitas panas logam sangat kecil pada suhu rendah menurut model kuantum?</summary><div class="ans">
+<p>Kenaikan suhu hanya memberi energi \(\sim k_BT\) per elektron. Elektron yang jauh di bawah \(E_F\) tidak bisa naik karena keadaan di atasnya sudah terisi (prinsip Pauli). Yang bisa tereksitasi hanya fraksi \(\sim T/T_F\) dari seluruh elektron, masing-masing menyerap \(\sim k_BT\). Akibatnya \(U_{el}\sim N(T/T_F)k_BT\) dan \(C_{el}=\gamma T\) dengan \(\gamma=\frac{\pi^2Nk_B}{2T_F}\). Pada suhu rendah, sumbangan kisi turun sebagai \(T^3\) (Debye), sehingga kurva \(C/T\) terhadap \(T^2\) berupa garis lurus dengan titik potong \(\gamma\).</p>
+</div></details>
+<details><summary><span class="tag">LK II · Hitung 1</span>Hitunglah energi Fermi dari sebuah logam dengan konsentrasi elektron bebas \(n=8{,}5\times10^{28}\) elektron/m³ (\(\hbar=1{,}055\times10^{-34}\) J·s, \(m=9{,}11\times10^{-31}\) kg).</summary><div class="ans">
+<p>\(3\pi^2n=29{,}61\times8{,}5\times10^{28}=2{,}517\times10^{30}\ \text{m}^{-3}\), sehingga \(k_F=(2{,}517\times10^{30})^{1/3}=1{,}360\times10^{10}\ \text{m}^{-1}\).</p>
+<div class="eq">\[ E_F=\frac{\hbar^2k_F^2}{2m}=\frac{(1{,}055\times10^{-34})^2(1{,}360\times10^{10})^2}{2(9{,}11\times10^{-31})}=1{,}13\times10^{-18}\ \text{J} \]</div>
+<p>\(E_F\approx\) <span class="res">7,05 eV</span>, dan suhu Fermi \(T_F=E_F/k_B\approx8{,}2\times10^4\) K.</p>
+</div></details>
+<details><summary><span class="tag">LK II · Hitung 2</span>Hitunglah kecepatan Fermi dari elektron dalam logam tersebut \(\big(v_F=\sqrt{2E_F/m}\big)\).</summary><div class="ans">
+<div class="eq">\[ v_F=\sqrt{\frac{2(1{,}13\times10^{-18})}{9{,}11\times10^{-31}}}=\frac{\hbar k_F}{m}\approx \]</div>
+<p><span class="res">\(1{,}57\times10^{6}\) m/s</span>, sekitar 0,5% kecepatan cahaya. Bandingkan dengan kecepatan termal klasik \(\sqrt{3k_BT/m}\approx1{,}2\times10^5\) m/s pada 300 K, yang lebih dari sepuluh kali lebih kecil.</p>
 </div></details>
 </div>
 </div></section>
@@ -454,6 +512,37 @@ footer.band{padding-bottom:96px}
 </div></details>
 <details><summary><span class="tag">Konsep</span>Cu memiliki pita \(4s\) yang lebar dan pita \(3d\) yang sempit. Metode apa yang paling cocok untuk masing-masing?</summary><div class="ans">
 <p>Pita \(4s\) delokalisasi dan lebar, sehingga cocok dengan NFE atau pseudopotensial. Pita \(3d\) terlokalisasi dengan tumpang tindih kecil, sehingga cocok dengan tight binding. Dalam praktik keduanya digabung (model hibrid NFE–TB) atau dihitung sekaligus dengan DFT.</p>
+</div></details>
+<h3 class="lkh">Soal Lembar Kerja III (Tugas 4 di myITS)</h3>
+<p class="note">Soal di bawah ini disalin sesuai lembar kerja dari dosen di myITS Classroom, lalu diberi pembahasan.</p>
+<details><summary><span class="tag">LK III-A · 1</span>Jika celah energi \(E_g\) pada batas Zona Brillouin Pertama (misalnya di \(k=\pi/a\) untuk kisi 1D) pada material tertentu diukur sebesar 2,0 eV, hitunglah magnitudo koefisien Fourier potensial periodik \(V_G\) yang menyebabkannya.</summary><div class="ans">
+<p>Dalam model NFE, dua gelombang datar \(e^{ikx}\) dan \(e^{i(k-G)x}\) yang berenergi sama di \(k=G/2\) bercampur dan memberi \(E_\pm=\lambda\pm|V_G|\). Jadi \(E_g=2|V_G|\), sehingga</p>
+<div class="eq">\[ |V_G|=\frac{E_g}{2}=\frac{2{,}0\ \text{eV}}{2}= \]</div>
+<p><span class="res">1,0 eV</span>. Di sini \(V_G\) adalah komponen Fourier potensial pada vektor kisi resiprok \(G=2\pi/a\).</p>
+</div></details>
+<details><summary><span class="tag">LK III-A · 2</span>Jelaskan secara singkat mengapa model NFE berhasil menjelaskan sifat logam dan semilogam (semimetal).</summary><div class="ans">
+<p><b>Logam.</b> Pada logam sederhana (Na, K, Al), pseudopotensial ion lemah sehingga \(|V_G|\ll E_F\). Pita terisi sebagian dan permukaan Fermi hampir berbentuk bola, hanya sedikit terdistorsi di dekat batas zona. Tepat di atas \(E_F\) masih ada keadaan kosong, sehingga elektron mudah dipercepat medan. NFE juga menjelaskan mengapa bahan dengan jumlah elektron ganjil per sel cenderung logam: pita terakhirnya hanya setengah terisi.</p>
+<p><b>Semilogam.</b> Dalam 2D atau 3D, celah di batas zona terbuka pada energi yang berbeda untuk arah \(\mathbf k\) yang berbeda. Bila \(V_G\) kecil, puncak pita bawah di satu arah bisa lebih tinggi dari dasar pita atas di arah lain. Akibatnya kedua pita <b>bertumpang tindih secara energi</b>, walaupun di setiap titik \(\mathbf k\) ada celah. Muncul "kantong" elektron kecil di pita atas dan kantong hole di pita bawah, dengan rapat pembawa yang rendah (\(\sim10^{-4}\)–\(10^{-5}\) per atom). Inilah semilogam seperti Bi, Sb, As, dan grafit. Mekanisme yang sama membuat logam divalen (Mg, Be, Ca) tetap logam, walaupun dua elektron per sel cukup untuk mengisi penuh satu pita.</p>
+</div></details>
+<details><summary><span class="tag">LK III-B · 1</span>Kisi 1D dengan jarak antaratom \(a\) dan dispersi pita s: \(E(k)=E_0-\alpha-2\gamma\cos(ka)\). Jika \(\gamma=0{,}5\) eV dan \(E_0-\alpha=4{,}0\) eV, hitunglah lebar total pita \(\Delta E=E_{maks}-E_{min}\).</summary><div class="ans">
+<p>\(\cos ka\) bernilai antara \(+1\) (di \(k=0\)) dan \(-1\) (di \(k=\pm\pi/a\)):</p>
+<div class="eq">\[ E_{min}=4{,}0-2(0{,}5)=3{,}0\ \text{eV},\qquad E_{maks}=4{,}0+2(0{,}5)=5{,}0\ \text{eV} \]</div>
+<p>\(\Delta E=4\gamma=\) <span class="res">2,0 eV</span>, dengan dasar pita di pusat zona dan puncaknya di batas zona.</p>
+</div></details>
+<details><summary><span class="tag">LK III-B · 2</span>Jelaskan mengapa model TBA lebih cocok untuk menggambarkan pita energi pada material isolator dan semikonduktor dengan pita d atau f yang sempit (karena tumpang tindihnya kecil).</summary><div class="ans">
+<p>TBA berangkat dari orbital atom yang terlokalisasi, lalu memperlakukan tumpang tindih antartetangga (\(\gamma\)) sebagai gangguan. Asumsi ini paling tepat bila elektron memang hampir tetap milik atomnya:</p>
+<ul>
+<li>Orbital \(d\) dan \(f\) berjari-jari kecil dan terlindung oleh kulit luar, sehingga \(\gamma\) kecil. Lebar pita \(\approx2z\gamma\) juga kecil (pita sempit), massa efektifnya besar, dan karakter atomiknya masih kuat. Contohnya pita \(3d\) logam transisi dan pita \(4f\) tanah jarang.</li>
+<li>Pada isolator ionik (NaCl) dan semikonduktor kovalen (Si, GaAs), elektron valensi berada pada ikatan atau ion yang terlokalisasi. Basis orbital \(s\), \(p\) (atau \(sp^3\)) dengan sedikit parameter lompatan sudah cukup untuk mereproduksi pita valensi.</li>
+<li>Bila pendekatan NFE dipakai untuk kasus ini, diperlukan sangat banyak gelombang datar karena fungsi gelombangnya terkonsentrasi di dekat atom. Sebaliknya, TBA langsung menggunakan basis yang bentuknya sudah tepat.</li>
+</ul>
+</div></details>
+<details><summary><span class="tag">LK III-C · 1</span>Definisikan secara kualitatif apa yang dimaksud dengan pseudopotential \(V_{ps}\). Jelaskan mengapa pseudopotential yang "sejati" (efektif) dari inti dan elektron inti jauh lebih lemah daripada potensial Coulomb murni di daerah luar atom (valence region).</summary><div class="ans">
+<p><b>Definisi.</b> Pseudopotensial adalah potensial efektif yang menggantikan gabungan tarikan inti dan pengaruh elektron inti (core) terhadap elektron valensi. Potensial ini dipilih sehingga di luar jari-jari potong \(r_c\) menghasilkan fungsi gelombang dan energi valensi yang <i>sama persis</i> dengan potensial asli, sedangkan di dalam \(r_c\) bentuknya halus dan tidak menyimpang.</p>
+<p><b>Mengapa lemah.</b> (1) <b>Penapisan</b>: di luar daerah inti, muatan inti \(+Ze\) sudah ditapis oleh elektron inti, sehingga elektron valensi hanya merasakan muatan ion \(+Z_v e\) yang kecil. Penapisan oleh elektron valensi lain melemahkannya lagi. (2) <b>Pembatalan</b>: fungsi valensi harus ortogonal terhadap keadaan inti. Menurut Phillips–Kleinman, syarat ini setara dengan potensial tolak \(\sum_c(E-E_c)|c\rangle\langle c|\) (positif karena \(E>E_c\)) yang ditambahkan pada tarikan Coulomb. Di daerah inti, tarikan kuat dan tolakan itu hampir saling meniadakan, sehingga yang tersisa adalah \(V_{ps}=U+V_R\) yang lemah dan halus.</p>
+</div></details>
+<details><summary><span class="tag">LK III-C · 2</span>Dalam kaitannya dengan model NFE, jelaskan mengapa penggunaan pseudopotential memungkinkan atom non-alkali (yang potensialnya kuat) untuk diperlakukan menggunakan pendekatan yang serupa dengan NFE.</summary><div class="ans">
+<p>Pendekatan NFE hanya sah bila komponen Fourier potensial \(U_G\) kecil dibanding energi kinetik. Untuk potensial Coulomb asli, syarat ini tidak terpenuhi pada atom mana pun. Namun yang benar-benar dirasakan elektron valensi adalah \(V_{ps}\), dan komponen Fouriernya \(V_{ps}(G)\) kecil karena pembatalan di daerah inti. Pada model empty core, \(V(q)\propto\cos(qr_c)/q^2\) bahkan nol di \(q_0=\pi/2r_c\). Contohnya Al, logam non-alkali bervalensi 3: \(G_{111}\approx2{,}69\) Å⁻¹ hampir tepat di \(q_0\approx2{,}66\) Å⁻¹, sehingga \(V(G_{111})\approx0\) dan permukaan Fermi Al hampir bulat, sesuai NFE. Pseudo-fungsi gelombangnya juga halus dan tidak bersimpul, sehingga dapat diuraikan dengan sedikit gelombang datar. Dengan cara inilah logam seperti Mg, Al, Pb, dan bahkan pita \(s\)–\(p\) semikonduktor (Si, Ge) bisa dihitung dengan teori gangguan gelombang datar (NFE plus pseudopotensial empiris).</p>
 </div></details>
 </div>
 </div></section>
@@ -685,9 +774,267 @@ footer.band{padding-bottom:96px}
 </div>
 </div></section>
 
-<!-- ============ BAB 6 ============ -->
+<!-- ============ BAB 6 KEMAGNETAN ============ -->
+<section class="band" id="mag"><div class="wrap">
+<h2><span class="num">6</span>Kemagnetan: momen spin yang saling "berbicara" menentukan sifat magnet bahan</h2>
+<p class="sub">Semua bahan merespons medan magnet. Yang membedakan diamagnet, paramagnet, feromagnet, antiferomagnet, dan ferimagnet adalah ada tidaknya momen magnet atomik dan bagaimana momen-momen itu berinteraksi.</p>
+
+<div class="cols">
+<div>
+<h3>Besaran dasar dan asal momen magnet</h3>
+<p>Magnetisasi \(\mathbf M\) adalah momen magnet per satuan volume. Respons bahan terhadap medan luar \(\mathbf H\) dinyatakan oleh suseptibilitas \(\chi\):</p>
+<div class="eq">\[ \begin{gathered}\mathbf M=\chi\mathbf H\\ \mathbf B=\mu_0(\mathbf H+\mathbf M)=\mu_0(1+\chi)\mathbf H=\mu_0\mu_r\mathbf H\end{gathered} \]</div>
+<p>Momen magnet atom berasal dari dua sumber: gerak orbital elektron dan spin elektron. Satuan alaminya magneton Bohr, \(\mu_B=e\hbar/2m_e=9{,}27\times10^{-24}\) J/T. Kulit yang terisi penuh memiliki momen total nol karena spin elektronnya berpasangan. Momen permanen hanya muncul bila ada elektron tak berpasangan, misalnya pada ion logam transisi (\(3d\)) atau tanah jarang (\(4f\)). Momen efektifnya \(\mu_{eff}=g\sqrt{J(J+1)}\,\mu_B\).</p>
+<div class="key"><b>Dua parameter penting kurva histeresis:</b> remanensi \(M_r\) (magnetisasi yang tersisa saat \(H=0\)) dan koersivitas \(H_c\) (medan balik yang dibutuhkan untuk menghapus magnetisasi). \(M_s\) adalah magnetisasi saturasi.</div>
+</div>
+<div>
+<div class="fig">
+<svg id="mgS" height="270" aria-label="Animasi susunan spin untuk tiap jenis kemagnetan"></svg>
+<div class="ctl">
+<label for="mgK">Jenis <select id="mgK">
+<option value="dia">Diamagnetik</option>
+<option value="para" selected>Paramagnetik</option>
+<option value="ferro">Feromagnetik</option>
+<option value="afm">Antiferomagnetik</option>
+<option value="ferri">Ferimagnetik</option>
+<option value="sp">Superparamagnetik</option>
+</select></label>
+<label for="mgH">Medan \(H\) ↑ <input id="mgH" type="range" min="0" max="1" step="0.02" value="0.3"></label>
+<label for="mgT">Suhu \(T\) <input id="mgT" type="range" min="0.05" max="1" step="0.01" value="0.3"></label>
+</div>
+<p class="note" id="mgR">Pilih jenis kemagnetan, lalu geser medan dan suhu.</p>
+</div>
+</div>
+</div>
+
+<h3>Lima jenis kemagnetan (ditambah superparamagnetik)</h3>
+<div class="scroll">
+<table class="stack"><thead><tr><th>Jenis</th><th>\(\chi\)</th><th>Susunan spin</th><th>Sifat utama</th><th>Contoh</th></tr></thead><tbody>
+<tr><td data-l="Jenis"><b>Diamagnetik</b></td><td data-l="χ">\(\lt0\), \(\sim-10^{-6}\) s.d. \(-10^{-5}\)</td><td data-l="Spin">Semua berpasangan, momen total nol</td><td data-l="Sifat">Ditolak lemah, hampir tidak bergantung suhu. Arus orbit terinduksi melawan \(H\) (hukum Lenz).</td><td data-l="Contoh">Bi, grafit, air, Cu, Au, SiO₂</td></tr>
+<tr><td data-l="Jenis"><b>Paramagnetik</b></td><td data-l="χ">\(\gt0\), \(10^{-6}\) s.d. \(10^{-3}\)</td><td data-l="Spin">Momen permanen, arahnya acak</td><td data-l="Sifat">Ditarik lemah. Penyearahan parsial oleh \(H\) dilawan gerak termal, sehingga \(\chi=C/T\) (hukum Curie).</td><td data-l="Contoh">Al, Pt, Pd, Mn, garam Mn²⁺ dan Cu²⁺, O₂</td></tr>
+<tr><td data-l="Jenis"><b>Feromagnetik</b></td><td data-l="χ">\(\gg1\)</td><td data-l="Spin">Sejajar spontan dalam domain</td><td data-l="Sifat">Ditarik kuat, ada histeresis (\(M_s,M_r,H_c\)), dan dapat menjadi magnet permanen. Di atas suhu Curie \(T_C\) berubah menjadi paramagnet.</td><td data-l="Contoh">Fe, Co, Ni, baja silikon</td></tr>
+<tr><td data-l="Jenis"><b>Antiferomagnetik</b></td><td data-l="χ">\(\approx0\), kecil positif</td><td data-l="Spin">Dua subkisi antiparalel yang sama besar, \(M=0\)</td><td data-l="Sifat">\(\chi\) mencapai puncak di suhu Néel \(T_N\). Di atas \(T_N\) menjadi paramagnet.</td><td data-l="Contoh">MnO, NiO, CoO, FeO, Cr₂O₃</td></tr>
+<tr><td data-l="Jenis"><b>Ferimagnetik</b></td><td data-l="χ">\(\gt0\), besar</td><td data-l="Spin">Dua subkisi antiparalel tidak sama besar, \(M=M_A-M_B\ne0\)</td><td data-l="Sifat">Mirip feromagnet (domain, histeresis, \(T_C\)), tetapi umumnya isolator. Struktur spinel \(AB_2O_4\).</td><td data-l="Contoh">Fe₃O₄, γ-Fe₂O₃, MnFe₂O₄, NiFe₂O₄, BaFe₁₂O₁₉</td></tr>
+<tr><td data-l="Jenis"><b>Superparamagnetik</b></td><td data-l="χ">Sangat besar, \(\propto1/T\)</td><td data-l="Spin">Satu domain per partikel nano, momennya berbalik karena energi termal</td><td data-l="Sifat">\(M\) tinggi saat ada medan, tetapi \(M_r\approx0\) dan \(H_c\approx0\) (tanpa histeresis) di atas suhu blokir \(T_B\).</td><td data-l="Contoh">Nanopartikel Fe₃O₄ dan CoFe₂O₄ berukuran 5–50 nm</td></tr>
+</tbody></table>
+</div>
+<p class="note">Urutan kekuatan respons: feromagnetik > ferimagnetik > paramagnetik > antiferomagnetik > diamagnetik (\(\chi\lt0\)).</p>
+
+<div class="cols">
+<div>
+<h3>Interaksi tukar: mengapa spin mau sejajar</h3>
+<p>Gaya dipol magnet antarspin terlalu lemah (\(\sim\)0,1 meV, setara \(\lt1\) K) untuk menjelaskan \(T_C\) Fe sebesar 1043 K. Penyebab sebenarnya adalah <b>interaksi tukar</b> (exchange), yaitu efek kuantum dari prinsip Pauli ditambah tolakan Coulomb. Interaksi ini dirangkum dalam Hamiltonian Heisenberg:</p>
+<div class="eq">\[ \mathcal H=-\sum_{\langle i,j\rangle}J_{ij}\,\hat{\mathbf S}_i\cdot\hat{\mathbf S}_j \]</div><p class="note">Untuk satu pasangan sering ditulis \(-2J\,\hat{\mathbf S}_i\cdot\hat{\mathbf S}_j\).</p>
+<p>\(J\gt0\) menghasilkan spin sejajar (feromagnet), sedangkan \(J\lt0\) menghasilkan spin antiparalel (antiferomagnet, atau ferimagnet bila subkisinya tidak sama).</p>
+<div class="mini">
+<div><h4>Pertukaran langsung</h4><p>Tumpang tindih orbital tetangga, jangkauan pendek, kuat (10–10² meV). Contoh: Fe, MnO.</p></div>
+<div><h4>Super-tukar (ferimagnetik)</h4><p>Kopling melalui anion O²⁻ di antara dua subkisi, \(J\lt0\) dengan \(|S_A|\ne|S_B|\). Contoh: Fe₃O₄, ferit.</p></div>
+<div><h4>Dzyaloshinskii–Moriya</h4><p>\(\mathbf D\cdot(\mathbf S_i\times\mathbf S_j)\), muncul dari kopling spin–orbit pada kristal tanpa pusat inversi. Membuat spin terpilin: spiral, heliks, skyrmion.</p></div>
+<div><h4>Dipolar</h4><p>Jarak jauh dan lemah (μeV–meV), tetapi menentukan bentuk domain dan anisotropi bentuk.</p></div>
+<div><h4>RKKY</h4><p>Kopling tak langsung melalui elektron konduksi, \(J(r)\propto\cos(2k_Fr)/r^3\). Tandanya berosilasi, sehingga bisa feromagnetik atau antiferomagnetik. Dasar efek GMR pada multilapis.</p></div>
+</div>
+</div>
+<div>
+<div class="fig">
+<svg id="mgX" height="250" aria-label="Grafik 1/chi terhadap suhu"></svg>
+<p class="note">Kebalikan suseptibilitas \(1/\chi\) terhadap \(T\) di daerah paramagnetik. Garis lurus memotong sumbu suhu di \(0\) (Curie), \(+T_C\) (feromagnet, Curie–Weiss), atau \(-\theta\) (antiferomagnet). Ini cara cepat membaca jenis interaksi dari data eksperimen.</p>
+</div>
+<div class="eq">\[ \begin{gathered}\chi_{\text{para}}=\frac{C}{T},\qquad C=\frac{\mu_0n\mu_{eff}^2}{3k_B}\\ \chi_{\text{FM}}=\frac{C}{T-T_C}\ (T\gt T_C)\\ \chi_{\text{AFM}}=\frac{C}{T+\theta}\ (T\gt T_N)\end{gathered} \]</div>
+</div>
+</div>
+
+<div class="cols">
+<div>
+<h3>Domain, histeresis, dan bahan magnet industri</h3>
+<p>Feromagnet besar terbagi menjadi banyak <b>domain</b>, yaitu daerah yang spinnya sudah sejajar. Arah antardomain berbeda-beda agar energi medan bocor (magnetostatik) minimum, sehingga sepotong besi biasa tampak "tidak bermagnet". Medan luar menggeser dinding domain dan memutar arah domain sampai \(M\to M_s\). Proses ini tidak sepenuhnya reversibel, sehingga lintasan naik dan turun berbeda. Itulah histeresis, dan luas loopnya sama dengan energi yang hilang per siklus.</p>
+<div class="mini">
+<div><h4>Magnet lunak</h4><p>\(H_c\) kecil dan loop sempit, sehingga rugi histeresis rendah. Untuk inti trafo, induktor, dan sensor. Contoh: Fe–Si, permalloy, ferit Mn–Zn.</p></div>
+<div><h4>Magnet keras</h4><p>\(H_c\) dan \(M_r\) besar, menyimpan magnetisasi lama. Untuk motor, generator, dan speaker. Contoh: NdFeB, SmCo (stabil hingga sekitar 350–500 °C), Alnico, ferit BaFe₁₂O₁₉ dan SrFe₁₂O₁₉.</p></div>
+<div><h4>Semi-keras</h4><p>Sifatnya di antara keduanya. Untuk memori magnetik, relai, dan aktuator.</p></div>
+</div>
+</div>
+<div>
+<div class="fig">
+<svg id="mgL" height="250" aria-label="Animasi loop histeresis M-H"></svg>
+<div class="ctl"><label for="mgC">Lunak ↔ keras <input id="mgC" type="range" min="0.05" max="0.9" step="0.01" value="0.4"></label></div>
+<p class="note">Titik merah mengikuti \(M\) saat \(H\) diputar bolak-balik. Geser ke kanan untuk memperlebar loop (magnet keras), atau ke kiri untuk magnet lunak.</p>
+</div>
+</div>
+</div>
+
+<h3>Superparamagnetik, medan kristal, dan kuasipartikel magnetik</h3>
+<div class="mini">
+<div><h4>Superparamagnetik</h4><p>Partikel yang lebih kecil dari ukuran domain tunggal memiliki satu momen raksasa. Energi anisotropinya \(E_K=KV\). Bila \(E_K\lesssim k_BT\), momen berbalik spontan (relaksasi Néel), sehingga \(M_r\approx0\) dan \(H_c\approx0\). Ukuran kritisnya \(d_c\approx(6k_BT/\pi K)^{1/3}\). Di bawah suhu blokir \(T_B\), momen "membeku" kembali menjadi ferro/ferimagnet. Aplikasinya meliputi agen kontras MRI, hipertermia, penghantaran obat, dan katalis magnetik.</p></div>
+<div><h4>Medan kristal (ligan)</h4><p>Ion \(d\) yang dikelilingi ligan kehilangan degenerasi lima orbital \(d\). Pada oktahedral, orbital terpecah menjadi \(t_{2g}\) (bawah) dan \(e_g\) (atas) dengan celah \(\Delta_o\). Pada tetrahedral pemecahannya terbalik, dengan \(\Delta_t\approx\frac49\Delta_o\). Bila \(\Delta\lt P\) (energi pemasangan), ion menjadi spin tinggi (momen besar). Bila \(\Delta\gt P\), ion menjadi spin rendah. \(\text{CFSE}=(-0{,}4n_{t_{2g}}+0{,}6n_{e_g})\Delta_o\). Deret spektrokimia: I⁻ < Br⁻ < Cl⁻ < F⁻ < OH⁻ < H₂O < NH₃ < en < NO₂⁻ < CN⁻ < CO.</p></div>
+<div><h4>Kuasipartikel magnetik</h4><p><b>Magnon</b> adalah kuanta gelombang spin, dengan dispersi feromagnet \(\hbar\omega=Dk^2\). <b>Skyrmion</b> adalah tekstur spin berpusar yang stabil secara topologi (bilangan \(N=\pm1\)), distabilkan oleh DMI. <b>Dinding domain</b> adalah batas antardomain yang dapat bergerak seperti partikel bermassa efektif. <b>Spinon</b> adalah eksitasi spin-½ tanpa muatan pada rantai antiferomagnet 1D. Lihat juga <a href="#kuasi">bab 8</a>.</p></div>
+</div>
+
+<div class="latsol">
+<h3>Latihan soal bab 6</h3>
+<details><summary><span class="tag">Hitung</span>Hitung magneton Bohr \(\mu_B\), lalu momen efektif ion Mn²⁺ (\(3d^5\), \(S=5/2\), \(L=0\), \(g=2\)).</summary><div class="ans">
+<p>\(\mu_B=\dfrac{e\hbar}{2m_e}=\dfrac{(1{,}602\times10^{-19})(1{,}055\times10^{-34})}{2(9{,}11\times10^{-31})}=\) <span class="res">\(9{,}27\times10^{-24}\) J/T</span>.</p>
+<p>Karena \(L=0\), \(J=S\), sehingga \(\mu_{eff}=g\sqrt{S(S+1)}\,\mu_B=2\sqrt{\tfrac52\cdot\tfrac72}\,\mu_B=\) <span class="res">\(5{,}92\,\mu_B\)</span>. Lima elektron \(d\) semuanya tak berpasangan (aturan Hund), sehingga Mn²⁺ memiliki momen spin terbesar di antara ion \(3d\).</p>
+</div></details>
+<details><summary><span class="tag">Hitung</span>Garam paramagnetik mengandung \(n=1{,}0\times10^{28}\) ion Mn²⁺/m³ (\(\mu_{eff}=5{,}92\,\mu_B\)). Hitung konstanta Curie \(C\) dan \(\chi\) pada 300 K.</summary><div class="ans">
+<p>\(\mu_{eff}=5{,}92\times9{,}27\times10^{-24}=5{,}49\times10^{-23}\) J/T.</p>
+<div class="eq">\[ C=\frac{\mu_0n\mu_{eff}^2}{3k_B}=\frac{(1{,}257\times10^{-6})(10^{28})(5{,}49\times10^{-23})^2}{3(1{,}381\times10^{-23})}=0{,}91\ \text{K} \]</div>
+<p>\(\chi(300\ \text{K})=C/T=\) <span class="res">\(3{,}0\times10^{-3}\)</span>, positif dan kecil, sesuai rentang paramagnet. Pada 3 K nilainya naik seratus kali (hukum Curie).</p>
+</div></details>
+<details><summary><span class="tag">Hitung</span>Suseptibilitas sebuah feromagnet di atas \(T_C\) terukur \(\chi=0{,}0263\) pada 1100 K dan \(\chi=0{,}00955\) pada 1200 K. Tentukan \(C\) dan \(T_C\) dengan hukum Curie–Weiss.</summary><div class="ans">
+<p>\(1/\chi=(T-T_C)/C\) linear terhadap \(T\). Nilainya \(1/\chi_1=38{,}0\) dan \(1/\chi_2=104{,}7\).</p>
+<p>Kemiringan \(=\dfrac{104{,}7-38{,}0}{100}=0{,}667\ \text{K}^{-1}=1/C\), sehingga <span class="res">\(C\approx1{,}5\) K</span>.</p>
+<p>\(T_C=T_1-C/\chi_1=1100-1{,}5(38{,}0)=\) <span class="res">\(\approx1043\) K</span>, yaitu suhu Curie besi.</p>
+</div></details>
+<details><summary><span class="tag">Hitung</span>Magnetit Fe₃O₄ adalah spinel terbalik: Fe³⁺ di situs A, serta Fe³⁺ dan Fe²⁺ di situs B. Hitung momen per satuan rumus dan \(M_s\) bila \(a=8{,}39\) Å dengan 8 satuan rumus per sel.</summary><div class="ans">
+<p>Situs A (Fe³⁺, \(5\mu_B\)) antiparalel terhadap situs B (Fe³⁺ \(5\mu_B\) + Fe²⁺ \(4\mu_B\)). Momen netonya \(M=(5+4)-5=\) <span class="res">\(4\,\mu_B\)</span> per satuan rumus, karena kedua Fe³⁺ saling meniadakan.</p>
+<p>\(n=8/a^3=8/(8{,}39\times10^{-10})^3=1{,}35\times10^{28}\ \text{m}^{-3}\), sehingga \(M_s=n\cdot4\mu_B=\) <span class="res">\(5{,}0\times10^5\) A/m</span>. Nilai eksperimen sekitar \(4{,}8\times10^5\) A/m, sehingga model ferimagnet Néel sangat cocok.</p>
+</div></details>
+<details><summary><span class="tag">Hitung</span>Perkirakan diameter kritis superparamagnetik nanopartikel Fe₃O₄ pada 300 K (\(K\approx1{,}1\times10^4\) J/m³) dengan \(d_c\approx(6k_BT/\pi K)^{1/3}\).</summary><div class="ans">
+<div class="eq">\[ d_c=\Big(\frac{6(1{,}381\times10^{-23})(300)}{\pi(1{,}1\times10^4)}\Big)^{1/3}=(7{,}2\times10^{-25})^{1/3}\ \text{m}\approx \]</div>
+<p><span class="res">9 nm</span>. Kriteria \(KV=k_BT\) ini adalah batas kasar. Untuk pengukuran laboratorium (sekitar 100 s) biasanya dipakai \(KV\approx25k_BT\), yang memberi \(d_c\approx9\times25^{1/3}\approx26\) nm. Ini sesuai dengan kisaran nanopartikel superparamagnetik di slide (5–50 nm).</p>
+</div></details>
+<details><summary><span class="tag">Hitung</span>Hitung CFSE untuk [Fe(H₂O)₆]²⁺ (\(d^6\), spin tinggi) dan [Fe(CN)₆]⁴⁻ (\(d^6\), spin rendah). Mana yang paramagnetik?</summary><div class="ans">
+<p>Spin tinggi (H₂O ligan lemah, \(\Delta_o\lt P\)): \(t_{2g}^4e_g^2\), sehingga \(\text{CFSE}=(-0{,}4\cdot4+0{,}6\cdot2)\Delta_o=\) <span class="res">\(-0{,}4\,\Delta_o\)</span>. Ada 4 elektron tak berpasangan, jadi bersifat paramagnetik (\(\mu\approx4{,}9\,\mu_B\)).</p>
+<p>Spin rendah (CN⁻ ligan kuat, \(\Delta_o\gt P\)): \(t_{2g}^6e_g^0\), sehingga \(\text{CFSE}=-2{,}4\,\Delta_o\) (ditambah \(2P\) untuk dua pasangan tambahan). Semua elektron berpasangan, jadi bersifat <span class="res">diamagnetik</span>.</p>
+</div></details>
+<details><summary><span class="tag">Hitung</span>Magnon di besi memiliki konstanta kekakuan spin \(D\approx280\) meV·Å². Hitung energi magnon dengan \(k=0{,}1\) Å⁻¹.</summary><div class="ans">
+<p>\(\hbar\omega=Dk^2=280\times(0{,}1)^2=\) <span class="res">2,8 meV</span>, setara dengan suhu sekitar 32 K. Dispersi kuadratik ini (berbeda dari fonon yang linear) membuat magnetisasi feromagnet turun mengikuti hukum Bloch \(M_s(0)-M_s(T)\propto T^{3/2}\).</p>
+</div></details>
+<details><summary><span class="tag">Konsep</span>Mengapa sepotong besi bisa tidak bermagnet walaupun spinnya sejajar spontan? Apa yang terjadi di atas suhu Curie?</summary><div class="ans">
+<p>Spin hanya sejajar di dalam setiap domain. Domain-domain mengarah berbeda agar energi magnetostatik (medan bocor) minimum, sehingga momen totalnya hampir saling meniadakan. Medan luar menggeser dinding domain dan memutar domain, dan sebagian tetap bertahan setelah medan dimatikan (remanensi). Di atas \(T_C\), energi termal \(k_BT\) melebihi energi tukar, sehingga keteraturan jarak jauh hilang dan bahan menjadi paramagnet dengan \(\chi=C/(T-T_C)\).</p>
+</div></details>
+<details><summary><span class="tag">Konsep</span>Apa beda antiferomagnet dan ferimagnet? Mengapa ferit dipakai untuk inti trafo frekuensi tinggi, bukan besi?</summary><div class="ans">
+<p>Keduanya memiliki \(J\lt0\) dengan dua subkisi antiparalel. Pada antiferomagnet momen kedua subkisi sama, sehingga \(M=0\) dan \(\chi\) kecil dengan puncak di \(T_N\). Pada ferimagnet momennya tidak sama, sehingga \(M=M_A-M_B\ne0\) dan bahan berperilaku seperti feromagnet (domain, histeresis, \(T_C\)).</p>
+<p>Ferit adalah oksida, sehingga resistivitasnya sangat tinggi (isolator atau semikonduktor). Arus pusar (eddy current) yang sebanding dengan \(\omega^2/\rho\) menjadi sangat kecil pada frekuensi tinggi. Besi bersifat logam, sehingga rugi arus pusarnya besar.</p>
+</div></details>
+</div>
+</div></section>
+
+<!-- ============ BAB 7 SUPERKONDUKTOR ============ -->
+<section class="band" id="sk"><div class="wrap">
+<h2><span class="num">7</span>Superkonduktor: hambatan nol dan medan magnet yang ditolak sempurna</h2>
+<p class="sub">Di bawah suhu kritis \(T_c\), elektron berpasangan menjadi pasangan Cooper dan bergerak serempak sebagai satu fungsi gelombang makroskopik. Kawat yang dialiri arus tidak memanas sama sekali, karena \(W=I^2Rt=0\).</p>
+
+<div class="cards">
+<div><svg id="skR" viewBox="0 0 260 120" aria-label="Resistivitas turun ke nol di Tc"></svg>
+<h4>1 · Resistivitas nol (Onnes, 1911)</h4><p>Hambatan raksa jatuh tajam ke nol di bawah 4,2 K. Disusul Pb (7,2 K) dan Nb (9,2 K, tertinggi di antara unsur). Arus yang diinduksikan pada cincin superkonduktor dapat bertahan bertahun-tahun.</p></div>
+<div><svg viewBox="0 0 260 120" aria-label="Medan meluruh eksponensial di permukaan superkonduktor"><rect x="130" y="10" width="120" height="96" fill="var(--blue)" opacity=".18"/><line x1="130" y1="10" x2="130" y2="106" stroke="var(--blue)" stroke-width="2"/><path d="M14 30 L130 30 C 150 62, 175 90, 250 100" fill="none" stroke="var(--cop)" stroke-width="3"/><line x1="130" y1="106" x2="152" y2="106" stroke="var(--ink)" stroke-width="2"/><text x="160" y="104" font-size="12" text-anchor="middle" fill="var(--ink)">λ</text><text x="20" y="22" font-size="12" fill="var(--ink)">B₀ (luar)</text><text x="190" y="40" font-size="12" text-anchor="middle" fill="var(--blue)">superkonduktor</text><text x="178" y="80" font-size="12" fill="var(--cop)">B₀e^(−x/λ)</text></svg>
+<h4>2 · Efek Meissner (1933)</h4><p>Fluks magnet dikeluarkan dari bagian dalam bahan, sehingga \(\chi=-1\) (diamagnet sempurna). Medan hanya menembus setebal kedalaman penetrasi \(\lambda\) (puluhan hingga ratusan nm). Inilah yang membedakan superkonduktor dari "konduktor sempurna".</p></div>
+<div><svg viewBox="0 0 260 120" aria-label="Vorteks membawa satu kuantum fluks"><g class="a-spin"><circle cx="130" cy="60" r="38" fill="none" stroke="var(--cop)" stroke-width="2" stroke-dasharray="10 7"/></g><circle cx="130" cy="60" r="12" fill="var(--blue)" opacity=".35"/><circle cx="130" cy="60" r="3" fill="var(--blue)"/><text x="130" y="112" font-size="12" text-anchor="middle" fill="var(--ink)">Φ₀ = h/2e</text><text x="190" y="30" font-size="12" fill="var(--cop)">arus super</text><text x="40" y="64" font-size="12" fill="var(--blue)">inti ξ</text></svg>
+<h4>3 · Kuantisasi fluks</h4><p>Fluks yang menembus cincin atau vorteks selalu kelipatan \(\Phi_0=h/2e=2{,}07\times10^{-15}\) Wb. Faktor \(2e\) membuktikan bahwa pembawa arus super adalah pasangan dua elektron.</p></div>
+</div>
+
+<div class="cols">
+<div>
+<h3>Medan kritis, tipe I dan tipe II</h3>
+<p>Medan magnet yang cukup kuat merusak superkonduktivitas. Untuk tipe I berlaku hubungan empiris:</p>
+<div class="eq">\[ H_c(T)=H_c(0)\Big[1-\Big(\frac{T}{T_c}\Big)^2\Big] \]</div>
+<p><b>Tipe I</b> (umumnya logam murni: Hg, Pb, Sn, Al, In) hanya memiliki dua keadaan, yaitu Meissner (\(H\lt H_c\)) dan normal. Nilai \(H_c\) kecil (Pb 0,08 T, Al 0,01 T), sehingga jarang dipakai dalam aplikasi.</p>
+<p><b>Tipe II</b> (paduan, senyawa antarlogam, keramik oksida) memiliki dua medan kritis. Di bawah \(H_{c1}\) bahan berada dalam keadaan Meissner. Di antara \(H_{c1}\lt H\lt H_{c2}\) terjadi <b>keadaan campuran</b>: fluks menembus dalam bentuk tabung-tabung <b>vorteks</b> yang masing-masing membawa satu \(\Phi_0\), sementara sisa bahan tetap superkonduktif. Vorteks saling tolak dan menata diri membentuk kisi segitiga Abrikosov dengan jarak \(a\approx1{,}075\sqrt{\Phi_0/B}\). Nilai \(H_{c2}\) bisa mencapai puluhan hingga ratusan tesla, sehingga tipe II dipakai untuk magnet kuat.</p>
+<div class="key"><b>Pembeda tipe:</b> parameter Ginzburg–Landau \(\kappa=\lambda/\xi\). Bila \(\kappa\lt1/\sqrt2\approx0{,}71\), bahan termasuk tipe I. Bila \(\kappa\gt0{,}71\), bahan termasuk tipe II.</div>
+</div>
+<div>
+<div class="fig">
+<svg id="skM" height="230" aria-label="Animasi garis medan di sekitar sampel superkonduktor"></svg>
+<svg id="skP" height="190" aria-label="Diagram fasa H-T"></svg>
+<div class="ctl">
+<label for="skK">Tipe <select id="skK"><option value="1">Tipe I</option><option value="2" selected>Tipe II</option></select></label>
+<label for="skT">\(T/T_c\) <input id="skT" type="range" min="0" max="1.3" step="0.01" value="0.4"></label>
+<label for="skH">\(H\) <input id="skH" type="range" min="0" max="1.15" step="0.01" value="0.45"></label>
+</div>
+<p class="note" id="skS">Atur suhu dan medan. Titik pada diagram fasa menunjukkan keadaan sampel.</p>
+</div>
+</div>
+</div>
+
+<div class="cols">
+<div>
+<h3>Teori: dari London ke BCS</h3>
+<div class="mini">
+<div><h4>London (1935)</h4><p>Elektron super dipercepat tanpa gesekan: \(\dot{\mathbf J}_s=\frac{n_se^2}{m}\mathbf E\) (persamaan London I). Untuk menjelaskan Meissner, ditambahkan \(\nabla\times\mathbf J_s=-\frac{n_se^2}{m}\mathbf B\) (London II). Digabung dengan Maxwell diperoleh \(\nabla^2\mathbf B=\mathbf B/\lambda_L^2\), sehingga \(B(x)=B_0e^{-x/\lambda_L}\) dengan \(\lambda_L=\sqrt{m/\mu_0n_se^2}\) dan \(\lambda(T)=\lambda(0)/\sqrt{1-(T/T_c)^4}\).</p></div>
+<div><h4>Ginzburg–Landau (1950)</h4><p>Memakai teori transisi fasa orde dua (seperti feromagnet di \(T_C\)) dengan parameter order kompleks \(\psi(\mathbf r)\), di mana \(|\psi|^2=n_s\). Teori ini memunculkan dua panjang khas, yaitu \(\xi\) (jarak perubahan \(\psi\), atau panjang koherensi) dan \(\lambda\). Rasionya \(\kappa\) menentukan tipe I atau II, serta menjelaskan keadaan campuran dan vorteks.</p></div>
+<div><h4>BCS (1957)</h4><p>Elektron 1 menarik ion positif di sekitarnya, dan kisi yang terdistorsi itu menarik elektron 2. Hasilnya tarikan efektif lewat pertukaran fonon yang mengalahkan tolakan Coulomb. Pasangan Cooper \((\mathbf k\uparrow,-\mathbf k\downarrow)\) terbentuk di dekat \(E_F\) dan membuka celah energi \(2\Delta\).</p></div>
+<div><h4>Model lanjutan</h4><p><b>Lawrence–Doniach</b> memodelkan superkonduktor berlapis (lapisan CuO₂ yang terkopel Josephson), sehingga sifatnya sangat anisotropik dan memunculkan vorteks "pancake". <b>Fluktuasi spin</b> dan model Hubbard diusulkan untuk kuprat yang pemasangannya diduga tidak dimediasi fonon.</p></div>
+</div>
+<div class="eq">\[ \begin{gathered}\Delta(0)=2\hbar\omega_De^{-1/g(E_F)V},\qquad 2\Delta(0)=3{,}52\,k_BT_c\\ T_c\propto M^{-1/2},\qquad \xi_0=0{,}18\frac{\hbar v_F}{k_BT_c}\end{gathered} \]</div>
+<p class="note">Efek isotop \(T_c\propto M^{-1/2}\) (karena \(\omega_D\propto M^{-1/2}\)) adalah bukti eksperimen bahwa fonon terlibat. Logam mulia (Cu, Ag, Au) yang merupakan konduktor terbaik justru tidak superkonduktif, karena kopling elektron–fononnya (\(V\)) sangat lemah.</p>
+</div>
+<div>
+<div class="fig">
+<svg id="skC" height="200" aria-label="Animasi pembentukan pasangan Cooper lewat distorsi kisi"></svg>
+<p class="note">Elektron pertama (biru) lewat dan menarik ion-ion di dekatnya (jingga). Daerah yang kini lebih positif itu menarik elektron kedua. Kedua elektron "berpasangan" melalui kisi walaupun terpisah ratusan nanometer.</p>
+</div>
+<div class="fig">
+<svg id="skG" height="200" aria-label="Celah energi BCS terhadap suhu"></svg>
+<p class="note">Celah \(\Delta(T)/\Delta(0)\) menurut BCS. Celah ini menutup di \(T_c\) dan hampir konstan di bawah \(T_c/2\). Pasangan Cooper dapat dipecah oleh foton dengan \(h\nu\ge2\Delta\) (gelombang mikro hingga inframerah jauh).</p>
+</div>
+</div>
+</div>
+
+<h3>Perjalanan material: dari raksa ke kuprat</h3>
+<div class="scroll">
+<table class="stack"><thead><tr><th>Kelompok</th><th>Contoh dan \(T_c\)</th><th>Ciri</th></tr></thead><tbody>
+<tr><td data-l="Kelompok"><b>I</b>: unsur non-magnetik dan paduannya</td><td data-l="Contoh">Hg 4,2 K; Pb 7,2 K; Sn 3,7 K; In 3,4 K; Al 1,1 K; Nb 9,2 K</td><td data-l="Ciri">Konvensional (BCS), kebanyakan tipe I, \(T_c\lt10\) K, \(H_c\) rendah</td></tr>
+<tr><td data-l="Kelompok"><b>II</b>: senyawa non-magnetik</td><td data-l="Contoh">A-15 (Nb₃Sn 18 K, Nb₃Ge 23 K); Ba₁₋ₓKₓBiO₃ (~30 K); MgB₂ (39 K, 2001); senyawa biner; semikonduktor terdoping</td><td data-l="Ciri">Tipe II, sebagian besar masih dimediasi fonon. NbTi dan Nb₃Sn dipakai untuk kawat magnet MRI dan akselerator.</td></tr>
+<tr><td data-l="Kelompok"><b>III</b>: senyawa magnetik dan "eksotis"</td><td data-l="Contoh">Fasa Chevrel (PbMo₆S₈, \(H_{c2}\) sangat tinggi); kuprat: La–Ba–Cu–O ~30 K (Bednorz–Müller, 1986), YBa₂Cu₃O₇₋δ 93 K (1987), Bi–Sr–Ca–Cu–O ~110 K, Tl–Ba–Ca–Cu–O 125 K, Hg–Ba–Ca–Cu–O 135 K (lebih tinggi di bawah tekanan); berbasis besi (2008); organik; fulleride; heavy-fermion; Sr₂RuO₄; hidrida bertekanan tinggi</td><td data-l="Ciri">Kuprat memiliki lapisan CuO₂, pembawa muatan hole, struktur berlapis, dan sifat anisotropik. \(T_c\) di atas 77 K memungkinkan pendinginan dengan nitrogen cair. Mekanisme pemasangannya belum tuntas.</td></tr>
+</tbody></table>
+</div>
+
+<div class="cols">
+<div>
+<h3>Arus kritis dan vorteks</h3>
+<p>Arus transport \(\mathbf J\) memberi gaya Lorentz \(\mathbf F=\mathbf J\times\Phi_0\hat{\mathbf z}\) per satuan panjang pada vorteks. Vorteks yang bergerak menimbulkan medan listrik dan disipasi (<b>aliran fluks</b>), sehingga hambatan muncul kembali. Agar arus tetap tanpa hambatan, vorteks harus "dipaku" (<b>pinning</b>) oleh cacat, presipitat, atau batas butir. Arus kritis \(J_c\) adalah arus saat gaya Lorentz menyamai gaya pinning. Pada suhu berhingga, vorteks masih bisa melompat secara termal (<b>rambatan fluks</b>, flux creep). Model keadaan kritis Bean menjelaskan histeresis magnetisasi superkonduktor tipe II.</p>
+</div>
+<div>
+<h3>Aplikasi</h3>
+<div class="mini">
+<div><h4>Magnet dan koil SK</h4><p>MRI, NMR, akselerator partikel (LHC), dan fusi (tokamak). Kawat NbTi atau Nb₃Sn didinginkan helium cair. Kumparan tertutup dapat bekerja dalam mode persisten.</p></div>
+<div><h4>Kawat dan kabel daya</h4><p>Pita YBCO atau BSCCO generasi ke-2 untuk transmisi daya tanpa rugi, pembatas arus gangguan, dan penyimpanan energi (SMES).</p></div>
+<div><h4>Levitasi dan elektronik</h4><p>Maglev (efek Meissner dan pinning), SQUID (sensor fluks paling peka, berbasis efek Josephson), serta qubit superkonduktor untuk komputer kuantum.</p></div>
+</div>
+</div>
+</div>
+
+<div class="latsol">
+<h3>Latihan soal bab 7</h3>
+<details><summary><span class="tag">Hitung</span>Timbal (Pb) memiliki \(T_c=7{,}2\) K dan \(\mu_0H_c(0)=0{,}08\) T. Hitung medan kritis pada 4,2 K, dan suhu saat medan kritisnya tinggal setengah.</summary><div class="ans">
+<p>\(\mu_0H_c(4{,}2)=0{,}08\big[1-(4{,}2/7{,}2)^2\big]=0{,}08(1-0{,}340)=\) <span class="res">0,053 T</span>.</p>
+<p>Setengah: \(1-(T/T_c)^2=0{,}5\), sehingga \(T=T_c/\sqrt2=\) <span class="res">5,1 K</span>.</p>
+</div></details>
+<details><summary><span class="tag">Hitung</span>Hitung kedalaman penetrasi London untuk \(n_s=1{,}0\times10^{28}\) m⁻³, lalu fraksi medan yang tersisa 100 nm di bawah permukaan.</summary><div class="ans">
+<div class="eq">\[ \lambda_L=\sqrt{\frac{m}{\mu_0n_se^2}}=\sqrt{\frac{9{,}11\times10^{-31}}{(1{,}257\times10^{-6})(10^{28})(1{,}602\times10^{-19})^2}}=5{,}3\times10^{-8}\ \text{m} \]</div>
+<p>\(\lambda_L\approx\) <span class="res">53 nm</span>. Pada \(x=100\) nm, \(B/B_0=e^{-100/53}=\) <span class="res">0,15</span>. Di kedalaman beberapa ratus nm medan praktis nol, sehingga sampel berukuran makro tampak diamagnet sempurna.</p>
+</div></details>
+<details><summary><span class="tag">Hitung</span>Niobium memiliki \(T_c=9{,}2\) K. Dengan teori BCS, hitung \(\Delta(0)\), celah \(2\Delta\), dan frekuensi foton minimum untuk memecah pasangan Cooper.</summary><div class="ans">
+<p>\(\Delta(0)=1{,}76\,k_BT_c=1{,}76(8{,}62\times10^{-5})(9{,}2)=\) <span class="res">1,40 meV</span>, sehingga \(2\Delta=2{,}8\) meV.</p>
+<p>\(\nu=2\Delta/h=\dfrac{2{,}8\times10^{-3}\times1{,}602\times10^{-19}}{6{,}626\times10^{-34}}=\) <span class="res">\(6{,}8\times10^{11}\) Hz</span> (sekitar 0,7 THz). Celah superkonduktor ribuan kali lebih kecil dari celah semikonduktor (orde eV), sehingga diukur dengan spektroskopi gelombang mikro atau inframerah jauh dan tunneling.</p>
+</div></details>
+<details><summary><span class="tag">Hitung</span>Isotop ¹⁹⁹Hg memiliki \(T_c=4{,}185\) K. Perkirakan \(T_c\) untuk ²⁰³Hg menurut efek isotop BCS.</summary><div class="ans">
+<p>\(T_c\propto M^{-1/2}\), sehingga \(T_c'=4{,}185\sqrt{199{,}5/203{,}4}=\) <span class="res">4,145 K</span>. Data eksperimen sekitar 4,146 K. Pergeseran yang kecil tetapi terukur ini menjadi petunjuk kuat bahwa fonon (getaran kisi) berperan dalam pemasangan elektron.</p>
+</div></details>
+<details><summary><span class="tag">Hitung</span>Aluminium memiliki \(v_F=2{,}02\times10^6\) m/s, \(T_c=1{,}18\) K, dan \(\lambda_L\approx16\) nm. Hitung \(\xi_0\) dan \(\kappa\). Termasuk tipe apa?</summary><div class="ans">
+<p>\(\xi_0=0{,}18\dfrac{\hbar v_F}{k_BT_c}=0{,}18\dfrac{(1{,}055\times10^{-34})(2{,}02\times10^6)}{(1{,}381\times10^{-23})(1{,}18)}=\) <span class="res">\(\approx2{,}4\ \mu\)m</span>.</p>
+<p>\(\kappa=\lambda/\xi\approx16\ \text{nm}/2400\ \text{nm}\approx\) <span class="res">0,007</span>, jauh di bawah 0,71, sehingga Al termasuk <b>tipe I</b>. Sebaliknya, YBCO dengan \(\xi\sim1{,}5\) nm dan \(\lambda\sim150\) nm memiliki \(\kappa\sim100\), sehingga termasuk tipe II ekstrem.</p>
+</div></details>
+<details><summary><span class="tag">Hitung</span>YBCO memiliki \(\xi_{ab}\approx1{,}5\) nm. Perkirakan medan kritis atas \(\mu_0H_{c2}=\Phi_0/2\pi\xi^2\), dan jarak antarvorteks pada \(B=1\) T.</summary><div class="ans">
+<p>\(\mu_0H_{c2}=\dfrac{2{,}07\times10^{-15}}{2\pi(1{,}5\times10^{-9})^2}=\) <span class="res">\(\approx146\) T</span>. Nilai ini menjelaskan mengapa kuprat tetap superkonduktif pada medan yang sangat besar.</p>
+<p>Kisi Abrikosov: \(a\approx1{,}075\sqrt{\Phi_0/B}=1{,}075\sqrt{2{,}07\times10^{-15}}=\) <span class="res">\(\approx49\) nm</span>.</p>
+</div></details>
+<details><summary><span class="tag">Konsep</span>Mengapa superkonduktor bukan sekadar "konduktor sempurna"? Jelaskan dengan percobaan pendinginan dalam medan (field cooling).</summary><div class="ans">
+<p>Konduktor sempurna (\(\rho=0\)) hanya menuntut \(\mathbf E=0\), sehingga \(\partial\mathbf B/\partial t=0\): fluks di dalamnya "membeku" pada nilai saat hambatan hilang. Jika didinginkan dalam medan lalu medannya dimatikan, fluks tetap terperangkap. Superkonduktor justru <b>mengusir</b> fluks saat didinginkan melewati \(T_c\) walaupun medannya konstan (efek Meissner), sehingga \(\mathbf B=0\) di dalam apa pun riwayatnya. Keadaan superkonduktif adalah fasa termodinamika sejati yang hanya bergantung pada \((T,H)\), bukan pada sejarah. Karena itu diagram \(H\)–\(T\) bisa dibuat.</p>
+</div></details>
+<details><summary><span class="tag">Konsep</span>Bandingkan superkonduktor tipe I dan tipe II. Mengapa magnet MRI memakai tipe II?</summary><div class="ans">
+<p>Tipe I (\(\kappa\lt0{,}71\)) hanya memiliki keadaan Meissner dan normal. Energi dinding batas normal–super bernilai positif, sehingga fluks ditolak total sampai \(H_c\) yang kecil (\(\lesssim0{,}1\) T), lalu bahan langsung menjadi normal. Tipe II (\(\kappa\gt0{,}71\)) memiliki energi dinding negatif, sehingga lebih untung membiarkan fluks masuk sebagai vorteks di antara \(H_{c1}\) dan \(H_{c2}\). Superkonduktivitas bertahan hingga \(H_{c2}\) yang dapat mencapai puluhan tesla. Magnet MRI (1,5–3 T) dan akselerator (~8 T) membutuhkan medan sebesar itu sambil mengalirkan arus besar, sehingga memakai NbTi atau Nb₃Sn tipe II dengan pinning kuat untuk menjaga \(J_c\).</p>
+</div></details>
+<details><summary><span class="tag">Konsep</span>Apa yang istimewa dari superkonduktor kuprat (SKST) dibanding superkonduktor konvensional?</summary><div class="ans">
+<p>(1) \(T_c\) tinggi (93–135 K), di atas titik didih nitrogen cair 77 K. (2) Bahan dasarnya keramik oksida yang dalam keadaan tak terdoping justru isolator antiferomagnet (isolator Mott). (3) Strukturnya berlapis dengan bidang CuO₂ sebagai tempat superkonduksi, sehingga sifatnya sangat anisotropik (dijelaskan model Lawrence–Doniach) dan vorteksnya berupa "pancake". (4) Pembawa muatannya hole, bukan elektron. (5) \(\xi\) sangat pendek (~nm) sehingga \(H_{c2}\) sangat besar, tetapi batas butir mudah memutus arus. (6) Celahnya bersimetri \(d\) dan mekanismenya diduga melibatkan fluktuasi spin, bukan fonon saja seperti BCS.</p>
+</div></details>
+</div>
+</div></section>
+
+<!-- ============ BAB 8 ============ -->
 <section class="band" id="kuasi"><div class="wrap">
-<h2><span class="num">6</span>Kuasipartikel: eksitasi kolektif yang berperilaku seperti partikel</h2>
+<h2><span class="num">8</span>Kuasipartikel: eksitasi kolektif yang berperilaku seperti partikel</h2>
 <p class="sub">Dalam sistem berkorelasi kuat, partikel-partikel saling memengaruhi begitu erat sehingga yang bergerak bukan lagi elektron tunggal, melainkan "paket" eksitasi kolektif. Paket ini punya energi, momentum, dan massa efektif, tetapi bukan partikel fundamental.</p>
 
 <div class="cards">
@@ -725,7 +1072,7 @@ footer.band{padding-bottom:96px}
 </div>
 
 <div class="latsol">
-<h3>Latihan soal bab 6</h3>
+<h3>Latihan soal bab 8</h3>
 <details><summary><span class="tag">Hitung</span>Hitung frekuensi plasma dan energi plasmon tembaga (\(n=8{,}47\times10^{28}\ \text{m}^{-3}\)). Mengapa logam memantulkan cahaya tampak?</summary><div class="ans">
 <p>\(\omega_p=\sqrt{\dfrac{ne^2}{\varepsilon_0m}}=\sqrt{\dfrac{(8{,}47\times10^{28})(1{,}602\times10^{-19})^2}{(8{,}85\times10^{-12})(9{,}11\times10^{-31})}}=\) <span class="res">\(1{,}64\times10^{16}\) rad/s</span>, sehingga \(\hbar\omega_p\approx\) <span class="res">10,8 eV</span>.</p>
 <p>Cahaya tampak (1,6–3,3 eV) berada jauh di bawah \(\hbar\omega_p\). Di bawah frekuensi plasma, \(\varepsilon(\omega)=1-\omega_p^2/\omega^2\lt 0\), sehingga gelombang tidak bisa merambat masuk dan dipantulkan. Warna kemerahan tembaga berasal dari transisi pita d, bukan dari plasmon bebas.</p>
@@ -765,6 +1112,13 @@ footer.band{padding-bottom:96px}
 <tr><td>Dielektrik (SI)</td><td>\(D=\varepsilon_0E+P,\ \varepsilon_r=1+\chi\)</td><td>Gauss: \(D=E+4\pi P\)</td></tr>
 <tr><td>Clausius–Mossotti</td><td>\(\frac{\varepsilon_r-1}{\varepsilon_r+2}=\frac{N\alpha}{3\varepsilon_0}\)</td><td>Mikro ke makro</td></tr>
 <tr><td>Kohn–Sham</td><td>\([-\frac{\hbar^2}{2m}\nabla^2+V_{eff}[n]]\psi_i=\varepsilon_i\psi_i\)</td><td>Diselesaikan secara SCF</td></tr>
+<tr><td>Curie / Curie–Weiss</td><td>\(\chi=C/T,\ \chi=C/(T-T_C)\)</td><td>Para, feromagnet di atas \(T_C\)</td></tr>
+<tr><td>Magneton Bohr</td><td>\(\mu_B=e\hbar/2m=9{,}27\times10^{-24}\) J/T</td><td>Satuan momen magnet atom</td></tr>
+<tr><td>Heisenberg</td><td>\(\mathcal H=-2J\,\mathbf S_i\cdot\mathbf S_j\)</td><td>\(J\gt0\) FM, \(J\lt0\) AFM/ferri</td></tr>
+<tr><td>Medan kritis SK</td><td>\(H_c(T)=H_c(0)[1-(T/T_c)^2]\)</td><td>Batas keadaan Meissner</td></tr>
+<tr><td>London</td><td>\(\lambda_L=\sqrt{m/\mu_0n_se^2}\), \(B=B_0e^{-x/\lambda}\)</td><td>Kedalaman penetrasi</td></tr>
+<tr><td>BCS</td><td>\(2\Delta(0)=3{,}52\,k_BT_c,\ T_c\propto M^{-1/2}\)</td><td>Celah dan efek isotop</td></tr>
+<tr><td>Ginzburg–Landau</td><td>\(\kappa=\lambda/\xi\gtrless0{,}71\)</td><td>Tipe I atau tipe II</td></tr>
 <tr><td>Plasmon</td><td>\(\omega_p=\sqrt{ne^2/\varepsilon_0m}\)</td><td>Batas pantulan logam</td></tr>
 <tr><td>Kuantum fluks</td><td>\(\Phi_0=h/2e\)</td><td>Pasangan Cooper</td></tr>
 </tbody></table>
@@ -775,7 +1129,7 @@ footer.band{padding-bottom:96px}
 
 <footer class="band"><div class="wrap">
 <p><b>Dibuat oleh Wahyu Satria Nusantara</b> (NRP 6001251006), S-2 Fisika ITS.</p>
-<p>Disusun dari materi kuliah Fisika Zat Mampat: Elektron Bebas dalam Logam, Dinamika Elektron (NFE, tight binding, pseudopotensial, APW), Semikonduktor, Dielektrik, DFT &amp; MD, serta Sistem Berkorelasi Kuat dan Kuasipartikel. Semua angka latihan dihitung ulang dari konstanta di lembar rumus. Musik latar via <a href="https://commons.wikimedia.org">Wikimedia Commons</a>: sonata Mozart K. 545 dan K. 333 serta Gymnopédie No. 1 Satie (Robin Alciatore) dari <a href="https://musopen.org">Musopen</a>, domain publik; Für Elise Beethoven oleh V. Gao, domain publik; Clair de lune Debussy oleh Laurens Goedhart, domain publik; Canon in D Pachelbel, transkripsi piano oleh Lee Galloway, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
+<p>Disusun dari materi kuliah Fisika Zat Mampat: Elektron Bebas dalam Logam, Dinamika Elektron (NFE, tight binding, pseudopotensial, APW), Semikonduktor, Dielektrik, DFT &amp; MD, Kemagnetan Material, Superkonduktor (buku <i>Sains dan Aplikasi Superkonduktor</i>, Darminto dkk., ITS Press 2023, dirangkum dengan kata-kata sendiri), serta Sistem Berkorelasi Kuat dan Kuasipartikel. Soal Lembar Kerja I–III disalin dari Tugas 4 di myITS. Semua angka latihan dihitung ulang dari konstanta di lembar rumus. Musik latar via <a href="https://commons.wikimedia.org">Wikimedia Commons</a>: sonata Mozart K. 545 dan K. 333 serta Gymnopédie No. 1 Satie (Robin Alciatore) dari <a href="https://musopen.org">Musopen</a>, domain publik; Für Elise Beethoven oleh V. Gao, domain publik; Clair de lune Debussy oleh Laurens Goedhart, domain publik; Canon in D Pachelbel, transkripsi piano oleh Lee Galloway, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
 </div></footer>
 
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -1133,6 +1487,171 @@ a.addEventListener('error',()=>{if(loaded)$('mSub').textContent='gagal memuat, c
 $('mVol').addEventListener('input',e=>{a.volume=+e.target.value;try{localStorage.setItem('fzmVol',e.target.value)}catch(err){}});
 $('mMin').addEventListener('click',()=>{box.classList.toggle('min');openList(false)});
 mark();
+}
+</script>
+<script>
+/* ===== Bab Kemagnetan & Superkonduktor ===== */
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T=(x,y,t,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" font-size="${o.s||12}" fill="${o.f||'var(--ink)'}" text-anchor="${o.a||'start'}"${o.w?' font-weight="700"':''}>${t}</text>`;
+const P=pts=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+const W0=sv=>sv.getBoundingClientRect().width||sv.clientWidth||480;
+const arrow=(x,y,a,len,col,w=2.4)=>{const dx=Math.sin(a)*len/2,dy=-Math.cos(a)*len/2;const x2=x+dx,y2=y+dy,h=Math.min(7,len*.45),b=.5;
+return `<line x1="${(x-dx).toFixed(1)}" y1="${(y-dy).toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2.toFixed(1)} ${y2.toFixed(1)} L${(x2-Math.sin(a-b)*h).toFixed(1)} ${(y2+Math.cos(a-b)*h).toFixed(1)} L${(x2-Math.sin(a+b)*h).toFixed(1)} ${(y2+Math.cos(a+b)*h).toFixed(1)}Z" fill="${col}"/>`};
+const Lang=x=>Math.abs(x)<1e-3?x/3:1/Math.tanh(x)-1/x;
+
+/* ---------- susunan spin ---------- */
+try{
+const sv=$('mgS'),K=$('mgK'),Hs=$('mgH'),Ts=$('mgT'),R=$('mgR');let t=0;
+const N=48,ph=Array.from({length:N},()=>(Math.random()*2-1)*Math.PI),cl=Array.from({length:12},()=>Math.random()<.5?0:Math.PI);
+const draw=()=>{const W=W0(sv),Hh=270;sv.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
+const k=K.value,H=+Hs.value,Tt=+Ts.value;const cols=W<420?6:8,rows=4,L=48,top=34,cw=(W-L-10)/cols,rh=(Hh-top-14)/rows;
+let s=`<rect x="0" y="0" width="${W}" height="${Hh}" fill="none"/>`;
+s+=T(6,18,'H',{s:13,w:1})+(H>.02?arrow(20,top+(Hh-top)/2,0,30+H*120,'var(--acc)',4):'');
+const jit=i=>Math.sin(t/6+i*1.7)*.9*Tt;let msg='',M=0;
+const order=(Tc)=>Tt<Tc?Math.sqrt(1-(Tt/Tc)**2):0;
+for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const i=r*cols+c,x=L+cw*(c+.5),y=top+rh*(r+.5);let a=0,len=Math.min(rh*.78,34),col='var(--cop)';
+if(k==='dia'){s+=`<ellipse cx="${x}" cy="${y}" rx="${Math.min(cw*.36,16)}" ry="7" fill="none" stroke="var(--line)"/><circle cx="${x}" cy="${y}" r="4" fill="var(--ink)" opacity=".6"/>`;
+ if(H>.05)s+=arrow(x,y,Math.PI,6+H*16,'var(--blue)',2);continue}
+if(k==='para'){const al=Lang(3*H/Tt);a=(ph[i]+jit(i))*(1-al);M+=Math.cos(a)}
+else if(k==='ferro'){const m=order(.6);if(m>0){const wall=cols/2+H*cols*.9;const up=c<wall||H>.75;a=(up?0:Math.PI)+jit(i)*.35;M+=Math.cos(a)*m;len*=.55+.45*m}else{const al=Lang(1.5*H/(Tt-.55));a=(ph[i]+jit(i))*(1-al);M+=Math.cos(a)}}
+else if(k==='afm'){const m=order(.6);if(m>0){const B=(r+c)%2;a=B?Math.PI-H*.7:0+H*0;a+=jit(i)*.3;M+=Math.cos(a)*m*.5;col=B?'var(--blue)':'var(--cop)'}else{const al=Lang(.9*H/(Tt+.3));a=(ph[i]+jit(i))*(1-al);M+=Math.cos(a)}}
+else if(k==='ferri'){const m=order(.7);if(m>0){const B=(r+c)%2;a=(B?Math.PI:0)+jit(i)*.3;if(B)len*=.55;col=B?'var(--blue)':'var(--cop)';M+=Math.cos(a)*(B?.55:1)*m}else{const al=Lang(1.6*H/(Tt-.65));a=(ph[i]+jit(i))*(1-al);M+=Math.cos(a)*.78}}
+else if(k==='sp'){if(r%2||c%2)continue;const j=(r/2)*Math.ceil(cols/2)+c/2;const cx=x+cw/2,cy=y+rh/2;s+=`<circle cx="${cx}" cy="${cy}" r="${Math.min(cw,rh)*.82}" fill="var(--blue)" opacity=".12" stroke="var(--blue)"/>`;s+=arrow(cx,cy,cl[j],Math.min(rh*1.3,58),'var(--cop)',4);M+=Math.cos(cl[j])*4;continue}
+s+=arrow(x,y,a,len,col)}
+const n=cols*rows;M/=n;
+if(k==='dia')msg=`Diamagnetik: tidak ada momen permanen. Medan menginduksi arus orbit yang momennya <b>melawan</b> H (biru), sehingga χ < 0, kecil, dan hampir tidak bergantung suhu.`;
+if(k==='para')msg=`Paramagnetik: M/Mₛ ≈ ${M.toFixed(2)}. Momen acak, ditarik searah H, tetapi diacak lagi oleh suhu (χ = C/T). Naikkan suhu dan lihat penyearahannya melemah.`;
+if(k==='ferro')msg=Tt<.6?`Feromagnetik (T < T_C): spin sejajar spontan dalam dua domain. Medan menggeser dinding domain, M/Mₛ ≈ ${M.toFixed(2)}. Naikkan suhu melewati T_C (0,6 skala) untuk melihatnya menjadi paramagnet.`:`Di atas T_C: keteraturan hilang, berperilaku paramagnet Curie–Weiss, M/Mₛ ≈ ${M.toFixed(2)}.`;
+if(k==='afm')msg=Tt<.6?`Antiferomagnetik (T < T_N): subkisi jingga ↑ dan biru ↓ sama besar, sehingga M ≈ 0. Medan hanya sedikit memiringkan spin, sehingga χ kecil.`:`Di atas T_N: menjadi paramagnet, χ = C/(T+θ).`;
+if(k==='ferri')msg=Tt<.7?`Ferimagnetik: subkisi ↑ (jingga, besar) dan ↓ (biru, kecil) tidak sama, sehingga M = M_A − M_B ≠ 0 walau tanpa medan (mis. Fe₃O₄).`:`Di atas T_C: menjadi paramagnet.`;
+if(k==='sp')msg=`Superparamagnetik: setiap nanopartikel (lingkaran) adalah satu domain dengan satu momen besar yang berbalik acak karena k_BT > KV. Tanpa medan rata-ratanya nol (M_r = 0, H_c = 0). Medan membuat lebih banyak yang ↑.`;
+R.innerHTML=msg;sv.innerHTML=s};
+const step=()=>{t++;if(K.value==='sp'){const H=+Hs.value,Tt=+Ts.value;const p=.08*Math.exp(-.12/Tt);const pu=(1+Math.tanh(4*H/Tt))/2;for(let j=0;j<cl.length;j++)if(Math.random()<p)cl[j]=Math.random()<pu?0:Math.PI}draw()};
+new ResizeObserver(draw).observe(sv);[K,Hs,Ts].forEach(e=>e.addEventListener('input',draw));draw();
+if(!reduce)setInterval(()=>{if(sv.getBoundingClientRect().bottom>0&&sv.getBoundingClientRect().top<innerHeight)step()},80);
+}catch(e){console.error(e)}
+
+/* ---------- 1/chi vs T ---------- */
+try{
+const sv=$('mgX');
+const draw=()=>{const W=W0(sv),Hh=250;sv.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
+const L=34,Rr=W-10,Tp=16,B=Hh-34,x0=-1.4,x1=3,X=v=>L+(v-x0)/(x1-x0)*(Rr-L),Y=v=>B-v/3.2*(B-Tp);
+let s=`<line x1="${L}" y1="${B}" x2="${Rr}" y2="${B}" stroke="var(--ink)"/><line x1="${X(0)}" y1="${Tp}" x2="${X(0)}" y2="${B}" stroke="var(--ink)"/>`;
+const line=(f,a,b,col,dash)=>{const p=[];for(let i=0;i<=60;i++){const v=a+(b-a)*i/60,y=f(v);if(y<=3.2&&y>=0)p.push([X(v),Y(y)])}return `<path d="${P(p)}" fill="none" stroke="${col}" stroke-width="${dash?1.6:3}"${dash?' stroke-dasharray="5 5"':''}/>`};
+s+=line(v=>v,0,3,'var(--blue)');
+s+=line(v=>v-1,1,3,'var(--cop)')+line(v=>v-1,.6,1,'var(--cop)',1);
+s+=line(v=>v+1,.75,3,'var(--ink)')+line(v=>v+1,-1,.75,'var(--ink)',1);
+s+=`<circle cx="${X(1)}" cy="${B}" r="4" fill="var(--cop)"/><circle cx="${X(-1)}" cy="${B}" r="4" fill="var(--ink)"/><circle cx="${X(0)}" cy="${B}" r="4" fill="var(--blue)"/>`;
+s+=T(X(1),B+16,'T<tspan font-size="9" dy="3">C</tspan>',{a:'middle',f:'var(--cop)'})+T(X(-1),B+16,'−θ',{a:'middle'})+T(X(0),B+16,'0',{a:'middle',f:'var(--blue)'});
+s+=T(X(0)+6,Tp+8,'1/χ',{s:13})+T(Rr,B+28,'T',{a:'end',s:13,f:'var(--mute)'});
+const nar=(Rr-L)<380;
+s+=T(X(1.15),Y(2.65),nar?'para':'paramagnet',{a:'end',f:'var(--blue)'});
+s+=T(X(2.25),Y(.7),nar?'FM':'feromagnet',{a:'start',f:'var(--cop)'});
+s+=T(X(.45),Y(2.75),nar?'AFM':'antiferomagnet',{a:'end'});
+sv.innerHTML=s};
+new ResizeObserver(draw).observe(sv);draw();
+}catch(e){console.error(e)}
+
+/* ---------- loop histeresis ---------- */
+try{
+const sv=$('mgL'),C=$('mgC');let ph=0;const trail=[];
+const draw=()=>{const W=W0(sv),Hh=250;sv.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
+const hc=+C.value*.62,w=.1+.08*(+C.value);const L=16,Rr=W-16,cx=(L+Rr)/2,cy=Hh/2,sx=(Rr-L)/2.3,sy=(Hh-40)/2.3;const X=h=>cx+h*sx,Y=m=>cy-m*sy;
+const up=h=>Math.tanh((h-hc)/w),dn=h=>Math.tanh((h+hc)/w);
+let s=`<line x1="${L}" y1="${cy}" x2="${Rr}" y2="${cy}" stroke="var(--ink)"/><line x1="${cx}" y1="14" x2="${cx}" y2="${Hh-14}" stroke="var(--ink)"/>`;
+const pu=[],pd=[];for(let i=0;i<=120;i++){const h=-1+2*i/120;pu.push([X(h),Y(up(h))]);pd.push([X(h),Y(dn(h))])}
+s+=`<path d="${P(pu)} ${P(pd.slice().reverse()).replace('M','L')}Z" fill="var(--cop)" opacity=".12"/>`;
+s+=`<path d="${P(pu)}" fill="none" stroke="var(--cop)" stroke-width="2.5"/><path d="${P(pd)}" fill="none" stroke="var(--cop)" stroke-width="2.5"/>`;
+s+=`<line x1="${X(-1)}" y1="${Y(1)}" x2="${X(1)}" y2="${Y(1)}" stroke="var(--mute)" stroke-dasharray="4 4"/>`;
+const Mr=dn(0);s+=`<circle cx="${cx}" cy="${Y(Mr)}" r="4" fill="var(--blue)"/><circle cx="${X(-hc)}" cy="${cy}" r="4" fill="var(--blue)"/><circle cx="${X(hc)}" cy="${cy}" r="4" fill="var(--blue)"/>`;
+s+=T(cx+7,Y(Mr)-3,'M<tspan font-size="9" dy="3">r</tspan>',{a:'start',f:'var(--blue)'});
+s+=T(X(-hc)-4,cy-8,'−H<tspan font-size="9" dy="3">c</tspan>',{a:'end',f:'var(--blue)'})+T(X(hc)+4,cy+17,'H<tspan font-size="9" dy="3">c</tspan>',{a:'start',f:'var(--blue)'});
+s+=T(X(1),Y(1)-6,'M<tspan font-size="9" dy="3">s</tspan>',{a:'end',f:'var(--mute)'})+T(cx-6,24,'M',{s:13,a:'end'})+T(Rr,cy-6,'H',{a:'end',s:13});
+const h=Math.cos(ph),dec=Math.sin(ph)>0,m=dec?dn(h):up(h);trail.push([X(h),Y(m)]);if(trail.length>26)trail.shift();
+if(trail.length>1)s+=`<path d="${P(trail)}" fill="none" stroke="#d9302f" stroke-width="4" opacity=".55" stroke-linecap="round"/>`;
+s+=`<circle cx="${X(h)}" cy="${Y(m)}" r="6.5" fill="#d9302f" stroke="#fff" stroke-width="1.5"/>`;
+s+=T(L+2,Hh-6,+C.value<.3?'magnet lunak: loop sempit, rugi kecil':(+C.value>.6?'magnet keras: H_c dan M_r besar':'semi-keras'),{f:'var(--mute)'});
+sv.innerHTML=s};
+C.addEventListener('input',()=>{trail.length=0;draw()});new ResizeObserver(draw).observe(sv);draw();
+if(!reduce)setInterval(()=>{const r=sv.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){ph+=.045;draw()}},40);
+}catch(e){console.error(e)}
+
+/* ---------- resistivitas nol (kartu) ---------- */
+try{
+const sv=$('skR');let u=0;
+const X=v=>24+v/12*226,Y=r=>96-r*70,rho=v=>v<4.2?0:.25+.0048*v*v;
+const base=()=>{let p=[];for(let i=0;i<=240;i++){const v=i/20;p.push([X(v),Y(rho(v))])}
+let s=`<line x1="24" y1="96" x2="252" y2="96" stroke="var(--ink)"/><line x1="24" y1="10" x2="24" y2="96" stroke="var(--ink)"/>`;
+s+=`<path d="${P(p.slice(0,85))}" fill="none" stroke="var(--blue)" stroke-width="3"/><path d="${P(p.slice(84))}" fill="none" stroke="var(--blue)" stroke-width="3"/><line x1="${X(4.2)}" y1="${Y(rho(4.21))}" x2="${X(4.2)}" y2="96" stroke="var(--blue)" stroke-width="3"/>`;
+s+=T(X(4.2),112,'T<tspan font-size="8" dy="3">c</tspan> = 4,2 K',{a:'middle'})+T(28,18,'ρ',{s:13})+T(252,90,'T',{a:'end',f:'var(--mute)'})+T(150,34,'logam normal',{a:'middle',f:'var(--mute)'})+T(X(1.2),88,'ρ = 0',{a:'start',f:'var(--cop)',w:1});
+return s};
+const draw=()=>{const v=12-Math.abs((u%24)-12);sv.innerHTML=base()+`<circle cx="${X(v)}" cy="${Y(rho(v))}" r="5" fill="var(--cop)"/>`};
+draw();if(!reduce)setInterval(()=>{u+=.12;draw()},50);
+}catch(e){console.error(e)}
+
+/* ---------- Meissner + diagram fasa + celah ---------- */
+try{
+const sv=$('skM'),pd=$('skP'),gp=$('skG'),Kx=$('skK'),Ts=$('skT'),Hs=$('skH'),S=$('skS');
+const Hc=t=>t<1?.55*(1-t*t):0,Hc1=t=>t<1?.25*(1-t*t):0,Hc2=t=>t<1?1-t*t:0;
+const state=()=>{const t=+Ts.value,h=+Hs.value,ty=Kx.value;
+if(ty==='1')return{st:h<Hc(t)&&t<1?'M':'N',fv:0,t,h,ty};
+if(t>=1||h>=Hc2(t))return{st:'N',fv:1,t,h,ty};if(h<Hc1(t))return{st:'M',fv:0,t,h,ty};return{st:'C',fv:(h-Hc1(t))/(Hc2(t)-Hc1(t)),t,h,ty}};
+const drawM=(q)=>{const W=W0(sv),Hh=230;sv.setAttribute('viewBox',`0 0 ${W} ${Hh}`);const cx=W/2,cy=Hh/2+6,a=Math.min(62,W*.16);
+let s='';const n=2*Math.round(q.h*8),sp=13;
+const fill=q.st==='N'?'var(--line)':'var(--blue)';
+s+=`<circle cx="${cx}" cy="${cy}" r="${a}" fill="${fill}" opacity="${q.st==='N'?.5:.28}" stroke="${q.st==='N'?'var(--mute)':'var(--blue)'}" stroke-width="2"/>`;
+const yv=[];if(q.st==='C'){const nv=Math.max(1,Math.round(q.fv*5));for(let i=0;i<nv;i++)yv.push(-.72*a+(i+.5)*1.44*a/nv)}
+for(let j=0;j<n/2;j++)for(const sg of[-1,1]){const y0=sg*(j+.5)*sp;
+ if(q.st==='C'&&Math.abs(y0)<.78*a)continue;
+ const p=[];for(let x=0;x<=W;x+=4){const dx=x-cx;let y=y0;
+  if(q.st!=='N'){let lo=Math.sqrt(Math.max(a*a-dx*dx,0)),hi=Math.abs(y0)+a;const Y0=Math.abs(y0);for(let k=0;k<32;k++){const m=(lo+hi)/2,g=m*(1-a*a/(dx*dx+m*m))-Y0;if(g>0)hi=m;else lo=m}y=sg*(lo+hi)/2}
+  p.push([x,cy+y])}
+ s+=`<path class="flow" d="${P(p)}" fill="none" stroke="var(--cop)" stroke-width="1.8"/>`}
+for(const y of yv){const half=Math.sqrt(a*a-y*y);s+=`<path class="flow" d="M0 ${cy+y} L${W} ${cy+y}" fill="none" stroke="var(--cop)" stroke-width="1.8"/><rect class="vtx" x="${cx-half+3}" y="${cy+y-6}" width="${2*half-6}" height="12" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.3"/>`}
+const lab=q.st==='M'?'keadaan Meissner: B = 0 di dalam':q.st==='C'?`keadaan campuran: ${yv.length} vorteks`:'keadaan normal: medan menembus';
+s+=T(cx,16,lab,{a:'middle',s:13,w:1})+T(8,Hh-8,'H →',{s:12,f:'var(--mute)'});
+if(n===0)s+=T(cx,cy+4,'H = 0',{a:'middle',f:'var(--mute)'});
+sv.innerHTML=s};
+const drawP=(q)=>{const W=W0(pd),Hh=190;pd.setAttribute('viewBox',`0 0 ${W} ${Hh}`);const L=34,Rr=W-12,Tp=12,B=Hh-30,X=t=>L+t/1.3*(Rr-L),Y=h=>B-h/1.15*(B-Tp);
+let s=`<line x1="${L}" y1="${B}" x2="${Rr}" y2="${B}" stroke="var(--ink)"/><line x1="${L}" y1="${Tp}" x2="${L}" y2="${B}" stroke="var(--ink)"/>`;
+const cur=f=>{const p=[];for(let i=0;i<=50;i++){const t=i/50;p.push([X(t),Y(f(t))])}return p};
+if(q.ty==='1'){const c=cur(Hc);s+=`<path d="${P(c)} L${X(0)} ${B}Z" fill="var(--blue)" opacity=".18"/><path d="${P(c)}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>`+T(X(.05),Y(.2),'Meissner',{f:'var(--blue)'})+T(X(.07),Y(Hc(0))-5,'H<tspan font-size="9" dy="3">c</tspan>(T)',{f:'var(--blue)'})}
+else{const c1=cur(Hc1),c2=cur(Hc2);s+=`<path d="${P(c2)} L${X(0)} ${B}Z" fill="var(--cop)" opacity=".14"/><path d="${P(c1)} L${X(0)} ${B}Z" fill="var(--blue)" opacity=".22"/><path d="${P(c2)}" fill="none" stroke="var(--cop)" stroke-width="2.5"/><path d="${P(c1)}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>`;
+s+=T(X(.04),Y(.07),'Meissner',{f:'var(--blue)',s:11})+T(X(.12),Y(.5),'campuran',{f:'var(--cop)'})+T(X(.07),Y(1)-5,'H<tspan font-size="9" dy="3">c2</tspan>',{f:'var(--cop)'})+T(X(.5),Y(Hc1(.5))-5,'H<tspan font-size="9" dy="3">c1</tspan>',{f:'var(--blue)',s:11})}
+s+=T(X(1.02),Y(.95),'normal',{f:'var(--mute)'})+T(X(1),B+15,'T<tspan font-size="9" dy="3">c</tspan>',{a:'middle'})+T(Rr,B+24,'T/T_c',{a:'end',f:'var(--mute)',s:11})+T(L-6,Tp+8,'H',{a:'end',s:13});
+s+=`<circle cx="${X(q.t)}" cy="${Y(q.h)}" r="7" fill="#d9302f" stroke="#fff" stroke-width="2"/>`;
+pd.innerHTML=s};
+const drawG=(q)=>{const W=W0(gp),Hh=200;gp.setAttribute('viewBox',`0 0 ${W} ${Hh}`);const L=40,Rr=W-12,Tp=14,B=Hh-30,X=t=>L+t/1.2*(Rr-L),Y=d=>B-d/1.15*(B-Tp);
+const D=t=>t>=1?0:(t<=1e-3?1:Math.tanh(1.74*Math.sqrt(1/t-1)));const p=[];for(let i=0;i<=120;i++){const t=i/100;p.push([X(t),Y(D(t))])}
+let s=`<line x1="${L}" y1="${B}" x2="${Rr}" y2="${B}" stroke="var(--ink)"/><line x1="${L}" y1="${Tp}" x2="${L}" y2="${B}" stroke="var(--ink)"/><path d="${P(p)}" fill="none" stroke="var(--blue)" stroke-width="3"/>`;
+s+=`<line x1="${L}" y1="${Y(1)}" x2="${X(1)}" y2="${Y(1)}" stroke="var(--line)" stroke-dasharray="4 4"/>`+T(L-6,Y(1)+4,'1',{a:'end'})+T(X(1),B+15,'1',{a:'middle'})+T(L+6,Tp+6,'Δ(T)/Δ(0)',{s:12})+T(Rr,B+26,'T/T_c',{a:'end',f:'var(--mute)',s:11});
+const tt=Math.min(q.t,1.2);s+=`<circle cx="${X(tt)}" cy="${Y(D(tt))}" r="6" fill="#d9302f" stroke="#fff" stroke-width="1.5"/>`;
+s+=T(X(.04),B-8,`saat ini: Δ = ${(D(q.t)).toFixed(2).replace('.',',')} Δ(0)`,{f:'var(--mute)',s:11});
+gp.innerHTML=s};
+const all=()=>{const q=state();drawM(q);drawP(q);drawG(q);
+const m={M:'Meissner: fluks ditolak total (χ = −1), garis medan melengkung di sekitar sampel.',C:'Campuran (khusus tipe II): fluks masuk sebagai vorteks, tiap vorteks membawa Φ₀ = h/2e. Arus super berputar di sekeliling intinya.',N:'Normal: T ≥ T_c atau H melebihi medan kritis, sehingga superkonduktivitas hilang dan medan menembus.'};
+S.textContent=m[q.st]+(q.ty==='1'?' (Tipe I tidak punya keadaan campuran.)':'')};
+[Kx,Ts,Hs].forEach(e=>e.addEventListener('input',all));const ro=new ResizeObserver(all);[sv,pd,gp].forEach(e=>ro.observe(e));all();
+}catch(e){console.error(e)}
+
+/* ---------- pasangan Cooper ---------- */
+try{
+const sv=$('skC');let xe=-40;
+const draw=()=>{const W=W0(sv),Hh=200;sv.setAttribute('viewBox',`0 0 ${W} ${Hh}`);const cy=110,rows=[[32,.3],[70,1],[150,1],[188,.3]],gap=36;
+let s=T(W/2,18,'e₁ menarik ion → daerah lebih positif → e₂ ikut tertarik',{a:'middle',s:12,f:'var(--mute)'});
+const dm=60*Math.log(6),nm=Math.exp(-dm/300)*(1-Math.exp(-dm/60)),disp=d=>d<=0?0:Math.exp(-d/300)*(1-Math.exp(-d/60))/nm;
+let best=-1,bx=xe-80;
+for(let x=-20;x<W+20;x+=2){const v=disp(xe-x);if(v>best){best=v;bx=x}}
+s+=`<ellipse cx="${bx}" cy="${cy}" rx="46" ry="30" fill="var(--cop)" opacity=".14"/>`;
+for(const[y,f]of rows)for(let x=gap/2;x<W-6;x+=gap){const d=disp(xe-x)*10*f*Math.sign(cy-y);s+=`<circle cx="${x}" cy="${(y+d).toFixed(1)}" r="9" fill="var(--cop)" opacity=".85"/><text x="${x}" y="${(y+d+4).toFixed(1)}" font-size="12" fill="#fff" text-anchor="middle">+</text>`}
+const x2=bx;s+=`<line x1="${x2}" y1="${cy}" x2="${xe}" y2="${cy}" stroke="var(--blue)" stroke-dasharray="4 4"/>`;
+for(const[x,l]of[[xe,'e₁'],[x2,'e₂']]){s+=`<circle cx="${x}" cy="${cy}" r="12" fill="var(--blue)"/>`+T(x,cy+4,l,{a:'middle',f:'#fff',s:12,w:1})}
+sv.innerHTML=s};
+new ResizeObserver(draw).observe(sv);draw();
+if(!reduce)setInterval(()=>{const r=sv.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){xe+=2.2;if(xe>W0(sv)+160)xe=-40;draw()}},40);else{xe=W0(sv)*.75;draw()}
+}catch(e){console.error(e)}
 }
 </script>
 </body>
